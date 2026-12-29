@@ -64,7 +64,9 @@ function writePage(route, { title, description, attributes = '', current, shop =
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
-  <script src="${root}carousel.js" defer></script>`
+  <script src="${root}carousel.js" defer></script>
+  <link rel="stylesheet" href="${root}brand-band.css">
+  <script src="${root}brand-band.js" defer></script>`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -183,10 +185,9 @@ function productPage(root, product) {
 }
 
 function manufacturerStrip(root) {
-  return `<section class="section brand-strip" aria-label="Marcas del catálogo"><div class="wrap">
-    <p class="eyebrow"><span></span> Marcas</p><div class="brand-list">${editorial.logos.map(logo =>
-      `<img src="${assetUrl(logo.image, root)}" alt="${escapeHtml(logo.name)}" loading="lazy" width="135" height="60">`).join('')}</div>
-  </div></section>`;
+  const list = duplicate => `<ul class="brand-track-group"${duplicate ? ' aria-hidden="true"' : ''}>${editorial.logos.map(logo =>
+    `<li><img src="${assetUrl(logo.image, root)}" alt="${duplicate ? '' : escapeHtml(logo.name)}" loading="lazy" width="150" height="84"></li>`).join('')}</ul>`;
+  return sections.brands.replace('{{brandLogos}}', () => list(false) + list(true));
 }
 
 function homeApplications(root) {
@@ -250,10 +251,10 @@ writePage('', {
   title: 'Materiales para construir',
   description: 'Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.',
   content: root => [
-    sections.hero, sections.benefits, sections.categories.replace('{{categorySlides}}', () => renderCategorySlides(root)),
+    sections.hero, sections.benefits, sections.categories.replace('{{categorySlides}}', () => renderCategorySlides(root)), manufacturerStrip(root),
     productSection(root, 'Tienda online', 'Ofertas de AFL', featured(editorial.offers), `<a class="text-link" href="${root}categoria/promociones/">Ver promociones ${icon('chevron-right')}</a>`),
     productSection(root, 'Tienda online', 'Destacados de la semana', featured(editorial.featured), `<a class="text-link" href="${root}tienda/">Ver toda la tienda ${icon('chevron-right')}</a>`),
-    orderProcess(root), homeApplications(root), manufacturerStrip(root), sections.trade, sections.services, sections.contact, newsletter(root)
+    orderProcess(root), homeApplications(root), sections.trade, sections.services, sections.contact, newsletter(root)
   ].join('\n')
 });
 
