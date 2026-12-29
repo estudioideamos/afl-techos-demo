@@ -4,6 +4,7 @@ const { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPick
   productCard, productPath, categoryPath, categoryTitle, categoryMatches, assetUrl, getProductImage } = require('./catalog.js');
 
 const { categoryCover, categorySlides } = require('./category-media.js');
+const archiveIntros = require('./category-archive.json');
 
 function renderCategorySlides(root) {
   return categorySlides.map(({ slug, image }) => {
@@ -119,6 +120,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
+    archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css">` : '',
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
@@ -166,12 +168,7 @@ function productSection(root, label, title, products, action = '') {
 
 function shopPage(root, category) {
   const headline = category ? categoryTitle(category) : 'Equipá tu obra.';
-  const intro = category ? 'Explorá los productos y subcategorías disponibles en AFL Techos.' : 'Encontrá materiales para cubiertas, estructuras y terminaciones. Compará el precio por transferencia y con tarjeta.';
   const info = category ? categoryInfo[category] : null;
-  const editorialCategories = ['chapas', 'policarbonatos', 'home-deco'];
-  const cover = category && (editorialCategories.includes(category) || !info.image) ? categoryCover(category) : '';
-  const image = cover || info?.image || '';
-  const headingStyle = `shop-page-heading${image && !cover ? ' contain-photo' : ''}`;
   const matches = catalog.filter(product => categoryMatches(product, category));
   const categoryFamily = [];
   for (let parent = info?.parent; parent; parent = categoryInfo[parent].parent) {
@@ -189,11 +186,28 @@ function shopPage(root, category) {
     .replace('{{categoryLinks}}', categoryLinks)
     .replace('{{cards}}', cards(matches, root))
     .replace('{{initialCount}}', matches.length === 1 ? '1 producto' : `${matches.length} productos`);
-  const trail = [['Tienda', category ? 'tienda/' : ''],
-    ...categoryFamily.map(key => [categoryTitle(key), categoryPath(key)]), ...(category ? [[headline]] : [])];
-  const subnav = nextCategories.length ? `<div class="subcategories"><h2>Subcategorías</h2><div>${nextCategories.map(key =>
-    `<a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a>`).join('')}</div></div>` : '';
-  return `<div class="wrap">${breadcrumbs(root, trail)}${heading(category ? 'Comprá por categoría' : 'Tienda AFL', headline, intro, image, headingStyle)}${info?.description ? `<div class="source-description">${info.description}</div>` : ''}${subnav}</div>${section}`;
+  if (!category) {
+    const intro = 'Encontrá materiales para cubiertas, estructuras y terminaciones. Compará el precio por transferencia y con tarjeta.';
+    return `<div class="wrap">${breadcrumbs(root, [['Tienda']])}${heading('Tienda AFL', headline, intro, '', 'shop-page-heading')}</div>${section}`;
+  }
+
+  const trail = [['Categorías', 'categorias/'], ...categoryFamily.map(key => [categoryTitle(key), categoryPath(key)]), [headline]];
+  const cover = categoryCover(category);
+  const intro = archiveIntros[category] || 'Compará opciones y precios para tu obra.';
+  const subnav = nextCategories.length ? `<section class="archive-nav" aria-labelledby="archive-subcategories"><h2 id="archive-subcategories">Subcategorías</h2><ul>${nextCategories.map(key =>
+    `<li><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a></li>`).join('')}</ul></section>` : '';
+  return `<div class="category-archive"><div class="wrap">
+    ${breadcrumbs(root, trail).replace('class="breadcrumbs"', 'class="breadcrumbs archive-trail"')}
+    <header class="archive-hero">
+      <div class="archive-hero-copy"><p class="eyebrow"><span></span> Tienda AFL</p>
+        <h1>${escapeHtml(headline)}</h1><p class="archive-intro">${escapeHtml(intro)}</p>
+        <a class="archive-hero-link" href="#catalogo">Ver productos ${icon('chevron-down')}</a>
+      </div>
+      <figure class="archive-hero-media"><img${cover.startsWith('assets/store/') ? ' class="archive-product-photo"' : ''} src="${root}${cover}" alt="" fetchpriority="high"></figure>
+    </header>
+    ${subnav}
+    ${info.description ? `<div class="archive-description">${info.description}</div>` : ''}
+  </div>${section.replace('class="catalog section"', 'class="catalog section category-catalog"')}</div>`;
 }
 
 const productDescriptions = require('./product-descriptions.json');
