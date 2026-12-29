@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=shop">
   <script src="catalog.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=shop" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -22,6 +22,9 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
@@ -81,24 +84,44 @@
       <span><svg><use href="#pin"/></svg> Retiro en Victoria</span>
     </div></div>
     <section class="catalog section" id="catalogo" aria-labelledby="catalog-title"><div class="wrap">
-      <div class="section-heading">
-        <div><p class="eyebrow"><span></span> Tienda</p><h2 id="catalog-title">Materiales para tu obra.</h2></div>
-        <label class="search-field"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="search-input" placeholder="Buscar productos…" aria-label="Buscar productos"></label>
+      <div class="section-heading shop-heading">
+        <div><p class="eyebrow"><span></span> Tienda online</p><h2 id="catalog-title">Materiales para tu obra.</h2></div>
+        <label class="search-field"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="search-input" placeholder="Buscar por material o medida…" aria-label="Buscar productos"></label>
       </div>
-      <div class="filters" id="filters" aria-label="Filtrar por categoría"></div>
-      <div class="catalog-tools">
-        <p class="results" id="results" aria-live="polite"></p>
-        <label class="sort-field">Ordenar por
-          <select id="catalog-sort">
-            <option value="featured">Destacados</option>
-            <option value="low">Menor precio</option>
-            <option value="high">Mayor precio</option>
-          </select>
-        </label>
+      <div class="shop-layout">
+        <div class="shop-toolbar">
+          <div class="shop-summary">
+            <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="shop-filters"><svg aria-hidden="true"><use href="#sliders"/></svg> Filtros <span id="filter-count" hidden></span></button>
+            <p class="results" id="results" role="status"></p>
+          </div>
+          <label class="sort-field"><span>Ordenar por</span>
+            <select id="catalog-sort">
+              <option value="featured">Destacados</option>
+              <option value="low">Menor precio</option>
+              <option value="high">Mayor precio</option>
+            </select>
+          </label>
+        </div>
+        <aside class="shop-filters" id="shop-filters" aria-label="Filtros de tienda">
+          <div class="filter-head"><h3>Filtros</h3><button type="button" class="filter-clear" data-clear-filters hidden>Limpiar</button></div>
+          <h4 id="filter-categories-label">Categorías</h4>
+          <div class="filters" id="filters" role="group" aria-labelledby="filter-categories-label"></div>
+          <fieldset class="price-filter">
+            <legend>Precio de referencia</legend>
+            <label><input type="radio" name="price-band" value="all" checked> Todos los precios</label>
+            <label><input type="radio" name="price-band" value="low"> Hasta $30.000</label>
+            <label><input type="radio" name="price-band" value="mid"> Más de $30.000 a $60.000</label>
+            <label><input type="radio" name="price-band" value="high"> Más de $60.000</label>
+          </fieldset>
+          <button class="button primary filter-apply" id="filter-apply" type="button">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </aside>
+        <div class="shop-results">
+          <div id="active-filters" class="active-filters" hidden></div>
+          <div class="product-grid" id="products"></div>
+          <noscript>Activá JavaScript para explorar la demo o <a href="https://afltechos.com.ar/">visitá la tienda oficial</a>.</noscript>
+          <p class="catalog-note">Precios de referencia en pesos argentinos por transferencia. Confirmá el importe y el stock en la tienda oficial.</p>
+        </div>
       </div>
-      <div class="product-grid" id="products"></div>
-      <p class="catalog-note">Precios de referencia en pesos argentinos por transferencia. Confirmá el importe y el stock en la tienda oficial.</p>
-      <noscript>Activá JavaScript para explorar la demo o <a href="https://afltechos.com.ar/">visitá la tienda oficial</a>.</noscript>
     </div></section>
     <section class="section wrap" id="categorias" aria-labelledby="category-title">
       <div class="section-heading">

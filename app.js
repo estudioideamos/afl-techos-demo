@@ -3,6 +3,18 @@ const filters = document.querySelector('#filters');
 const search = document.querySelector('#search-input');
 const results = document.querySelector('#results');
 const sort = document.querySelector('#catalog-sort');
+const filterToggle = document.querySelector('#filter-toggle');
+const filterPanel = document.querySelector('#shop-filters');
+const filterCount = document.querySelector('#filter-count');
+const clearFilters = filterPanel.querySelector('[data-clear-filters]');
+const activeFilters = document.querySelector('#active-filters');
+const priceFilters = filterPanel.querySelector('.price-filter');
+const priceBands = {
+  all: [0, Infinity],
+  low: [0, 30000],
+  mid: [30000, 60000],
+  high: [60000, Infinity]
+};
 const detailDialog = document.querySelector('#product-dialog');
 const selectionDialog = document.querySelector('#selection-dialog');
 const quoteLink = document.querySelector('#selection-quote');
@@ -36,19 +48,46 @@ const priceLabel = product => `${product.variablePrice ? 'Desde ' : ''}${ars.for
 
 const norm = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-filters.innerHTML = categories.map(label => (
-  `<button type="button" data-filter="${label}" aria-pressed="false">${label}</button>`
-)).join('');
+filters.innerHTML = categories.map(label => {
+  const count = catalog.filter(product => label === 'Todas' || product.category === label).length;
+  return `<button type="button" data-filter="${label}" aria-pressed="false"><span>${label}</span><span class="category-count" aria-hidden="true">${count}</span></button>`;
+}).join('');
 
 function renderCatalog() {
-  const query = norm(search.value.trim());
+  const terms = norm(search.value.trim()).split(/\s+/).filter(Boolean);
+  const activePrice = priceFilters.querySelector(':checked');
+  const [minimum, maximum] = priceBands[activePrice.value];
   const visible = catalog.filter(product => (
     (category === 'Todas' || product.category === category) &&
-    norm(`${product.name} ${product.category} ${product.spec}`).includes(query)
+    product.price > minimum && product.price <= maximum &&
+    terms.every(term => norm(`${product.name} ${product.category} ${product.spec}`).includes(term))
   ));
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === category));
   }
+  const filterTotal = Number(category !== 'Todas') + Number(activePrice.value !== 'all');
+  filterCount.textContent = filterTotal;
+  filterCount.hidden = !filterTotal;
+  clearFilters.hidden = !filterTotal && !terms.length;
+  activeFilters.replaceChildren();
+  for (const [key, label] of [
+    ['category', category === 'Todas' ? '' : category],
+    ['price', activePrice.value === 'all' ? '' : activePrice.parentElement.textContent.trim()],
+    ['query', search.value.trim()]
+  ]) {
+    if (!label) continue;
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'filter-chip';
+    chip.dataset.removeFilter = key;
+    chip.setAttribute('aria-label', `Quitar filtro ${label}`);
+    const text = document.createElement('span');
+    text.textContent = label;
+    chip.append(text);
+    chip.insertAdjacentHTML('beforeend', icon('close'));
+    activeFilters.append(chip);
+  }
+  activeFilters.hidden = !activeFilters.childElementCount;
   if (sort.value === 'low') visible.sort((first, second) => first.price - second.price);
   if (sort.value === 'high') visible.sort((first, second) => second.price - first.price);
   results.textContent = visible.length === 1 ? '1 producto' : `${visible.length} productos`;
@@ -56,6 +95,7 @@ function renderCatalog() {
     <article class="product-card">
       <button class="product-image" type="button" data-detail="${product.id}" aria-label="Ver ficha de ${product.name}">
         <img src="assets/${product.id}.webp" alt="" loading="lazy" width="300" height="240">
+        <span class="quick-view" aria-hidden="true">${icon('eye')} <span>Vista rápida</span></span>
       </button>
       <div class="product-copy">
         <p class="kind">${product.category}</p>
@@ -64,12 +104,12 @@ function renderCatalog() {
         <p class="price product-price">${priceLabel(product)}</p>
         <div class="product-bottom">
           <a class="product-shop" href="${officialStore}${product.slug}/" aria-label="${product.variablePrice ? 'Ver opciones de' : 'Comprar'} ${product.name} en AFL">${product.variablePrice ? 'Ver opciones' : 'Comprar'} ${icon('up')}</a>
-          <button class="add" type="button" data-add="${product.id}" aria-label="Sumar ${product.name} a mi selección">${icon('plus')}</button>
+          <button class="add" type="button" data-add="${product.id}" aria-label="Sumar ${product.name} a mi selección" title="Sumar a mi selección">${icon(selection[product.id] ? 'check' : 'plus')}</button>
         </div>
       </div>
     </article>`).join('');
   if (!visible.length) {
-    products.innerHTML = '<p role="status">No encontramos coincidencias. Probá con otro término o categoría.</p>';
+    products.innerHTML = `<div class="empty-results">${icon('search')}<h3>Sin coincidencias</h3><p>Probá otra búsqueda o quitá los filtros.</p><button type="button" class="button outline" data-clear-filters>Limpiar búsqueda y filtros</button></div>`;
   }
 }
 
@@ -82,9 +122,13 @@ function showDetail(product) {
         <h2 id="detail-title">${product.name}</h2>
         <p class="spec">${product.spec}</p>
         <p>${product.description}</p>
-        <span class="price">${priceLabel(product)} · Referencia</span>
-        <button type="button" class="button primary" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
-        <a class="text-link" href="${officialStore}${product.slug}/">Ver precio y opciones en AFL ${icon('up')}</a>
+        <div class="detail-price"><span class="price">${priceLabel(product)}</span><small>Precio de referencia por transferencia</small></div>
+        <div class="detail-quantity">
+          <label>Cantidad <input id="detail-quantity" type="number" required min="1" max="999" step="1" value="1" inputmode="numeric"></label>
+          <button type="button" class="button outline" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
+        </div>
+        <p class="detail-feedback" role="status"></p>
+        <a class="button primary" href="${officialStore}${product.slug}/">${product.variablePrice ? 'Elegir opciones en AFL' : 'Comprar en AFL'} ${icon('up')}</a>
       </div>
     </div>`;
   detailDialog.showModal();
@@ -129,24 +173,46 @@ function updateSelection(id, delta) {
   } catch {
     // Keep the current selection in memory for this visit.
   }
+  const cardAdd = products.querySelector(`[data-add="${id}"]`);
+  if (cardAdd) cardAdd.innerHTML = icon(selection[id] ? 'check' : 'plus');
   const focusSelector = selectionDialog.open ? `[data-${delta > 0 ? 'add' : 'remove'}="${id}"]` : '';
   renderSelection(focusSelector);
 }
 
+function resetFilters(key) {
+  if (!key || key === 'category') category = 'Todas';
+  if (!key || key === 'query') search.value = '';
+  if (!key || key === 'price') priceFilters.querySelector('[value="all"]').checked = true;
+}
+
+function setFiltersOpen(open) {
+  filterToggle.setAttribute('aria-expanded', String(open));
+  filterPanel.classList.toggle('open', open);
+}
+
 document.addEventListener('click', event => {
-  const button = event.target.closest('[data-filter], [data-category], [data-detail], [data-add], [data-remove], [data-close]');
+  const button = event.target.closest('[data-filter], [data-category], [data-detail], [data-add], [data-remove], [data-close], [data-clear-filters], [data-remove-filter]');
   if (!button) return;
-  const { filter, category: linkedCategory, detail, add, remove } = button.dataset;
+  const { filter, category: linkedCategory, detail, add, remove, removeFilter } = button.dataset;
   if (filter || linkedCategory) {
+    if (linkedCategory) resetFilters();
     category = filter || linkedCategory;
-    if (linkedCategory) search.value = '';
     renderCatalog();
+  }
+  if (removeFilter || button.hasAttribute('data-clear-filters')) {
+    resetFilters(removeFilter);
+    renderCatalog();
+    if (document.activeElement === document.body || button.hidden) {
+      (activeFilters.querySelector('button') || search).focus({ preventScroll: true });
+    }
   }
   if (detail) showDetail(catalog.find(product => product.id === detail));
   if (add || remove) {
-    updateSelection(add || remove, add ? 1 : -1);
+    const quantity = detailDialog.open ? detailDialog.querySelector('#detail-quantity') : null;
+    if (quantity && !quantity.reportValidity()) return;
+    updateSelection(add || remove, add ? (quantity?.valueAsNumber ?? 1) : -1);
     if (add && detailDialog.open) {
-      button.textContent = 'Sumado a mi selección';
+      detailDialog.querySelector('.detail-feedback').textContent = 'Selección actualizada.';
     } else if (add && !selectionDialog.open) {
       toast.textContent = 'Material sumado a tu selección';
       toast.classList.add('visible');
@@ -168,8 +234,14 @@ for (const dialog of [detailDialog, selectionDialog]) {
 
 search.addEventListener('input', renderCatalog);
 sort.addEventListener('change', renderCatalog);
+priceFilters.addEventListener('change', renderCatalog);
+filterToggle.addEventListener('click', () => setFiltersOpen(!filterPanel.classList.contains('open')));
+document.querySelector('#filter-apply').addEventListener('click', () => {
+  setFiltersOpen(false);
+  filterToggle.focus();
+});
 document.querySelector('.search-trigger').addEventListener('click', () => {
-  category = 'Todas';
+  resetFilters();
   renderCatalog();
   search.focus();
 });

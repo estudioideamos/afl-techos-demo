@@ -1,6 +1,6 @@
 # AFL Techos · Demo de rediseño
 
-Vidriera de AFL Techos en español. Incluye ocho productos con fotos, fichas, precios de referencia, búsqueda, filtros y orden por precio. Cada ficha enlaza a la tienda oficial. La selección local permite preparar una consulta comercial en WhatsApp.
+Vidriera de AFL Techos en español. Incluye ocho productos con fotos, fichas, precios de referencia, búsqueda, filtros por categoría y precio, orden por precio y vista rápida con cantidad. Cada ficha enlaza a la tienda oficial. La selección local permite preparar una consulta comercial en WhatsApp.
 
 ## Vista local
 
