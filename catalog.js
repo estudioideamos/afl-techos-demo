@@ -1,5 +1,6 @@
 const { products: catalog, categories: categoryInfo, editorial } =
   typeof module !== 'undefined' ? require('./inventory.js') : aflInventory;
+const productFraming = typeof module !== 'undefined' ? require('./product-media.js') : aflProductFraming;
 
 const officialStore = 'https://afltechos.com.ar/producto/';
 const cardSurcharge = 0.10;
@@ -50,10 +51,14 @@ function variantPicker(product, context = 'quick') {
 function productCard(product, root) {
   const path = root + productPath(product);
   const name = escapeHtml(product.name);
+  const framing = productFraming[product.images[0].split('/').pop()];
+  const frame = framing
+    ? ` data-framed style="--media-scale:${framing[0]};--media-x:${framing[1]}%;--media-y:${framing[2]}%"`
+    : '';
   return `
     <article class="product-card">
       <div class="product-media">
-        <a class="product-image" href="${path}" aria-label="Ver ficha de ${name}">
+        <a class="product-image" href="${path}" aria-label="Ver ficha de ${name}"${frame}>
           <img src="${getProductImage(product, root)}" alt="" loading="lazy" width="300" height="240">
         </a>
         ${product.onSale ? '<span class="sale-flag">Oferta</span>' : ''}

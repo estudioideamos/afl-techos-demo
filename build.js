@@ -79,7 +79,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
   <link rel="stylesheet" href="${root}carousel.css">
   <script src="${root}carousel.js?v=detalle" defer></script>
   <link rel="stylesheet" href="${root}brand-band.css?v=calibre">
-  <link rel="stylesheet" href="${root}order-process.css">
+  <link rel="stylesheet" href="${root}order-process.css?v=integrada">
   <script src="${root}order-process.js" defer></script>`
   };
   let output = layout.replace('{{content}}', () => content(root));
