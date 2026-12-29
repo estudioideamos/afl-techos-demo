@@ -6,16 +6,6 @@
   gap: clamp(18px, 4.4vw, 68px);
   align-items: start;
 }
-.single-product .afl-woo > .woocommerce-breadcrumb,
-.breadcrumbs {
-  margin-bottom: clamp(11px, 1.8vw, 23px);
-}
-.single-product .afl-woo > .woocommerce-breadcrumb {
-  padding-bottom: 11px;
-  border-bottom: 1px solid #e3ebf2;
-  color: #566c81;
-  font-size: .77rem;
-}
 .single-product div.product .afl-product-stage div.images,
 .single-product div.product .afl-product-stage div.summary {
   float: none;

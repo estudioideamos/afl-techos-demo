@@ -412,11 +412,9 @@ nav a { padding-block: 8px; }
 }
 /* Shared navigation and page composition */
 #navigation a[aria-current] { color: var(--blue-deep); box-shadow: inset 0 -2px var(--red); }
-.breadcrumbs { position: static; display: block; padding: 20px 0; background: transparent; border: 0; box-shadow: none; }
-.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; list-style: none; padding: 0; margin: 0; font-size: .77rem; font-weight: 750; }
-.breadcrumbs li + li::before { content: "/"; display: inline-block; color: #748698; margin-right: 9px; }
-.breadcrumbs a { padding: 0; color: var(--blue-deep); }
-.breadcrumbs li[aria-current] { color: var(--muted); }
+main > .wrap:first-child:has(> .page-heading),
+main > .category-archive > .wrap:first-child,
+main > .item-page:first-child { padding-top: clamp(17px, 2vw, 28px); }
 .page-heading {
   display: grid;
   grid-template-columns: 1fr;
@@ -516,8 +514,6 @@ html[data-root="../"] .catalog, html[data-root="../../"] .catalog { padding-bloc
   .page-heading:has(img), .item-page, .contact-page, .story-grid { grid-template-columns: 1fr; }
   .page-heading > img { min-height: 0; height: clamp(155px,50vw,300px); }
   .page-heading h1, .item-copy h1 { font-size: clamp(3.05rem,12vw,5.15rem); }
-  .breadcrumbs { padding-block: 15px; }
-  .breadcrumbs ol { font-size: .69rem; }
   .item-photo { aspect-ratio: 1.20; }
   .item-copy { padding-block: 0; }
   .item-thumbs button { width: 62px; height: 53px; }
