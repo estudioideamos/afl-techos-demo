@@ -48,7 +48,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     root,
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
-    preload: route ? '' : `  <link rel="preload" href="${root}assets/campana-afl.webp" as="image">`
+    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-impacto.webp" as="image">`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
