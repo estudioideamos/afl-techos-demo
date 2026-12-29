@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-root="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Demo del catálogo de AFL Techos. Chapas, policarbonatos, aislantes y materiales para construcción en Victoria, Buenos Aires.">
+  <meta name="description" content="Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.">
   <meta name="theme-color" content="#ffffff">
-  <title>AFL Techos | Materiales para construir</title>
-  <link rel="icon" href="assets/logo.png">
-  <link rel="preload" href="assets/hero-obra.webp" as="image">
+  <title>Materiales para construir | AFL Techos</title>
+  <link rel="icon" href="./assets/logo.png">
+  <link rel="preload" href="./assets/hero-obra.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=obra">
-  <script src="catalog.js" defer></script>
-  <script src="app.js?v=obra" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=pages">
+  <script src="./catalog.js?v=pages" defer></script>
+  <script src="./app.js?v=pages" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -45,25 +45,31 @@
       <a href="tel:+541132211884">Línea directa · (11) 3221-1884</a>
     </div></div>
     <div class="wrap nav-inner">
-      <a class="brand" href="#inicio" aria-label="AFL Techos, inicio"><img src="assets/logo-light.png" width="128" height="37" alt="AFL"></a>
+      <a class="brand" href="./" aria-label="AFL Techos, inicio"><img src="./assets/logo-light.png" width="128" height="37" alt="AFL"></a>
       <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
       <nav id="navigation" aria-label="Principal">
-        <a href="#catalogo">Tienda</a>
-        <a href="#categorias">Categorías</a>
-        <a href="#profesionales">Profesionales</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#asesoramiento">Contacto</a>
+        <details class="store-menu">
+    <summary>Tienda <svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <div class="store-menu-panel">
+      <div class="store-menu-feature"><p class="eyebrow"><span></span> Tienda AFL</p><p class="store-menu-title">Equipá tu obra.</p>
+        <a class="button primary" href="./tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="./categoria/chapas/">Chapas para techos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/revestimientos/">Revestimientos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/construccion-en-seco/">Construcción en seco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/canos-y-hierros/">Caños y hierros <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/zingueria/">Zinguería <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/accesorios-y-membranas/">Accesorios y membranas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="./categoria/chapas-lisas/">Chapas lisas <svg aria-hidden="true"><use href="#up"/></svg></a></li></ul><a class="text-link" href="./categorias/">Explorar categorías <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+  </details>
+        <a href="./profesionales/">Profesionales</a>
+        <a href="./nosotros/">Nosotros</a>
+        <a href="./contacto/">Contacto</a>
       </nav>
       <div class="nav-tools">
-        <button class="icon-button search-trigger" type="button" aria-label="Buscar productos"><svg><use href="#search"/></svg></button>
+        <a class="icon-button search-trigger" href="./tienda/#search-input" aria-label="Buscar productos"><svg><use href="#search"/></svg></a>
         <button class="bag-trigger" type="button" aria-label="Abrir selección, 0 productos"><svg><use href="#bag"/></svg><span class="bag-label">Mi selección</span><span id="bag-count">0</span></button>
       </div>
     </div>
   </header>
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
       <div class="hero-media">
-        <img class="hero-photo" src="assets/hero-obra.webp" fetchpriority="high" width="1774" height="887" alt="Cubierta industrial de chapa acanalada en acero galvanizado y naranja a plena luz">
+        <img class="hero-photo" src="./assets/hero-obra.webp" fetchpriority="high" width="1774" height="887" alt="Cubierta industrial de chapa acanalada en acero galvanizado y naranja a plena luz">
         <div class="hero-mark" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
       <div class="wrap hero-inner">
@@ -72,88 +78,124 @@
           <h1 id="hero-title">La obra<br>empieza <em>arriba.</em></h1>
           <p>Chapas, aislantes y materiales para cubrir, construir y terminar tu obra.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#catalogo">Comprar materiales <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button primary" href="./tienda/">Comprar materiales <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="hero-quote" href="https://wa.me/5491165521738">Pedir presupuesto <svg aria-hidden="true"><use href="#up"/></svg></a>
           </div>
         </div>
-        <a class="hero-feature" href="#catalogo" data-category="Chapas">
+        <a class="hero-feature" href="./categoria/chapas/">
           <span>Chapas para techos <small>Ver perfiles y precios</small></span>
           <svg aria-hidden="true"><use href="#up"/></svg>
         </a>
       </div>
     </section>
-    <div class="benefits"><div class="wrap benefits-inner">
+<div class="benefits"><div class="wrap benefits-inner">
       <span><svg><use href="#truck"/></svg> Envíos con flota propia</span>
       <span><svg><use href="#card"/></svg> Financiación en cuotas</span>
       <span><svg><use href="#pin"/></svg> Retiro en Victoria</span>
     </div></div>
-    <section class="section wrap materials" id="categorias" aria-labelledby="category-title">
+<section class="section wrap materials" id="categorias" aria-labelledby="category-title">
       <div class="section-heading">
         <div><p class="eyebrow"><span></span> Comprá por categoría</p><h2 id="category-title">El material cambia todo.</h2></div>
-        <a class="text-link" href="#catalogo" data-category="Todas">Ver todo el catálogo <svg><use href="#up"/></svg></a>
+        <a class="text-link" href="./tienda/">Ver todo el catálogo <svg><use href="#up"/></svg></a>
       </div>
       <div class="category-grid">
-        <a class="category-card" href="#catalogo" data-category="Chapas">
-          <img src="assets/obra-chapas.webp" alt="" loading="lazy" width="512" height="700">
+        <a class="category-card" href="./categoria/chapas/">
+          <img src="./assets/obra-chapas.webp" alt="" loading="lazy" width="512" height="700">
           <div><h3>Chapas para techos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
         </a>
-        <a class="category-card" href="#catalogo" data-category="Policarbonatos">
-          <img src="assets/obra-policarbonato.webp" alt="" loading="lazy" width="512" height="700">
+        <a class="category-card" href="./categoria/policarbonatos/">
+          <img src="./assets/obra-policarbonato.webp" alt="" loading="lazy" width="512" height="700">
           <div><h3>Policarbonatos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
         </a>
-        <a class="category-card" href="#catalogo" data-category="Revestimientos">
-          <img src="assets/obra-revestimientos.webp" alt="" loading="lazy" width="512" height="700">
+        <a class="category-card" href="./categoria/revestimientos/">
+          <img src="./assets/obra-revestimientos.webp" alt="" loading="lazy" width="512" height="700">
           <div><h3>Revestimientos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
         </a>
       </div>
       <div class="category-links" aria-label="Más categorías">
-        <a href="#catalogo" data-category="Aislantes">Aislantes <svg><use href="#up"/></svg></a>
-        <a href="#catalogo" data-category="Caños y hierros">Caños y hierros <svg><use href="#up"/></svg></a>
-        <a href="#catalogo" data-category="Construcción en seco">Construcción en seco <svg><use href="#up"/></svg></a>
-        <a href="#catalogo" data-category="Zinguería">Zinguería <svg><use href="#up"/></svg></a>
+        <a href="./categoria/aislantes/">Aislantes <svg><use href="#up"/></svg></a>
+        <a href="./categoria/canos-y-hierros/">Caños y hierros <svg><use href="#up"/></svg></a>
+        <a href="./categoria/construccion-en-seco/">Construcción en seco <svg><use href="#up"/></svg></a>
+        <a href="./categoria/zingueria/">Zinguería <svg><use href="#up"/></svg></a>
       </div>
     </section>
-    <section class="catalog section" id="catalogo" aria-labelledby="catalog-title"><div class="wrap">
-      <div class="section-heading shop-heading">
-        <div><p class="eyebrow"><span></span> Tienda online</p><h2 id="catalog-title">Equipá tu obra.</h2></div>
-        <label class="search-field"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="search-input" placeholder="Buscar por material o medida…" aria-label="Buscar productos"></label>
+<section class="section wrap suggestions" aria-label="Productos destacados">
+    <div class="section-heading"><div><p class="eyebrow"><span></span> Tienda online</p><h2>Productos destacados</h2></div><a class="text-link" href="./tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="product-grid">
+    <article class="product-card">
+      <div class="product-media">
+        <a class="product-image" href="./producto/chapa-trapezoidal-101-prepintada/" aria-label="Ver ficha de Chapa trapezoidal T101">
+          <img src="./assets/trapezoidal.webp" alt="" loading="lazy" width="300" height="240">
+        </a>
+        <button class="quick-view" type="button" data-detail="trapezoidal" aria-label="Vista rápida de Chapa trapezoidal T101"><svg aria-hidden="true"><use href="#eye"/></svg> <span>Vista rápida</span></button>
       </div>
-      <div class="shop-layout">
-        <div class="shop-toolbar">
-          <div class="shop-summary">
-            <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="shop-filters"><svg aria-hidden="true"><use href="#sliders"/></svg> Filtros <span id="filter-count" hidden></span></button>
-            <p class="results" id="results" role="status"></p>
-          </div>
-          <label class="sort-field"><span>Ordenar por</span>
-            <select id="catalog-sort">
-              <option value="featured">Destacados</option>
-              <option value="low">Menor precio</option>
-              <option value="high">Mayor precio</option>
-            </select>
-          </label>
-        </div>
-        <aside class="shop-filters" id="shop-filters" aria-label="Filtros de tienda">
-          <div class="filter-head"><h3>Filtros</h3><button type="button" class="filter-clear" data-clear-filters hidden>Limpiar</button></div>
-          <h4 id="filter-categories-label">Categorías</h4>
-          <div class="filters" id="filters" role="group" aria-labelledby="filter-categories-label"></div>
-          <fieldset class="price-filter">
-            <legend>Precio de referencia</legend>
-            <label><input type="radio" name="price-band" value="all" checked> Todos los precios</label>
-            <label><input type="radio" name="price-band" value="low"> Hasta $30.000</label>
-            <label><input type="radio" name="price-band" value="mid"> Más de $30.000 a $60.000</label>
-            <label><input type="radio" name="price-band" value="high"> Más de $60.000</label>
-          </fieldset>
-          <button class="button primary filter-apply" id="filter-apply" type="button">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </aside>
-        <div class="shop-results">
-          <div id="active-filters" class="active-filters" hidden></div>
-          <div class="product-grid" id="products"></div>
-          <noscript>Activá JavaScript para explorar la demo o <a href="https://afltechos.com.ar/">visitá la tienda oficial</a>.</noscript>
-          <p class="catalog-note">Precios de referencia en pesos argentinos por transferencia. Confirmá el importe y el stock en la tienda oficial.</p>
+      <div class="product-copy">
+        <a class="kind" href="./categoria/chapas/">Chapas</a>
+        <h3><a class="product-title" href="./producto/chapa-trapezoidal-101-prepintada/">Chapa trapezoidal T101</a></h3>
+        <p class="spec">Acero prepintado · Perfil trapezoidal</p>
+        <p class="price product-price">Desde $ 13.500</p>
+        <div class="product-bottom">
+          <a class="product-shop" href="./producto/chapa-trapezoidal-101-prepintada/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="add" type="button" data-add="trapezoidal" aria-label="Sumar Chapa trapezoidal T101 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
-    </div></section>
-    <section class="section trade" id="profesionales" aria-labelledby="trade-title">
+    </article>
+    <article class="product-card">
+      <div class="product-media">
+        <a class="product-image" href="./producto/placa-policarbonato-alveolar-4-mm-2/" aria-label="Ver ficha de Policarbonato alveolar 4 mm">
+          <img src="./assets/policarbonato.webp" alt="" loading="lazy" width="300" height="240">
+        </a>
+        <button class="quick-view" type="button" data-detail="policarbonato" aria-label="Vista rápida de Policarbonato alveolar 4 mm"><svg aria-hidden="true"><use href="#eye"/></svg> <span>Vista rápida</span></button>
+      </div>
+      <div class="product-copy">
+        <a class="kind" href="./categoria/policarbonatos/">Policarbonatos</a>
+        <h3><a class="product-title" href="./producto/placa-policarbonato-alveolar-4-mm-2/">Policarbonato alveolar 4 mm</a></h3>
+        <p class="spec">Ancho 2,10 m · Cristal o fumé</p>
+        <p class="price product-price">Desde $ 36.990</p>
+        <div class="product-bottom">
+          <a class="product-shop" href="./producto/placa-policarbonato-alveolar-4-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="add" type="button" data-add="policarbonato" aria-label="Sumar Policarbonato alveolar 4 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="product-media">
+        <a class="product-image" href="./producto/aislante-termico-aluminizado-5-mm-1x20-m/" aria-label="Ver ficha de Aislante térmico aluminizado">
+          <img src="./assets/aislante.webp" alt="" loading="lazy" width="300" height="240">
+        </a>
+        <button class="quick-view" type="button" data-detail="aislante" aria-label="Vista rápida de Aislante térmico aluminizado"><svg aria-hidden="true"><use href="#eye"/></svg> <span>Vista rápida</span></button>
+      </div>
+      <div class="product-copy">
+        <a class="kind" href="./categoria/aislantes/">Aislantes</a>
+        <h3><a class="product-title" href="./producto/aislante-termico-aluminizado-5-mm-1x20-m/">Aislante térmico aluminizado</a></h3>
+        <p class="spec">5 mm · Rollo de 1 × 20 m</p>
+        <p class="price product-price">$ 32.990</p>
+        <div class="product-bottom">
+          <a class="product-shop" href="./producto/aislante-termico-aluminizado-5-mm-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="add" type="button" data-add="aislante" aria-label="Sumar Aislante térmico aluminizado a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <article class="product-card">
+      <div class="product-media">
+        <a class="product-image" href="./producto/wall-panel-de-pvc-16cm-x-290mts/" aria-label="Ver ficha de Wall Panel de PVC">
+          <img src="./assets/wallpanel.webp" alt="" loading="lazy" width="300" height="240">
+        </a>
+        <button class="quick-view" type="button" data-detail="wallpanel" aria-label="Vista rápida de Wall Panel de PVC"><svg aria-hidden="true"><use href="#eye"/></svg> <span>Vista rápida</span></button>
+      </div>
+      <div class="product-copy">
+        <a class="kind" href="./categoria/revestimientos/">Revestimientos</a>
+        <h3><a class="product-title" href="./producto/wall-panel-de-pvc-16cm-x-290mts/">Wall Panel de PVC</a></h3>
+        <p class="spec">16 cm × 2,90 m · Varios acabados</p>
+        <p class="price product-price">$ 16.800</p>
+        <div class="product-bottom">
+          <a class="product-shop" href="./producto/wall-panel-de-pvc-16cm-x-290mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="add" type="button" data-add="wallpanel" aria-label="Sumar Wall Panel de PVC a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        </div>
+      </div>
+    </article></div>
+  </section>
+<section class="section trade" id="profesionales" aria-labelledby="trade-title">
       <div class="wrap trade-panel">
         <div class="trade-copy">
           <p class="eyebrow"><span></span> Venta a profesionales</p>
@@ -164,14 +206,14 @@
             <a class="text-link" href="mailto:ventas@afltechos.com.ar?subject=Presupuesto%20de%20obra">Enviar por correo <svg><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <img src="assets/profesionales.webp" alt="Manos revisando planos y muestras de chapa" width="750" height="820" loading="lazy">
+        <img src="./assets/profesionales.webp" alt="Manos revisando planos y muestras de chapa" width="750" height="820" loading="lazy">
       </div>
     </section>
-    <section class="section services" id="servicios" aria-labelledby="services-title">
+<section class="section services" id="servicios" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-heading">
           <div><p class="eyebrow"><span></span> Servicios</p><h2 id="services-title">De la consulta a la entrega.</h2></div>
-          <a class="text-link" href="https://afltechos.com.ar/servicios/">Conocé los servicios <svg><use href="#up"/></svg></a>
+          <a class="text-link" href="./servicios/">Conocé los servicios <svg><use href="#up"/></svg></a>
         </div>
         <div class="service-grid">
           <article><div class="service-icon"><svg><use href="#chat"/></svg></div><h3>Asesoramiento técnico</h3><p>Revisamos con vos los materiales y las medidas que requiere tu proyecto.</p></article>
@@ -180,29 +222,7 @@
         </div>
       </div>
     </section>
-    <section class="section about" id="empresa" aria-labelledby="about-title">
-      <div class="wrap about-inner">
-        <img src="assets/materiales.webp" alt="Chapas metálicas apiladas en un depósito luminoso" width="750" height="820" loading="lazy">
-        <div>
-          <p class="eyebrow"><span></span> Sobre AFL Techos</p>
-          <h2 id="about-title">Materiales y atención en Victoria.</h2>
-          <p>Comercializamos materiales para cubiertas, estructuras y terminaciones. En nuestro local y depósito podés consultar opciones con el equipo de ventas y coordinar el despacho.</p>
-          <a class="text-link" href="https://afltechos.com.ar/nosotros/">Conocé a AFL Techos <svg><use href="#up"/></svg></a>
-        </div>
-      </div>
-    </section>
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="wrap faq-inner">
-        <div><p class="eyebrow"><span></span> Antes de comprar</p><h2 id="faq-title">Preguntas frecuentes.</h2></div>
-        <div class="faq-list">
-          <details><summary>¿Puedo pedir una cotización por volumen?<svg><use href="#plus"/></svg></summary><p>Sí. Mandanos los productos, las medidas y las cantidades que necesitás. El equipo de ventas prepara el presupuesto sin cargo.</p></details>
-          <details><summary>¿Cómo coordino el envío a obra?<svg><use href="#plus"/></svg></summary><p>Indicá la localidad y la dirección al consultar. AFL te confirma el costo y las fechas disponibles para la entrega.</p></details>
-          <details><summary>¿Puedo pagar en cuotas?<svg><use href="#plus"/></svg></summary><p>La tienda oficial muestra las opciones de financiación con tarjeta en la ficha de cada producto.</p></details>
-          <details><summary>¿Dónde puedo retirar mi pedido?<svg><use href="#plus"/></svg></summary><p>Consultá por el retiro en el local de Victoria, en Malvinas Argentinas 2137/42, y coordiná el horario con AFL.</p></details>
-        </div>
-      </div>
-    </section>
-    <section class="contact" id="asesoramiento" aria-labelledby="contact-title">
+<section class="contact" id="asesoramiento" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div>
           <p class="eyebrow"><span></span> Ventas y atención</p>
@@ -222,10 +242,10 @@
   </main>
   <footer class="footer"><div class="wrap">
     <div class="footer-inner">
-      <div><a class="brand" href="#inicio" aria-label="AFL Techos, volver al inicio"><img src="assets/logo-light.png" width="112" height="32" alt="AFL"></a><p>Materiales para la construcción.<br>Victoria, Buenos Aires.</p></div>
-      <div><h2>Tienda</h2><a href="#categorias">Categorías</a><a href="#catalogo">Catálogo</a><a href="https://afltechos.com.ar/">Tienda oficial <svg><use href="#up"/></svg></a></div>
-      <div><h2>Empresa</h2><a href="#empresa">Sobre AFL</a><a href="#profesionales">Profesionales</a><a href="#servicios">Servicios</a></div>
-      <div><h2>Ventas</h2><a href="#asesoramiento">Contacto y horarios</a><a href="https://wa.me/5491165521738">WhatsApp <svg><use href="#up"/></svg></a></div>
+      <div><a class="brand" href="./" aria-label="AFL Techos, volver al inicio"><img src="./assets/logo-light.png" width="112" height="32" alt="AFL"></a><p>Materiales para la construcción.<br>Victoria, Buenos Aires.</p></div>
+      <div><h2>Tienda</h2><a href="./categorias/">Categorías</a><a href="./tienda/">Catálogo</a><a href="https://afltechos.com.ar/">Tienda oficial <svg><use href="#up"/></svg></a></div>
+      <div><h2>Empresa</h2><a href="./nosotros/">Sobre AFL</a><a href="./profesionales/">Profesionales</a><a href="./servicios/">Servicios</a></div>
+      <div><h2>Ventas</h2><a href="./contacto/">Contacto y horarios</a><a href="https://wa.me/5491165521738">WhatsApp <svg><use href="#up"/></svg></a></div>
     </div>
     <div class="footer-bottom">AFL Techos · Demo de rediseño</div>
   </div></footer>
