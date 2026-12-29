@@ -119,7 +119,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}catalog-pagination.css">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}catalog-pagination.css">\n  <link rel="stylesheet" href="${root}catalog-sort.css">` : '',
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">

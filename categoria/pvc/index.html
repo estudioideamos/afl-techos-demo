@@ -21,8 +21,9 @@
   <link rel="stylesheet" href="../../product-page.css?v=nitidez">
   <link rel="stylesheet" href="../../category-archive.css?v=panorama">
   <link rel="stylesheet" href="../../catalog-pagination.css">
+  <link rel="stylesheet" href="../../catalog-sort.css">
   <link rel="stylesheet" href="../../cart-drawer.css">
-  <script src="../../variant-select.js" defer></script>
+  <script src="../../variant-select.js?v=orden" defer></script>
   <script src="../../product-quantity.js" defer></script>
   <script src="../../footer-glow.js?v=footer" defer></script>
   <script src="../../inventory.js?v=full" defer></script>
@@ -141,13 +142,13 @@
             <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="shop-filters"><svg aria-hidden="true"><use href="#sliders"/></svg> Filtros <span id="filter-count" hidden></span></button>
             <p class="results" id="results" role="status">3 productos</p>
           </div>
-          <label class="sort-field"><span>Ordenar por</span>
+          <div class="sort-field"><label for="catalog-sort">Ordenar por</label>
             <select id="catalog-sort">
               <option value="featured">Destacados</option>
               <option value="low">Menor precio</option>
               <option value="high">Mayor precio</option>
             </select>
-          </label>
+          </div>
         </div>
         <aside class="shop-filters" id="shop-filters" aria-label="Filtros de tienda">
           <div class="filter-head"><h3>Filtros</h3><button type="button" class="filter-clear" data-clear-filters hidden>Limpiar</button></div>

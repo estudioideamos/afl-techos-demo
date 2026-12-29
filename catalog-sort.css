@@ -1,0 +1,130 @@
+select.afl-select-native:is(#catalog-sort, .woocommerce-ordering .orderby),
+.sort-field:has(.afl-sort) > label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  border: 0 !important;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.woocommerce .woocommerce-ordering:has(.afl-sort) {
+  margin: 0 0 0 auto;
+  max-width: 100%;
+}
+.shop-toolbar:has(.afl-sort) { flex-wrap: wrap; }
+.sort-field:has(.afl-sort) { margin-inline-start: auto; max-width: 100%; }
+.afl-sort {
+  --sort-ink: #102940;
+  --sort-slate: #4b667e;
+  --sort-line: #cbdcea;
+  --sort-red: #b92824;
+  position: relative;
+  width: clamp(150px, 47vw, 255px);
+  max-width: 100%;
+}
+.afl-sort:has([aria-expanded="true"]) { z-index: 16; }
+.afl-sort .afl-select-trigger {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 53px;
+  padding: 6px 9px;
+  border: 1px solid var(--sort-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sort-ink);
+  box-shadow: 0 2px 5px rgb(15 37 61 / 7%);
+  text-align: left;
+  font-family: var(--body);
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.afl-sort .afl-select-trigger:hover { border-color: #7395b1; }
+.afl-sort .afl-select-trigger[aria-expanded="true"] {
+  border-color: #6d91ae;
+  box-shadow: 0 0 0 2px rgb(22 79 125 / 12%);
+}
+.afl-sort .afl-select-trigger:focus-visible { outline: 2px solid #0875bd; outline-offset: 3px; }
+.afl-sort-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #22608f;
+  border: 1px solid #d9e8f4;
+  border-radius: 6px;
+  background: linear-gradient(145deg,#f5faff,#e4eff8);
+}
+.afl-sort-icon svg, .afl-sort .afl-select-chevron, .afl-sort .afl-sort-check { width: 16px; height: 16px; }
+.afl-sort .afl-sort-icon svg { transform: none; }
+.afl-sort-copy { display: grid; gap: 3px; min-width: 0; }
+.afl-sort-caption {
+  color: var(--sort-slate);
+  font-size: .63rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.afl-sort .afl-select-value {
+  font-size: .82rem;
+  font-weight: 850;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.afl-sort .afl-select-chevron { color: #375d7c; transition: transform .18s ease; }
+.afl-sort [aria-expanded="true"] .afl-select-chevron { transform: rotate(180deg); }
+.afl-sort .afl-select-options {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto auto;
+  z-index: 1;
+  width: max(100%, 225px);
+  max-width: calc(100vw - 40px);
+  max-height: min(290px, 55dvh);
+  padding: 6px;
+  border: 1px solid var(--sort-line);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 15px 35px rgb(11 35 58 / 20%), 0 2px 7px rgb(11 35 58 / 8%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.afl-sort[data-open-up] .afl-select-options { inset: auto 0 calc(100% + 6px) auto; }
+.afl-sort .afl-select-options[hidden] { display: none; }
+.afl-sort .afl-select-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  color: var(--sort-ink);
+  font-size: .81rem;
+  line-height: 1.28;
+  font-weight: 720;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.afl-sort .afl-select-option[aria-selected="true"] {
+  background: #edf4fa;
+  box-shadow: inset 3px 0 var(--sort-red);
+  font-weight: 850;
+}
+.afl-sort .afl-select-option:hover, .afl-sort .afl-select-option[data-active] { background: #e1eef8; }
+.afl-sort .afl-sort-check { visibility: hidden; color: var(--sort-red); }
+.afl-sort [aria-selected="true"] .afl-sort-check { visibility: visible; }
+@media (max-width: 550px) {
+  .afl-sort .afl-select-trigger { gap: 6px; padding-inline: 7px; }
+  .afl-sort-icon { width: 26px; height: 26px; }
+  .afl-sort .afl-select-value { font-size: .76rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .afl-sort .afl-select-trigger, .afl-sort .afl-select-chevron { transition: none; }
+}

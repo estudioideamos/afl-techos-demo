@@ -1,17 +1,18 @@
-function enhanceVariantSelect(select, index) {
+function enhanceStoreSelect(select, index) {
   const label = select.labels?.[0];
-  const fieldName = label?.textContent.trim() || 'Presentación';
+  const sorting = select.matches('#catalog-sort, .woocommerce-ordering select.orderby');
+  const fieldName = sorting ? 'Ordenar por' : (label?.textContent.trim() || 'Presentación');
   const wrapper = document.createElement('div');
   const trigger = document.createElement('button');
   const menu = document.createElement('div');
   const value = document.createElement('span');
-  const menuId = 'afl-variant-options-' + index;
+  const menuId = 'afl-select-options-' + index;
   let active = -1;
   let open = false;
   let search = '';
   let lastSearch = 0;
 
-  wrapper.className = 'afl-select';
+  wrapper.className = sorting ? 'afl-select afl-sort' : 'afl-select';
   trigger.type = 'button';
   trigger.className = 'afl-select-trigger';
   trigger.setAttribute('role', 'combobox');
@@ -19,8 +20,19 @@ function enhanceVariantSelect(select, index) {
   trigger.setAttribute('aria-controls', menuId);
   trigger.setAttribute('aria-expanded', 'false');
   value.className = 'afl-select-value';
-  trigger.append(value);
-  trigger.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#chevron-down"/></svg>');
+  if (sorting) {
+    trigger.insertAdjacentHTML('beforeend', '<span class="afl-sort-icon"><svg aria-hidden="true"><use href="#sliders"/></svg></span>');
+    const copy = document.createElement('span');
+    copy.className = 'afl-sort-copy';
+    const caption = document.createElement('span');
+    caption.className = 'afl-sort-caption';
+    caption.textContent = 'Ordenar por';
+    copy.append(caption, value);
+    trigger.append(copy);
+  } else {
+    trigger.append(value);
+  }
+  trigger.insertAdjacentHTML('beforeend', '<svg class="afl-select-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>');
   menu.className = 'afl-select-options';
   menu.id = menuId;
   menu.setAttribute('role', 'listbox');
@@ -49,9 +61,19 @@ function enhanceVariantSelect(select, index) {
     'cristal': 'transparent'
   };
   const normalize = text => text.toLocaleLowerCase('es-AR').normalize('NFD').replace(/\p{M}/gu, '').trim();
+  const sortLabels = {
+    menu_order: 'Predeterminado',
+    popularity: 'Más populares',
+    rating: 'Mejor valorados',
+    date: 'Más recientes',
+    price: 'Precio de menor a mayor',
+    'price-desc': 'Precio de mayor a menor'
+  };
+  const optionText = option =>
+    (sorting && Object.hasOwn(sortLabels, option?.value) ? sortLabels[option.value] : option?.textContent.trim()) || 'Elegí una opción';
 
   function writeOption(target, option) {
-    const text = option?.textContent.trim() || 'Elegí una opción';
+    const text = optionText(option);
     target.replaceChildren();
     const color = colorOption && palette[normalize(text)];
     if (color) {
@@ -102,6 +124,7 @@ function enhanceVariantSelect(select, index) {
       row.setAttribute('aria-selected', String(option.selected));
       if (option.disabled) row.setAttribute('aria-disabled', 'true');
       writeOption(row, option);
+      if (sorting) row.insertAdjacentHTML('beforeend', '<svg class="afl-sort-check" aria-hidden="true"><use href="#check"/></svg>');
       return row;
     }));
     active = -1;
@@ -190,7 +213,7 @@ function enhanceVariantSelect(select, index) {
       const now = performance.now();
       search = (now - lastSearch < 670 ? search : '') + normalize(key);
       lastSearch = now;
-      const index = [...select.options].findIndex(option => !option.disabled && option.value && normalize(option.textContent).startsWith(search));
+      const index = [...select.options].findIndex(option => !option.disabled && option.value && normalize(optionText(option)).startsWith(search));
       if (index >= 0) setActive(index);
     }
   });
@@ -227,4 +250,6 @@ function enhanceVariantSelect(select, index) {
   sync();
 }
 
-document.querySelectorAll('.afl-product-buy .variations select, .item-buy .variant-picker select').forEach(enhanceVariantSelect);
+document.querySelectorAll(
+  '.afl-product-buy .variations select, .item-buy .variant-picker select, .woocommerce-ordering select.orderby, #catalog-sort'
+).forEach(enhanceStoreSelect);
