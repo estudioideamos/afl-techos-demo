@@ -37,7 +37,10 @@ function variantPicker(product) {
   return `<label class="variant-picker">Presentación
     <select data-variant-for="${product.id}">
       <option value="">Elegir presentación</option>
-      ${product.variations.map(option => `<option value="${option.id}">${escapeHtml(option.label)}${option.stock ? '' : ' · Sin stock'}</option>`).join('')}
+      ${product.variations.map(option => {
+        const unpublishedPrice = option.price === 0 && !option.query && product.price > 0;
+        return `<option value="${option.id}"${unpublishedPrice ? ' disabled' : ''}>${escapeHtml(option.label)}${unpublishedPrice ? ' · Consultar' : option.stock ? '' : ' · Sin stock'}</option>`;
+      }).join('')}
     </select>
   </label>`;
 }

@@ -260,3 +260,6 @@
   .footer-statement { font-size: clamp(3.3rem, 11.7vw, 6rem); }
   .editorial-materials .category-card h3 { font-size: clamp(1.22rem, 5.6vw, 2.4rem); }
 }
+
+.campaign-hero h1,.footer-statement,.page-heading h1,.item-copy h1 { line-height: .94; }
+.section-heading h2,.order-process h2 { line-height: .91; }
