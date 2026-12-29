@@ -1,13 +1,15 @@
 # AFL Techos · Demo de rediseño
 
-Catálogo estático en español para demostrar la propuesta visual y la navegación de AFL Techos. Incluye ocho productos con fichas, filtros, búsqueda y una selección guardada en el navegador. Los precios son de referencia y cada ficha enlaza al producto oficial. Las consultas se abren en el sitio de AFL.
+Vidriera de AFL Techos en español. Incluye ocho productos con fotos, fichas, precios de referencia, búsqueda, filtros y orden por precio. Cada ficha enlaza a la tienda oficial. La selección local permite preparar una consulta comercial en WhatsApp.
 
 ## Vista local
 
 Desde la raíz del repositorio, ejecutá `python -m http.server 8000` y abrí [localhost:8000](http://localhost:8000). El proyecto funciona sin compilación ni dependencias de ejecución adicionales.
 
-## Contenido
+## Estructura para la futura migración
 
-- `catalog.js` contiene la muestra de productos y sus enlaces.
-- El logo y las fotos de producto provienen de la [tienda oficial](https://afltechos.com.ar/).
-- La portada y las imágenes de categoría son ilustraciones fotográficas generadas para esta demo.
+- `catalog.js` reúne el contenido de la muestra, con identificadores, categorías, precios orientativos y slugs de la tienda actual.
+- `app.js` arma el listado y las fichas de la demo. Al migrar, el listado, los precios, el stock, las variaciones y la compra deben salir de WooCommerce.
+- `index.html` reúne las secciones comerciales, corporativas y de atención. `styles.css` contiene los estilos de la tienda y de esas secciones.
+- El logo y las fotos de producto provienen de la [tienda oficial](https://afltechos.com.ar/). El logo tiene una variante para fondo blanco. La portada y las imágenes editoriales son ilustraciones fotográficas generadas para la demo.
+- Los datos comerciales y de contacto provienen de las páginas oficiales de [Servicios](https://afltechos.com.ar/servicios/) y [Nosotros](https://afltechos.com.ar/nosotros/).

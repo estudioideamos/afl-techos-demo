@@ -2,8 +2,10 @@ const products = document.querySelector('#products');
 const filters = document.querySelector('#filters');
 const search = document.querySelector('#search-input');
 const results = document.querySelector('#results');
+const sort = document.querySelector('#catalog-sort');
 const detailDialog = document.querySelector('#product-dialog');
 const selectionDialog = document.querySelector('#selection-dialog');
+const quoteLink = document.querySelector('#selection-quote');
 const selectionItems = document.querySelector('#selection-items');
 const bag = document.querySelector('.bag-trigger');
 const menu = document.querySelector('.mobile-menu');
@@ -47,6 +49,8 @@ function renderCatalog() {
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === category));
   }
+  if (sort.value === 'low') visible.sort((first, second) => first.price - second.price);
+  if (sort.value === 'high') visible.sort((first, second) => second.price - first.price);
   results.textContent = visible.length === 1 ? '1 producto' : `${visible.length} productos`;
   products.innerHTML = visible.map(product => `
     <article class="product-card">
@@ -57,8 +61,9 @@ function renderCatalog() {
         <p class="kind">${product.category}</p>
         <h3><button class="product-title" type="button" data-detail="${product.id}">${product.name}</button></h3>
         <p class="spec">${product.spec}</p>
+        <p class="price product-price">${priceLabel(product)}</p>
         <div class="product-bottom">
-          <a class="price" href="${officialStore}${product.slug}/" title="Ver precio actualizado en AFL">${priceLabel(product)}</a>
+          <a class="product-shop" href="${officialStore}${product.slug}/" aria-label="${product.variablePrice ? 'Ver opciones de' : 'Comprar'} ${product.name} en AFL">${product.variablePrice ? 'Ver opciones' : 'Comprar'} ${icon('up')}</a>
           <button class="add" type="button" data-add="${product.id}" aria-label="Sumar ${product.name} a mi selección">${icon('plus')}</button>
         </div>
       </div>
@@ -89,7 +94,15 @@ function renderSelection(focusedQuantity) {
   const count = Object.values(selection).reduce((total, quantity) => total + quantity, 0);
   document.querySelector('#bag-count').textContent = count;
   bag.setAttribute('aria-label', `Abrir selección, ${count} ${count === 1 ? 'producto' : 'productos'}`);
-  selectionItems.innerHTML = catalog.filter(product => selection[product.id]).map(product => `
+  const selectedProducts = catalog.filter(product => selection[product.id]);
+  const lines = selectedProducts.map(product => `- ${selection[product.id]} × ${product.name}`);
+  const message = lines.length
+    ? ['Hola, AFL. Quisiera cotizar estos materiales:', ...lines].join('\n')
+    : 'Hola, AFL. Quisiera consultar por un presupuesto de materiales.';
+  const quoteUrl = new URL('https://wa.me/5491165521738');
+  quoteUrl.searchParams.set('text', message);
+  quoteLink.href = quoteUrl.href;
+  selectionItems.innerHTML = selectedProducts.map(product => `
     <article class="drawer-item">
       <img src="assets/${product.id}.webp" alt="">
       <h3>${product.name}</h3>
@@ -154,6 +167,7 @@ for (const dialog of [detailDialog, selectionDialog]) {
 }
 
 search.addEventListener('input', renderCatalog);
+sort.addEventListener('change', renderCatalog);
 document.querySelector('.search-trigger').addEventListener('click', () => {
   category = 'Todas';
   renderCatalog();
