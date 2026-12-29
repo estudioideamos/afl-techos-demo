@@ -17,16 +17,10 @@ function categoryCover(slug) {
   return categoryCover(category.parent);
 }
 
-function categoryBranch(slug) {
-  return [slug, ...Object.keys(categoryInfo)
-    .filter(child => categoryInfo[child].parent === slug)
-    .flatMap(categoryBranch)];
-}
+const roots = Object.keys(categoryInfo)
+  .filter(slug => !categoryInfo[slug].parent && slug !== 'sin-categoria');
 
-const roots = [...new Set([...Object.keys(featured), ...Object.keys(categoryInfo)
-  .filter(slug => !categoryInfo[slug].parent)])];
-
-const categorySlides = [...roots, ...roots.flatMap(slug => categoryBranch(slug).slice(1))]
+const categorySlides = [...new Set([...Object.keys(featured), ...roots])]
   .map(slug => ({ slug, image: categoryCover(slug) }));
 
 module.exports = { categoryCover, categorySlides };

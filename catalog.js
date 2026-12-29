@@ -26,9 +26,10 @@ function priceLabel(product, method = 'transfer') {
 }
 
 function priceBlock(product, css = '') {
+  const withPrefix = method => priceLabel(product, method).replace(/^Desde /, '<span class="price-from">Desde</span> ');
   return `<dl class="payment-prices ${css}">
-    <div><dt>Transferencia o depósito</dt><dd>${priceLabel(product)}</dd></div>
-    <div><dt>Tarjeta vía Mercado Pago</dt><dd>${priceLabel(product, 'card')}</dd></div>
+    <div><dt>Transferencia o depósito</dt><dd>${withPrefix('transfer')}</dd></div>
+    <div><dt>Tarjeta vía Mercado Pago</dt><dd>${withPrefix('card')}</dd></div>
   </dl>`;
 }
 

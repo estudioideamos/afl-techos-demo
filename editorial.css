@@ -288,7 +288,7 @@
   clip-path: none;
   background:
     linear-gradient(90deg, #071426 0%, #071426ee 21%, #09172aa6 43%, #08152722 70%, transparent 88%),
-    linear-gradient(0deg, #0611229f, transparent 31%);
+    linear-gradient(0deg, #06112257, transparent 30%);
 }
 .campaign-hero.impact-hero .hero-inner {
   min-height: clamp(600px, 47vw, 790px);
@@ -308,7 +308,7 @@
   box-shadow: 0 0 17px #f539307f;
 }
 .campaign-hero.impact-hero h1 {
-  font-size: clamp(5.25rem, 9.2vw, 10.2rem);
+  font-size: clamp(4.72rem, 8.28vw, 9.18rem);
   line-height: .87;
   color: #fff;
   letter-spacing: .006em;
@@ -321,14 +321,14 @@
   width: fit-content;
   max-width: 100%;
   margin: 6px 0 0 -10px;
-  padding: .055em .155em .135em;
+  padding: .14em .24em .15em;
   color: #fff;
   text-shadow: 0 2px 10px #560f11aa;
 }
 .campaign-hero.impact-hero h1 em::before {
   content: "";
   position: absolute;
-  inset: 3% 1% 0 0;
+  inset: 0;
   z-index: -1;
   background: linear-gradient(111deg,#a41618 0%,#d92020 65%,#ae181c 100%);
   clip-path: polygon(3% 0,100% 0,96% 100%,0 100%);
@@ -398,11 +398,37 @@
                 linear-gradient(90deg,#06132573 0%,transparent 79%);
   }
   .campaign-hero.impact-hero .eyebrow { margin-bottom: 14px; }
-  .campaign-hero.impact-hero h1 { font-size: clamp(3.15rem, 12.7vw, 6rem); line-height: .88; }
+  .campaign-hero.impact-hero h1 { font-size: clamp(2.84rem, 11.43vw, 5.4rem); line-height: .88; }
   .campaign-hero.impact-hero h1 em { margin-left: -4px; }
   .campaign-hero.impact-hero .hero-copy > p:not(.eyebrow) { margin: 12px 0 13px; font-size: .9rem; line-height: 1.5; }
   .campaign-hero.impact-hero .hero-feature { bottom: 9px; left: 0; right: auto; padding: 5px 6px 5px 9px; }
   .campaign-hero.impact-hero .hero-feature svg { width: 25px; height: 25px; }
   .hero-frame { top: 12px; gap: 3px; }
   .hero-frame span { width: 6px; height: 24px; }
+}
+
+/* White transition from the campaign into the catalog. */
+.home-shop-services.benefits-editorial {
+  padding-block: clamp(14px, 2vw, 26px);
+  background: #fff;
+  border-block: 0;
+}
+
+.home-shop-services .benefits-inner {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 0;
+  border-bottom: 1px solid #dfe8ef;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.home-shop-services .benefit-link { min-height: 60px; }
+.home-shop-services .benefit-link i { background: #edf4fa; box-shadow: none; }
+.home-shop-services .benefit-link i svg { color: #183b5d; }
+.home-shop-services .benefit-link:hover i svg { color: #fff; }
+
+@media (max-width: 620px) {
+  .home-shop-services .benefits-inner { grid-template-columns: 1fr; }
+  .home-shop-services .benefits-inner .benefit-link + .benefit-link { border-top: 1px solid #e0e9f0; border-left: 0; }
+  .home-shop-services .benefit-link { min-height: 47px; }
 }

@@ -7,12 +7,10 @@ const { categoryCover, categorySlides } = require('./category-media.js');
 
 function renderCategorySlides(root) {
   return categorySlides.map(({ slug, image }) => {
-    const info = categoryInfo[slug];
     const label = slug === 'home-deco' ? 'Revestimientos' : categoryTitle(slug);
-    const group = info.parent ? categoryTitle(info.parent) : '';
     return `<a class="category-slide" href="${root}${categoryPath(slug)}">
       <img src="${root}${image}" alt="" width="384" height="512" loading="lazy" decoding="async">
-      <div class="category-caption">${group ? `<p>${escapeHtml(group)}</p>` : ''}<h3>${escapeHtml(label)}</h3></div>
+      <div class="category-caption"><h3>${escapeHtml(label)}</h3></div>
       <span class="category-jump" aria-hidden="true">${icon('chevron-right')}</span>
     </a>`;
   }).join('\n');
@@ -63,7 +61,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     root,
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
-    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-impacto.webp" as="image">`,
+    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
   <script src="${root}carousel.js" defer></script>`
