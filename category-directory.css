@@ -171,7 +171,7 @@
   .directory-featured, .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory-featured .directory-card { min-height: 198px; }
   .directory-featured .directory-card:first-child { grid-column: 1 / -1; min-height: 230px; }
-  .directory-grid .directory-card { min-height: 168px; }
+  .directory-grid .directory-card { min-height: 168px; aspect-ratio: auto; }
   .directory-card-caption { padding-inline-end: 10px; }
   .directory-card h3, .directory-featured h2 { font-size: clamp(1.25rem, 5.3vw, 2.55rem); }
   .directory-chevron { inset-block: 10px auto; }
