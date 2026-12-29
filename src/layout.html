@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="{{root}}styles.css?v=edicion">
   <link rel="stylesheet" href="{{root}}editorial.css?v=acero">{{carouselAssets}}
   <link rel="stylesheet" href="{{root}}product-cards.css?v=acero">
+  <link rel="stylesheet" href="{{root}}store-refinements.css">
+  <link rel="stylesheet" href="{{root}}product-page.css">
   <script src="{{root}}inventory.js?v=full" defer></script>
   <script src="{{root}}catalog.js?v=acero" defer></script>
   <script src="{{root}}app.js?v=chevrons" defer></script>
@@ -80,9 +82,11 @@
   </main>
   <footer class="footer editorial-footer">
     <div class="footer-marquee" aria-label="Chapas, aislantes, policarbonatos y perfiles">
-      <div class="footer-motion" aria-hidden="true">
-        <span>Chapas <svg><use href="#spark"/></svg> Aislantes <svg><use href="#spark"/></svg> Policarbonatos <svg><use href="#spark"/></svg> Perfiles <svg><use href="#spark"/></svg></span>
-        <span>Chapas <svg><use href="#spark"/></svg> Aislantes <svg><use href="#spark"/></svg> Policarbonatos <svg><use href="#spark"/></svg> Perfiles <svg><use href="#spark"/></svg></span>
+      <div class="footer-marquee-window" aria-hidden="true">
+        <div class="footer-motion">
+          <span>Chapas <i></i> Aislantes <i></i> Policarbonatos <i></i> Perfiles <i></i></span>
+          <span>Chapas <i></i> Aislantes <i></i> Policarbonatos <i></i> Perfiles <i></i></span>
+        </div>
       </div>
       <button type="button" class="motion-toggle" aria-label="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
     </div>

@@ -40,17 +40,27 @@ function breadcrumbs(root, items) {
   )).join('')}</ol></nav>`;
 }
 
+const menuGroups = require('./menu-categories.json');
+const menuTemplate = fs.readFileSync('src/mega-menu.html', 'utf8').trim();
+
 function storeMenu(root, active) {
-  return `<details class="store-menu"${active ? ' data-active' : ''}>
-    <summary>Tienda ${icon('chevron-down')}</summary>
-    <div class="store-menu-panel">
-      <div class="store-menu-feature"><p class="eyebrow"><span></span> Tienda AFL</p><p class="store-menu-title">Equipá tu obra.</p>
-        <a class="button primary" href="${root}tienda/">Ver toda la tienda ${icon('chevron-right')}</a></div>
-      <div class="store-menu-directory"><p>Categorías</p><ul>${topCategories.map(key => (
-        `<li><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a></li>`
-      )).join('')}</ul><a class="text-link" href="${root}categorias/">Explorar categorías ${icon('chevron-right')}</a></div>
-    </div>
-  </details>`;
+  const other = topCategories.filter(slug =>
+    !['promociones', 'sin-categoria'].includes(slug) &&
+    !menuGroups.some(group => group.slugs.includes(slug))
+  );
+  const groups = other.length ? [...menuGroups, { title: 'Otras categorías', slugs: other }] : menuGroups;
+  const groupLinks = groups.map(group => `<div class="store-menu-group"><p>${escapeHtml(group.title)}</p><ul>${group.slugs.map(slug => `<li><a href="${root}${categoryPath(slug)}">${escapeHtml(slug === 'home-deco' ? 'Revestimientos' : categoryTitle(slug))} ${icon('chevron-right')}</a></li>`).join('')}</ul></div>`).join('');
+  const values = {
+    menuCurrent: active ? ' data-active' : '',
+    menuRoot: root,
+    shopHref: root + 'tienda/',
+    sheetsHref: root + categoryPath('chapas'),
+    polyHref: root + categoryPath('policarbonatos'),
+    categoriesHref: root + 'categorias/',
+    promotionsHref: root + categoryPath('promociones'),
+    menuGroups: groupLinks
+  };
+  return menuTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
 }
 
 function writePage(route, { title, description, attributes = '', current, shop = false, content }) {
@@ -158,7 +168,6 @@ function productPage(root, product) {
     <div class="item-copy">
       <a class="eyebrow" href="${root}${categoryPath(product.category)}"><span></span> ${escapeHtml(cat)}</a>
       <div class="item-title-row"><h1 id="item-title">${name}</h1><button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button></div>
-      ${product.short ? `<div class="item-description product-rich">${product.short}</div>` : ''}
       ${product.sku ? `<p class="item-spec">SKU ${escapeHtml(product.sku)}</p>` : ''}
       <div class="item-buy" data-variant-panel>
         ${variantPicker(product)}
@@ -180,7 +189,7 @@ function productPage(root, product) {
       </dl>
     </div>
   </section>
-  ${product.body || attributes || crossCategories ? `<section class="section wrap item-content"><div>${product.body ? `<h2>Descripción</h2><div class="product-rich">${product.body}</div>` : ''}${crossCategories ? `<div class="item-tags">${crossCategories}</div>` : ''}</div>${attributes}</section>` : ''}
+  ${product.short || product.body || attributes || crossCategories ? `<section class="section wrap item-content"><div>${product.short ? `<h2>Datos del producto</h2><div class="item-description product-rich">${product.short}</div>` : ''}${product.body ? `<h2>Descripción</h2><div class="product-rich">${product.body}</div>` : ''}${crossCategories ? `<div class="item-tags">${crossCategories}</div>` : ''}</div>${attributes}</section>` : ''}
   ${related.length ? productSection(root, 'Seguí explorando', 'Otros materiales', related, `<a class="text-link" href="${root}tienda/">Ver todo el catálogo ${icon('chevron-right')}</a>`) : ''}`;
 }
 
