@@ -192,7 +192,7 @@ function productPage(root, product) {
         <p class="payment-note">Importes de referencia. El precio con tarjeta incluye el 10% observado en el checkout de Mercado Pago. Confirmá el valor y las cuotas al comprar.</p>
         ${product.inStock ? '' : '<p class="stock-note">Sin stock en la última consulta.</p>'}
         <div class="detail-quantity" data-product-quantity>
-          <label>Cantidad <input type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required></label>
+          <div class="quantity"><label for="product-qty-${product.id}">Cantidad</label><input id="product-qty-${product.id}" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required></div>
           <button type="button" class="button outline" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
         </div>
         <p class="detail-feedback" role="status"></p>

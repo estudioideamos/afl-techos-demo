@@ -18,8 +18,9 @@
   <link rel="stylesheet" href="../../editorial.css?v=acero">
   <link rel="stylesheet" href="../../product-cards.css?v=calibre">
   <link rel="stylesheet" href="../../store-refinements.css?v=calibre">
-  <link rel="stylesheet" href="../../product-page.css?v=variantes">
+  <link rel="stylesheet" href="../../product-page.css?v=cantidad">
   <script src="../../variant-select.js" defer></script>
+  <script src="../../product-quantity.js" defer></script>
   <script src="../../footer-glow.js?v=footer" defer></script>
   <script src="../../inventory.js?v=full" defer></script>
   <script src="../../catalog.js?v=variantes" defer></script>
@@ -126,7 +127,7 @@
         <p class="payment-note">Importes de referencia. El precio con tarjeta incluye el 10% observado en el checkout de Mercado Pago. Confirmá el valor y las cuotas al comprar.</p>
 
         <div class="detail-quantity" data-product-quantity>
-          <label>Cantidad <input type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required></label>
+          <div class="quantity"><label for="product-qty-wc-3003">Cantidad</label><input id="product-qty-wc-3003" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required></div>
           <button type="button" class="button outline" data-add="wc-3003">Sumar a mi selección <svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
         <p class="detail-feedback" role="status"></p>
