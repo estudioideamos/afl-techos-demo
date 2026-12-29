@@ -1,6 +1,7 @@
 const { products: catalog, categories: categoryInfo, editorial } =
   typeof module !== 'undefined' ? require('./inventory.js') : aflInventory;
 const productFraming = typeof module !== 'undefined' ? require('./product-media.js') : aflProductFraming;
+const productResolutions = typeof module !== 'undefined' ? require('./product-resolutions.js') : aflProductResolutions;
 
 const officialStore = 'https://afltechos.com.ar/producto/';
 const cardSurcharge = 0.10;
@@ -15,7 +16,12 @@ const productPath = product => `producto/${product.slug}/`;
 const categoryPath = key => `categoria/${key}/`;
 const categoryTitle = key => categoryInfo[key]?.title || 'Productos';
 const categoryMatches = (product, key) => !key || product.groups.includes(key);
-const assetUrl = (image, root) => image.startsWith('https://') ? image : root + image;
+const imageResolution = image => image.startsWith('assets/store/') ? productResolutions[image.split('/').pop()] : undefined;
+const assetUrl = (image, root) => image.startsWith('https://') ? image : root + (imageResolution(image)?.file || image);
+const imageSources = (image, root) => {
+  const resolution = imageResolution(image);
+  return resolution?.preview ? `${root}${resolution.preview} ${resolution.previewWidth}w, ${root}${resolution.file} ${resolution.width}w` : '';
+};
 const getProductImage = (product, root) => assetUrl(product.images[0], root);
 
 function priceLabel(product, method = 'transfer') {
@@ -51,15 +57,19 @@ function variantPicker(product, context = 'quick') {
 function productCard(product, root) {
   const path = root + productPath(product);
   const name = escapeHtml(product.name);
-  const framing = productFraming[product.images[0].split('/').pop()];
+  const image = product.images[0];
+  const resolution = imageResolution(image);
+  const framing = resolution && 'frame' in resolution ? resolution.frame : productFraming[image.split('/').pop()];
+  const srcset = imageSources(image, root);
+  const scale = framing ? Math.min(framing[0], resolution ? 2.8 : 1.35) : 1;
   const frame = framing
-    ? ` data-framed style="--media-scale:${framing[0]};--media-x:${framing[1]}%;--media-y:${framing[2]}%"`
+    ? ` data-framed style="--media-scale:${scale};--media-x:${framing[1] * scale / framing[0]}%;--media-y:${framing[2] * scale / framing[0]}%"`
     : '';
   return `
     <article class="product-card">
       <div class="product-media">
         <a class="product-image" href="${path}" aria-label="Ver ficha de ${name}"${frame}>
-          <img src="${getProductImage(product, root)}" alt="" loading="lazy" width="300" height="240">
+          <img src="${getProductImage(product, root)}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 700px) ${Math.ceil(50 * Math.max(1, scale))}vw, ${Math.ceil(340 * Math.max(1, scale))}px"` : ''} alt="" loading="lazy" width="300" height="240">
         </a>
         ${product.onSale ? '<span class="sale-flag">Oferta</span>' : ''}
         <button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button>
@@ -79,5 +89,5 @@ function productCard(product, root) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPicker, escapeHtml, icon, productCard, productPath, categoryPath, categoryTitle, categoryMatches, assetUrl, getProductImage };
+  module.exports = { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPicker, escapeHtml, icon, productCard, productPath, categoryPath, categoryTitle, categoryMatches, assetUrl, getProductImage, imageResolution };
 }

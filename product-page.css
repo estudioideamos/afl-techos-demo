@@ -782,7 +782,16 @@ body.single-product .afl-woo .woocommerce-tabs .product-story-heading h2 {
 .item-photo,
 .single-product div.product div.images .woocommerce-product-gallery__image img { aspect-ratio: 1.28; }
 .item-photo img,
-.single-product div.product div.images .woocommerce-product-gallery__image img { padding: clamp(8px,2.2vw,24px); }
+.single-product div.product div.images .woocommerce-product-gallery__image img:not(.zoomImg) {
+  padding: clamp(8px,2.2vw,24px);
+  object-fit: scale-down;
+}
+.product-photo-reference {
+  margin: 8px 4px 0;
+  color: #51697d;
+  font-size: .76rem;
+  line-height: 1.4;
+}
 .single-product div.product div.images .flex-viewport .woocommerce-product-gallery__image {
   border: 0;
   border-radius: 0;

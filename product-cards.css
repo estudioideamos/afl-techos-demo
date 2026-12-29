@@ -67,7 +67,7 @@
   height: 100%;
   padding: 7%;
   margin: 0;
-  object-fit: contain;
+  object-fit: scale-down;
   mix-blend-mode: multiply;
   background: transparent;
   transition: transform .35s cubic-bezier(.2,.65,.35,1);

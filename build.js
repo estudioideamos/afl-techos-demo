@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPicker, escapeHtml, icon,
-  productCard, productPath, categoryPath, categoryTitle, categoryMatches, assetUrl, getProductImage } = require('./catalog.js');
+  productCard, productPath, categoryPath, categoryTitle, categoryMatches, assetUrl, getProductImage, imageResolution } = require('./catalog.js');
 
 const { categoryCover, categorySlides } = require('./category-media.js');
 const archiveIntros = require('./category-archive.json');
@@ -206,7 +206,7 @@ function shopPage(root, category) {
         <h1>${escapeHtml(headline)}</h1><p class="archive-intro">${escapeHtml(intro)}</p>
         <a class="archive-hero-link" href="#catalogo">Ver productos ${icon('chevron-down')}</a>
       </div>
-      <figure class="archive-hero-media"><img${cover.startsWith('assets/store/') ? ' class="archive-product-photo"' : ''} src="${root}${cover}" alt="" fetchpriority="high"></figure>
+      <figure class="archive-hero-media"><img${cover.startsWith('assets/store/') ? ' class="archive-product-photo"' : ''} src="${assetUrl(cover, root)}" alt="" fetchpriority="high"></figure>
     </header>
     ${subnav}
     ${info.description ? `<div class="archive-description">${info.description}</div>` : ''}
@@ -234,7 +234,9 @@ function descriptionChapter(product) {
 function productPage(root, product) {
   const cat = categoryTitle(product.category);
   const related = catalog.filter(item => item.id !== product.id && categoryMatches(item, product.category)).slice(0, 4);
-  const gallery = product.images.map(image => assetUrl(image, root));
+  const alternate = imageResolution(product.images[0])?.alternate;
+  const gallery = product.images.filter((image, index) => index === 0 || image.split('/').pop() !== alternate)
+    .map(image => assetUrl(image, root));
   const official = officialStore + product.slug + '/';
   const whats = `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}`;
   const name = escapeHtml(product.name);
@@ -245,6 +247,7 @@ function productPage(root, product) {
   <section class="wrap item-page" aria-labelledby="item-title">
     <div class="item-gallery">
       <button class="item-photo" type="button" data-enlarge aria-label="Ampliar foto de ${name}"><img id="gallery-photo" src="${gallery[0]}" alt="${name}" width="660" height="550" fetchpriority="high"><span class="gallery-zoom">${icon('zoom')} Ampliar</span></button>
+      ${imageResolution(product.images[0])?.reference ? '<p class="product-photo-reference">Imagen de referencia</p>' : ''}
       ${gallery.length > 1 ? `<div class="item-thumbs" aria-label="Fotos del producto">${gallery.map((image, index) => (
         `<button type="button" data-gallery="${image}" aria-label="Ver foto ${index + 1} de ${name}" aria-pressed="${index === 0}"><img src="${image}" alt="" width="70" height="62"></button>`
       )).join('')}</div>` : ''}
