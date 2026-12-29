@@ -288,51 +288,37 @@
   z-index: 8;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-width: 52px;
-  min-height: 52px;
-  padding: 5px 14px 5px 5px;
-  border: 1px solid #3c566c;
-  border-radius: 999px;
-  background: #102b43;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
   color: #fff;
-  box-shadow: 0 7px 23px #091f3560;
-  font-size: .84rem;
-  font-weight: 850;
-  transition: transform .19s, box-shadow .19s, background-color .19s;
+  box-shadow: 0 0 24px rgb(37 211 102 / 48%), 0 8px 21px rgb(10 75 42 / 25%);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .floating-whatsapp:hover {
   transform: translateY(-3px);
-  background: #153a54;
   color: #fff;
-  box-shadow: 0 10px 26px #091f3575;
+  box-shadow: 0 0 32px rgb(37 211 102 / 65%), 0 10px 24px rgb(10 75 42 / 28%);
 }
 
-.floating-whatsapp:focus-visible { outline: 2px solid #1b9a60; outline-offset: 3px; }
+.floating-whatsapp:focus-visible { outline: 2px solid #116c3b; outline-offset: 4px; }
 
-.floating-whatsapp-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  border-radius: 50%;
-  background: #13804e;
-  color: #fff;
+.floating-whatsapp svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.75;
+  filter: drop-shadow(0 1px 1px rgb(10 83 46 / 38%));
 }
-
-.floating-whatsapp-icon svg { width: 26px; height: 26px; stroke-width: 1.55; }
 
 body:has(dialog[open]) .floating-whatsapp { visibility: hidden; }
 body:has(.cookieadmin_reconsent_wrap) .floating-whatsapp { bottom: max(76px, calc(env(safe-area-inset-bottom) + 60px)); }
 
 @media (max-width: 560px) {
-  .floating-whatsapp { right: max(11px, env(safe-area-inset-right)); min-width: 48px; min-height: 48px; padding: 3px; }
-  .floating-whatsapp-text { display: none; }
+  .floating-whatsapp { right: max(11px, env(safe-area-inset-right)); width: 50px; height: 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-whatsapp { transition: none; }
