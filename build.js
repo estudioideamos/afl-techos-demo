@@ -5,6 +5,8 @@ const { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPick
 
 const { categoryCover, categorySlides } = require('./category-media.js');
 const archiveIntros = require('./category-archive.json');
+const factIcons = require('./src/product-fact-icons.json');
+const factSymbols = fs.readFileSync('src/product-fact-symbols.svg', 'utf8').trimEnd();
 
 function renderCategorySlides(root) {
   return categorySlides.map(({ slug, image }) => {
@@ -115,6 +117,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     title: `${escapeHtml(title)} | AFL Techos`,
     description: escapeHtml(description),
     root,
+    factSymbols: product ? '\n' + factSymbols : '',
     floatingWhatsApp: product ? `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}` : whatsapp,
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
@@ -214,11 +217,9 @@ const productDescriptions = require('./product-descriptions.json');
 
 function descriptionChapter(product) {
   const record = productDescriptions[product.slug];
-  const measurements = ['Medidas', 'Medida', 'Ancho', 'Ancho útil', 'Largo', 'Altura', 'Sección', 'Desarrollo'];
   const facts = record.facts.length ? `<dl class="product-facts">${record.facts.map(([label, value]) => {
-    const glyph = label === 'Espesor' ? 'spec-thickness' : measurements.includes(label) ? 'spec-measure' : '';
-    const factIcon = glyph ? `<span class="fact-icon">${icon(glyph)}</span>` : '';
-    return `<div${glyph ? ' class="fact-with-icon"' : ''}><dt>${factIcon}${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+    const glyph = factIcons[label] || 'spec-detail';
+    return `<div class="fact-with-icon"><dt><span class="fact-icon">${icon(glyph)}</span>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
   }).join('')}</dl>` : '';
   const source = [product.short, product.body].filter((part, index, all) => part && all.indexOf(part) === index);
   const extra = source.length ? `<details class="product-source"><summary><span>${icon('file')} Ficha técnica y condiciones de compra</span><i>${icon('chevron-down')}</i></summary><div class="product-rich">${source.join('')}</div></details>` : '';
