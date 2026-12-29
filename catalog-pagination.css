@@ -1,0 +1,133 @@
+.catalog-pagination,
+.shop-more:not([hidden]) {
+  --pager-ink: #102a43;
+  --pager-muted: #405a72;
+  --pager-line: #d9e5ef;
+  --pager-red: #e42924;
+  margin: clamp(21px, 3vw, 40px) 0 0;
+  padding: 12px clamp(10px, 2.5vw, 28px);
+  background: linear-gradient(112deg, #f7fafc, #eef4f9);
+  border-top: 1px solid var(--pager-line);
+  border-radius: 8px;
+}
+.catalog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.pagination-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: var(--pager-muted);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.pagination-progress::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: var(--pager-red);
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination {
+  display: block;
+  position: static;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination ul.page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination ul.page-numbers > li {
+  display: block;
+  float: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers,
+.shop-more #show-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 7px 11px;
+  border: 1px solid var(--pager-line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--pager-ink);
+  font: 850 .83rem/1.1 var(--body);
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgb(15 37 62 / 5%);
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > :is(.prev,.next) { padding-inline: 13px; }
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > a.page-numbers:hover,
+.shop-more #show-more:hover { background: #e0edf7; border-color: #9bb5cc; color: var(--pager-ink); }
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers.current {
+  background: var(--pager-ink);
+  border-color: var(--pager-ink);
+  color: #fff;
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers.current::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 2px;
+  inset: auto 0 4px;
+  margin-inline: auto;
+  border-radius: 2px;
+  background: #ff5e54;
+}
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers.dots {
+  min-width: 18px;
+  padding-inline: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--pager-muted);
+  box-shadow: none;
+}
+.catalog-pagination-chevron, .shop-more #show-more svg { width: 15px; height: 15px; }
+.woocommerce .catalog-pagination nav.woocommerce-pagination li > a:focus-visible,
+.shop-more #show-more:focus-visible { outline: 2px solid #0875bd; outline-offset: 2px; }
+.shop-more:not([hidden]) { justify-content: center; }
+.shop-more #show-more { padding-inline: 16px; cursor: pointer; }
+@media (max-width: 600px) {
+  .catalog-pagination { justify-content: center; }
+  .catalog-pagination .pagination-progress { justify-content: center; flex-basis: 100%; }
+  .woocommerce .catalog-pagination nav.woocommerce-pagination ul.page-numbers { justify-content: center; }
+  .pagination-direction-label {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 365px) {
+  .woocommerce .catalog-pagination nav.woocommerce-pagination li > :is(.prev,.next) { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers,
+  .shop-more #show-more { transition: none; }
+}
