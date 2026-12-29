@@ -51,9 +51,11 @@ document.addEventListener('click', event => {
   const enlarge = event.target.closest('[data-enlarge]');
   if (enlarge) {
     const photo = enlarge.querySelector('img');
-    const large = photoDialog.querySelector('img');
+    const existing = photoDialog.querySelector('img');
+    const large = existing || document.createElement('img');
     large.src = photo.currentSrc || photo.src;
     large.alt = photo.alt;
+    if (!existing) photoDialog.append(large);
     photoDialog.showModal();
   }
 });

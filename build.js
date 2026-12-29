@@ -90,10 +90,11 @@ function productSection(root, label, title, products, action = '') {
 function shopPage(root, category) {
   const headline = category ? categoryTitle(category) : 'Equipá tu obra.';
   const intro = category ? 'Explorá los productos y subcategorías disponibles en AFL Techos.' : 'Encontrá materiales para cubiertas, estructuras y terminaciones. Compará el precio por transferencia y con tarjeta.';
-  const editorialCover = ['chapas', 'policarbonatos', 'home-deco'];
+  const editorialCover = { chapas: 'editorial-chapas', policarbonatos: 'editorial-policarbonato', 'home-deco': 'editorial-revestimientos' };
   const info = category ? categoryInfo[category] : null;
-  const image = info?.image || '';
-  const headingStyle = `shop-page-heading${image && !editorialCover.includes(category) ? ' contain-photo' : ''}`;
+  const cover = editorialCover[category];
+  const image = cover || info?.image || '';
+  const headingStyle = `shop-page-heading${image && !cover ? ' contain-photo' : ''}`;
   const matches = catalog.filter(product => categoryMatches(product, category));
   const categoryFamily = [];
   for (let parent = info?.parent; parent; parent = categoryInfo[parent].parent) {
