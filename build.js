@@ -76,7 +76,9 @@ function writePage(route, { title, description, attributes = '', current, shop =
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
   <script src="${root}carousel.js?v=detalle" defer></script>
-  <link rel="stylesheet" href="${root}brand-band.css?v=calibre">`
+  <link rel="stylesheet" href="${root}brand-band.css?v=calibre">
+  <link rel="stylesheet" href="${root}order-process.css">
+  <script src="${root}order-process.js" defer></script>`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -255,25 +257,6 @@ function servicesContent(root) {
   </div></div></section>${sections.faq}${newsletter(root)}`;
 }
 
-function orderProcess(root) {
-  const stages = [
-    ['ruler', 'Elegí el material', 'Compará perfiles, espesores y medidas para tu proyecto.', 'Ver categorías', root + 'categorias/', 'editorial-chapas.webp'],
-    ['file', 'Armá el presupuesto', 'Reuní los productos en tu selección y enviá la lista al equipo de ventas.', 'Explorar la tienda', root + 'tienda/', 'profesionales.webp'],
-    ['truck', 'Coordiná la entrega', 'Consultá por el despacho con flota propia o el retiro en el local de Victoria.', 'Consultar entregas', root + 'contacto/', 'editorial-despacho.webp']
-  ];
-  return `<section class="order-process section" aria-labelledby="order-process-title"><div class="wrap order-process-inner">
-    <div class="order-process-copy">
-      <p class="eyebrow"><span></span> Cómo comprar en AFL</p><h2 id="order-process-title">Del material <em>a tu obra.</em></h2>
-      <div class="process-steps">${stages.map(([glyph,title,description,label,href,photo], index) => `
-        <details class="process-step" name="afl-order-process" data-process-image="${root}assets/${photo}"${index === 0 ? ' open' : ''}>
-          <summary>${icon(glyph)}<span>${title}</span>${icon('plus')}</summary>
-          <div><p>${description}</p><a class="text-link" href="${href}">${label} ${icon('chevron-right')}</a></div>
-        </details>`).join('')}</div>
-    </div>
-    <figure><img src="${root}assets/editorial-chapas.webp" alt="" loading="lazy" width="760" height="680"><figcaption>Materiales, presupuesto y despacho</figcaption></figure>
-  </div></section>`;
-}
-
 writePage('', {
   title: 'Materiales para construir',
   description: 'Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.',
@@ -281,7 +264,7 @@ writePage('', {
     sections.hero, sections.benefits, sections.categories.replace('{{categorySlides}}', () => renderCategorySlides(root)), manufacturerStrip(root),
     productSection(root, 'Tienda online', 'Ofertas de AFL', featured(editorial.offers), `<a class="text-link" href="${root}categoria/promociones/">Ver promociones ${icon('chevron-right')}</a>`),
     productSection(root, 'Tienda online', 'Destacados de la semana', featured(editorial.featured), `<a class="text-link" href="${root}tienda/">Ver toda la tienda ${icon('chevron-right')}</a>`),
-    orderProcess(root), homeApplications(root), sections.trade, sections.services, sections.contact, newsletter(root)
+    sections.orderprocess, homeApplications(root), sections.trade, sections.services, sections.contact, newsletter(root)
   ].join('\n')
 });
 

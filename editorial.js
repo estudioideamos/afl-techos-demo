@@ -67,18 +67,6 @@ photoDialog.addEventListener('click', event => {
       event.clientY < bounds.top || event.clientY > bounds.bottom) photoDialog.close();
 });
 
-for (const process of document.querySelectorAll('.order-process')) {
-  const photo = process.querySelector('figure img');
-  photo.addEventListener('load', () => photo.classList.add('process-zoom'));
-  for (const step of process.querySelectorAll('[data-process-image]')) {
-    step.addEventListener('toggle', () => {
-      if (!step.open) return;
-      photo.classList.remove('process-zoom');
-      photo.src = new URL(step.dataset.processImage, location.href).href;
-    });
-  }
-}
-
 document.addEventListener('afl:catalog-rendered', refreshFavorites);
 renderFavorites();
 refreshFavorites();

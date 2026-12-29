@@ -1,0 +1,182 @@
+.order-process.section {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(30px, 5.8vw, 94px);
+  border-color: #e0e8f0;
+  background: linear-gradient(108deg,#fff 0%,#fff 41%,#eff5fa 100%);
+}
+
+.order-process::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 45%;
+  background: repeating-linear-gradient(128deg, transparent 0 15px, #42698913 15px 16px);
+  mask-image: linear-gradient(90deg,transparent 15%,#000);
+  pointer-events: none;
+  content: "";
+}
+
+.order-process-inner {
+  grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr);
+  column-gap: clamp(23px, 5.1vw, 76px);
+  row-gap: 19px;
+}
+
+.order-process-copy .eyebrow { margin: 0 0 10px; color: #365a77; }
+
+.order-process .order-process-copy h2 {
+  margin: 0 0 clamp(16px, 2.1vw, 31px);
+  font-size: clamp(3.05rem, 6.15vw, 6.55rem);
+  line-height: .93;
+}
+
+.order-process-copy h2 em { display: block; color: #2a6088; }
+
+.order-process .process-steps {
+  display: grid;
+  gap: 7px;
+  border: 0;
+}
+
+.order-process .process-step {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #dce7f0;
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.order-process .process-step[open] {
+  border-color: #b7cedf;
+  background: linear-gradient(107deg,#f8fbfd,#ecf4fa);
+  box-shadow: 0 8px 20px #163d590e;
+}
+
+.order-process .process-step[open]::before {
+  position: absolute;
+  inset: 11px auto 11px 0;
+  width: 2px;
+  border-radius: 2px;
+  background: #b92823;
+  pointer-events: none;
+  content: "";
+}
+
+.order-process .process-step summary {
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 10px;
+  min-height: 57px;
+  padding: 7px clamp(8px,1.2vw,15px);
+  border-radius: 10px;
+  color: #132f49;
+}
+
+.process-step summary:hover .process-name { color: #9f2623; }
+
+.process-step .process-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 37px;
+  height: 37px;
+  border-radius: 6px;
+  background: #ecf3f9;
+  color: #365a77;
+  font: italic 400 1.25rem/1 var(--editorial, "Barlow Condensed", sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.process-step[open] .process-number { background: #183952; color: #fff; }
+
+.process-step .process-name {
+  font-size: clamp(.94rem,1.3vw,1.1rem);
+  font-weight: 850;
+  line-height: 1.24;
+}
+
+.process-step .process-chevron {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #dae7ef;
+  border-radius: 50%;
+  color: #315a77;
+  background: #fff;
+}
+
+.order-process .process-step .process-chevron svg { width: 15px; height: 15px; color: inherit; }
+.order-process .process-step[open] .process-chevron svg { transform: rotate(180deg); }
+
+.order-process .process-step > div {
+  padding: 0 clamp(10px,1.4vw,16px) 12px clamp(54px,5.2vw,63px);
+}
+
+.order-process .process-step p {
+  margin-bottom: 5px;
+  color: #3c5973;
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.order-process .process-step .text-link { color: #183f62; }
+.order-process .process-step .text-link:hover { color: #9f2623; }
+
+.order-process .process-figure {
+  position: relative;
+  aspect-ratio: auto;
+  align-self: center;
+  margin: 0;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid #d4e2ed;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 17px 40px #1a476a1c;
+}
+
+.process-image {
+  aspect-ratio: 1.36;
+  overflow: hidden;
+  border-radius: 11px 11px 4px 4px;
+  background: #dce8ef;
+}
+
+.order-process .process-image img {
+  width: 100%;
+  height: 100%;
+  object-position: 53% center;
+}
+
+.order-process .process-figure figcaption {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #1e4564;
+  background: transparent;
+  font-size: .76rem;
+  line-height: 1.25;
+}
+
+.process-counter {
+  flex: none;
+  color: #58738c;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.process-counter [data-process-index] { color: #a92522; font-weight: 900; }
+
+@media (max-width: 820px) {
+  .order-process-inner { grid-template-columns: minmax(0,1fr); }
+  .order-process .order-process-copy h2 { margin-bottom: 15px; }
+  .process-image { aspect-ratio: 1.38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-process .process-step, .order-process .process-chevron svg { transition: none; }
+}
