@@ -52,6 +52,7 @@ function productCard(product, root) {
           <img src="${getProductImage(product, root)}" alt="" loading="lazy" width="300" height="240">
         </a>
         ${product.onSale ? '<span class="sale-flag">Oferta</span>' : ''}
+        <button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button>
         <button class="quick-view" type="button" data-detail="${product.id}" aria-label="Vista rápida de ${name}">${icon('eye')} <span>Vista rápida</span></button>
       </div>
       <div class="product-copy">

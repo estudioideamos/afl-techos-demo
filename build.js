@@ -48,7 +48,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     root,
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
-    preload: route ? '' : `  <link rel="preload" href="${root}assets/hero-obra.webp" as="image">`
+    preload: route ? '' : `  <link rel="preload" href="${root}assets/campana-afl.webp" as="image">`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -131,14 +131,14 @@ function productPage(root, product) {
   return `<div class="wrap">${breadcrumbs(root, [['Tienda', 'tienda/'], [cat, categoryPath(product.category)], [product.name]])}</div>
   <section class="wrap item-page" aria-labelledby="item-title">
     <div class="item-gallery">
-      <div class="item-photo"><img id="gallery-photo" src="${gallery[0]}" alt="${name}" width="660" height="550" fetchpriority="high"></div>
+      <button class="item-photo" type="button" data-enlarge aria-label="Ampliar foto de ${name}"><img id="gallery-photo" src="${gallery[0]}" alt="${name}" width="660" height="550" fetchpriority="high"><span class="gallery-zoom">${icon('zoom')} Ampliar</span></button>
       ${gallery.length > 1 ? `<div class="item-thumbs" aria-label="Fotos del producto">${gallery.map((image, index) => (
         `<button type="button" data-gallery="${image}" aria-label="Ver foto ${index + 1} de ${name}" aria-pressed="${index === 0}"><img src="${image}" alt="" width="70" height="62"></button>`
       )).join('')}</div>` : ''}
     </div>
     <div class="item-copy">
       <a class="eyebrow" href="${root}${categoryPath(product.category)}"><span></span> ${escapeHtml(cat)}</a>
-      <h1 id="item-title">${name}</h1>
+      <div class="item-title-row"><h1 id="item-title">${name}</h1><button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button></div>
       ${product.short ? `<div class="item-description product-rich">${product.short}</div>` : ''}
       ${product.sku ? `<p class="item-spec">SKU ${escapeHtml(product.sku)}</p>` : ''}
       <div class="item-buy" data-variant-panel>
@@ -210,6 +210,25 @@ function servicesContent(root) {
   </div></div></section>${sections.faq}${newsletter(root)}`;
 }
 
+function orderProcess(root) {
+  const stages = [
+    ['ruler', 'Elegí el material', 'Compará perfiles, espesores y medidas para tu proyecto.', 'Ver categorías', root + 'categorias/', 'editorial-chapas.webp'],
+    ['file', 'Armá el presupuesto', 'Reuní los productos en tu selección y enviá la lista al equipo de ventas.', 'Explorar la tienda', root + 'tienda/', 'profesionales.webp'],
+    ['truck', 'Coordiná la entrega', 'Consultá por el despacho con flota propia o el retiro en el local de Victoria.', 'Consultar entregas', root + 'contacto/', 'editorial-despacho.webp']
+  ];
+  return `<section class="order-process section" aria-labelledby="order-process-title"><div class="wrap order-process-inner">
+    <div class="order-process-copy">
+      <p class="eyebrow"><span></span> Cómo comprar en AFL</p><h2 id="order-process-title">Del material <em>a tu obra.</em></h2>
+      <div class="process-steps">${stages.map(([glyph,title,description,label,href,photo], index) => `
+        <details class="process-step" name="afl-order-process" data-process-image="${root}assets/${photo}"${index === 0 ? ' open' : ''}>
+          <summary>${icon(glyph)}<span>${title}</span>${icon('plus')}</summary>
+          <div><p>${description}</p><a class="text-link" href="${href}">${label} ${icon('arrow')}</a></div>
+        </details>`).join('')}</div>
+    </div>
+    <figure><img src="${root}assets/editorial-chapas.webp" alt="" loading="lazy" width="760" height="680"><figcaption>Materiales, presupuesto y despacho</figcaption></figure>
+  </div></section>`;
+}
+
 writePage('', {
   title: 'Materiales para construir',
   description: 'Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.',
@@ -217,7 +236,7 @@ writePage('', {
     sections.hero, sections.benefits, sections.categories,
     productSection(root, 'Tienda online', 'Ofertas de AFL', featured(editorial.offers), `<a class="text-link" href="${root}categoria/promociones/">Ver promociones ${icon('arrow')}</a>`),
     productSection(root, 'Tienda online', 'Destacados de la semana', featured(editorial.featured), `<a class="text-link" href="${root}tienda/">Ver toda la tienda ${icon('arrow')}</a>`),
-    homeApplications(root), manufacturerStrip(root), sections.trade, sections.services, sections.contact, newsletter(root)
+    orderProcess(root), homeApplications(root), manufacturerStrip(root), sections.trade, sections.services, sections.contact, newsletter(root)
   ].join('\n')
 });
 
@@ -304,7 +323,7 @@ const accountPages = {
   'mis-compras': ['Mis compras', 'Consultá tus pedidos en la plataforma oficial de AFL Techos.'],
   carrito: ['Carrito', 'Revisá los materiales de tu selección y completá la compra en el carrito oficial.'],
   checkout: ['Finalizar compra', 'Confirmá el stock, el envío, el medio de pago y el total definitivo en WooCommerce.'],
-  favoritos: ['Favoritos', 'Revisá la lista de favoritos de tu cuenta en la tienda oficial.'],
+  favoritos: ['Favoritos', 'Guardá materiales para volver a verlos cuando prepares tu obra.'],
   blog: ['Últimas novedades', 'Consultá los artículos y las novedades de AFL Techos.']
 };
 for (const [key, [title, description]] of Object.entries(accountPages)) {
@@ -313,6 +332,7 @@ for (const [key, [title, description]] of Object.entries(accountPages)) {
     content: root => `<div class="wrap">${breadcrumbs(root, [[title]])}${heading('AFL Techos', title, description)}</div>
       <section class="section wrap live-portal">
         ${key === 'carrito' ? '<div id="basket-preview" class="basket-preview" aria-label="Mi selección"></div>' : ''}
+        ${key === 'favoritos' ? '<div class="product-grid saved-products" id="saved-products"></div>' : ''}
         <a class="button primary" href="${editorial.pages[key]}">${key === 'blog' ? 'Ver todos los artículos' : 'Abrir en AFL Techos'} ${icon('up')}</a>
         ${key === 'mi-cuenta' ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras ${icon('arrow')}</a>` : ''}
         ${key === 'carrito' ? `<a class="text-link" href="${root}checkout/">Finalizar compra en AFL ${icon('arrow')}</a>` : ''}

@@ -94,6 +94,7 @@ function renderCatalog() {
   results.textContent = visible.length === 1 ? '1 producto' : `${visible.length} productos`;
   products.innerHTML = visible.slice(0, shown).map(product => productCard(product, root)).join('');
   showMore.parentElement.hidden = visible.length <= shown;
+  document.dispatchEvent(new Event('afl:catalog-rendered'));
   refreshAddedButtons();
   if (!visible.length) {
     const isEmptyCategory = pageCategory && !categoryInfo[pageCategory].count;
