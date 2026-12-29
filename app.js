@@ -22,6 +22,9 @@ const detailDialog = document.querySelector('#product-dialog');
 const selectionDialog = document.querySelector('#selection-dialog');
 const quoteLink = document.querySelector('#selection-quote');
 const selectionItems = document.querySelector('#selection-items');
+const selectionEmpty = document.querySelector('#selection-empty');
+const selectionFooter = document.querySelector('#selection-footer');
+const selectionSubtotal = document.querySelector('#selection-subtotal');
 const bag = document.querySelector('.bag-trigger');
 const menu = document.querySelector('.mobile-menu');
 const nav = document.querySelector('#navigation');
@@ -131,8 +134,15 @@ function showDetail(product) {
 function renderSelection(focusedQuantity) {
   const count = Object.values(selection).reduce((total, quantity) => total + quantity, 0);
   document.querySelector('#bag-count').textContent = count;
-  bag.setAttribute('aria-label', `Abrir selección, ${count} ${count === 1 ? 'producto' : 'productos'}`);
+  bag.setAttribute('aria-label', `Carrito, ${count} ${count === 1 ? 'producto' : 'productos'}`);
   const selectedProducts = Object.keys(selection).map(selectionRow).filter(Boolean);
+  selectionEmpty.hidden = Boolean(count);
+  selectionItems.hidden = !count;
+  selectionFooter.hidden = !count;
+  const priced = selectedProducts.filter(({ product }) => Number.isFinite(product.price));
+  const subtotal = priced.reduce((total, { key, product }) => total + Math.round(product.price * 100) * selection[key], 0);
+  selectionSubtotal.hidden = !priced.length;
+  selectionSubtotal.querySelector('strong').textContent = ars.format(subtotal / 100);
   const lines = selectedProducts.map(({ key, product }) => `- ${selection[key]} × ${product.name}`);
   const message = lines.length
     ? ['Hola, AFL. Quisiera cotizar estos materiales:', ...lines].join('\n')
@@ -141,15 +151,16 @@ function renderSelection(focusedQuantity) {
   quoteUrl.searchParams.set('text', message);
   quoteLink.href = quoteUrl.href;
   selectionItems.innerHTML = selectedProducts.map(({ key, product, option }) => `
-    <article class="drawer-item">
+    <article class="cart-drawer-item">
       <img src="${getProductImage(product, root)}" alt="">
       <h3><a href="${root}${productPath(product)}${option ? `?variante=${option.id}` : ''}">${escapeHtml(product.name)}</a></h3>
+      <span class="cart-line-price">${priceLabel(product)} por unidad</span>
       <div class="qty">
         <button type="button" data-remove="${key}" aria-label="Quitar una unidad de ${escapeHtml(product.name)}">${icon('minus')}</button>
         <span aria-label="Cantidad: ${selection[key]}">${selection[key]}</span>
         <button type="button" data-add="${key}" aria-label="Sumar una unidad de ${escapeHtml(product.name)}">${icon('plus')}</button>
       </div>
-    </article>`).join('') || '<p>Todavía no sumaste materiales a tu selección.</p>';
+    </article>`).join('');
 
   if (basketPreview) {
     basketPreview.innerHTML = selectedProducts.map(({ key, product, option }) => `<article>
@@ -159,7 +170,7 @@ function renderSelection(focusedQuantity) {
   }
   if (focusedQuantity) {
     const nextFocus = selectionItems.querySelector(focusedQuantity) ||
-      selectionItems.querySelector('.qty button') || selectionDialog.querySelector('[data-close]');
+      selectionItems.querySelector('.qty button') || selectionDialog.querySelector('[data-cart-close]');
     nextFocus.focus();
   }
 }
@@ -233,14 +244,12 @@ document.addEventListener('click', event => {
   if (button.hasAttribute('data-close')) button.closest('dialog').close();
 });
 
-for (const dialog of [detailDialog, selectionDialog]) {
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  });
-}
+detailDialog.addEventListener('click', event => {
+  if (event.target !== detailDialog) return;
+  const bounds = detailDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) detailDialog.close();
+});
 
 function refreshCatalog() {
   shown = pageSize;
@@ -300,8 +309,6 @@ document.querySelector('[data-enquiry]')?.addEventListener('submit', event => {
   url.searchParams.set('text', `Hola, AFL. Soy ${data.get('name')}.\nEmail: ${data.get('email')}\n${data.get('subject')}\n\n${data.get('message')}`);
   location.assign(url);
 });
-bag.addEventListener('click', () => selectionDialog.showModal());
-
 function setMenu(open) {
   nav.classList.toggle('open', open);
   if (!open) storeMenu.open = false;
