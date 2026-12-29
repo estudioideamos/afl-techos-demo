@@ -74,9 +74,8 @@ function writePage(route, { title, description, attributes = '', current, shop =
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
-  <script src="${root}carousel.js" defer></script>
-  <link rel="stylesheet" href="${root}brand-band.css">
-  <script src="${root}brand-band.js" defer></script>`
+  <script src="${root}carousel.js?v=detalle" defer></script>
+  <link rel="stylesheet" href="${root}brand-band.css?v=detalle">`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -194,9 +193,9 @@ function productPage(root, product) {
 }
 
 function manufacturerStrip(root) {
-  const list = duplicate => `<ul class="brand-track-group"${duplicate ? ' aria-hidden="true"' : ''}>${editorial.logos.map(logo =>
-    `<li><img src="${assetUrl(logo.image, root)}" alt="${duplicate ? '' : escapeHtml(logo.name)}" loading="lazy" width="150" height="84"></li>`).join('')}</ul>`;
-  return sections.brands.replace('{{brandLogos}}', () => list(false) + list(true));
+  const logos = editorial.logos.map(logo =>
+    `<li><img src="${assetUrl(logo.image, root)}" alt="${escapeHtml(logo.name)}" loading="lazy" width="150" height="84"></li>`).join('');
+  return sections.brands.replace('{{brandLogos}}', () => `<ul class="brand-track-group">${logos}</ul>`);
 }
 
 function homeApplications(root) {

@@ -47,26 +47,6 @@
   content: "";
 }
 
-.brand-band-toggle {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  margin-right: 7px;
-  padding: 0;
-  border: 1px solid #526779;
-  border-radius: 50%;
-  color: #e4ecf5;
-  background: #182c42;
-  cursor: pointer;
-  transition: color .18s, background-color .18s;
-}
-
-.brand-band-toggle[hidden] { display: none; }
-.brand-band-toggle:hover { color: #fff; background: #304964; }
-.brand-band-toggle svg { width: 17px; height: 17px; }
-
 .brand-window {
   min-width: 0;
   overflow-x: auto;
@@ -74,55 +54,38 @@
   mix-blend-mode: screen;
 }
 
-.brand-track,
 .brand-track-group {
-  display: flex;
-  width: max-content;
-}
-
-.brand-track-group {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(108px, 1fr));
+  min-width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.brand-track-group[aria-hidden] { display: none; }
-
 .brand-track-group li {
   display: grid;
   place-items: center;
-  flex: none;
-  width: clamp(125px, 15.5vw, 212px);
   min-height: clamp(85px, 9.25vw, 126px);
-  padding-inline: 12px;
+  padding-inline: 7px;
 }
 
 .brand-track-group img {
   display: block;
-  width: clamp(100px, 12vw, 150px);
+  width: min(100%, 150px);
   height: auto;
   object-fit: contain;
   filter: grayscale(1) contrast(1.16) invert(1);
   opacity: .82;
 }
 
-.brand-band[data-running] .brand-window {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+@media (prefers-reduced-motion: no-preference) {
+  .brand-band.store-motion-entered .brand-track { animation: afl-brand-enter 4.2s cubic-bezier(.16,.8,.27,1) both; }
 }
 
-.brand-band[data-running] .brand-track-group[aria-hidden] { display: flex; }
-
-.brand-band[data-running] .brand-track {
-  animation: afl-brand-scroll 31s linear infinite;
-}
-
-.brand-band[data-paused] .brand-track,
-.brand-band .brand-window:hover .brand-track,
-.brand-band .brand-window:focus .brand-track { animation-play-state: paused; }
-
-@keyframes afl-brand-scroll {
-  to { transform: translateX(-50%); }
+@keyframes afl-brand-enter {
+  from { transform: translateX(23px); opacity: .7; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
 @media (max-width: 650px) {
@@ -135,9 +98,4 @@
   }
   .brand-band-heading h2 { max-width: none; }
   .brand-band-heading h2::before { display: inline-block; margin: 0 8px 4px 0; width: 17px; }
-  .brand-band-toggle { margin-right: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-band-toggle { transition: none; }
 }

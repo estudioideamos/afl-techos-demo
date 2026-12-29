@@ -4,10 +4,9 @@ document.querySelectorAll('[data-category-carousel]').forEach(carousel => {
   if (slides.length < 2) return;
 
   const controls = carousel.querySelector('.category-controls');
-  const toggle = carousel.querySelector('[data-category-toggle]');
   const range = carousel.querySelector('[data-category-range]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reducedMotion.matches;
+  let advanced = false;
   let visible = false;
   let timer;
 
@@ -22,8 +21,6 @@ document.querySelectorAll('[data-category-carousel]').forEach(carousel => {
     const { columns, position, end } = metrics();
     controls.hidden = end <= 0;
     range.textContent = `${position + 1}\u2013${position + columns} de ${slides.length} categor\u00edas`;
-    toggle.toggleAttribute('data-paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Reproducir carrusel' : 'Pausar carrusel');
   }
 
   function move(direction) {
@@ -35,20 +32,26 @@ document.querySelectorAll('[data-category-carousel]').forEach(carousel => {
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || !visible || document.hidden || track.matches(':hover') || carousel.matches(':focus-within')) return;
+    if (advanced || reducedMotion.matches || !visible || document.hidden || track.matches(':hover') ||
+        carousel.matches(':focus-within') || metrics().end <= 0) return;
     timer = setTimeout(() => {
+      advanced = true;
       move(1);
-      schedule();
-    }, 4000);
+    }, 3400);
   }
 
-  carousel.querySelector('[data-category-prev]').addEventListener('click', () => move(-1));
-  carousel.querySelector('[data-category-next]').addEventListener('click', () => move(1));
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    update();
-    schedule();
-  });
+  function navigate(direction) {
+    advanced = true;
+    clearTimeout(timer);
+    move(direction);
+  }
+
+  carousel.querySelector('[data-category-prev]').addEventListener('click', () => navigate(-1));
+  carousel.querySelector('[data-category-next]').addEventListener('click', () => navigate(1));
+  track.addEventListener('pointerdown', () => {
+    advanced = true;
+    clearTimeout(timer);
+  }, { passive: true });
 
   track.addEventListener('scroll', update, { passive: true });
   track.addEventListener('pointerenter', schedule);
@@ -56,15 +59,11 @@ document.querySelectorAll('[data-category-carousel]').forEach(carousel => {
   carousel.addEventListener('focusin', schedule);
   carousel.addEventListener('focusout', () => requestAnimationFrame(schedule));
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', event => {
-    paused = event.matches;
-    update();
-    schedule();
-  });
+  reducedMotion.addEventListener('change', schedule);
 
   new ResizeObserver(update).observe(track);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.intersectionRatio >= 0.35;
     schedule();
   }, { threshold: 0.35 }).observe(track);
 

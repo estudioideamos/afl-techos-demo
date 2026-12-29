@@ -34,7 +34,7 @@
   padding: 0;
   overflow: hidden;
   container-type: inline-size;
-  border: 1px solid #dbe4ed;
+  border: 0;
   border-radius: 17px;
   background: #fff;
   box-shadow: 0 2px 3px #152b4006, 0 8px 22px #152b4008;
@@ -44,7 +44,6 @@
 .product-card:hover,
 .woocommerce ul.products li.product:not(.product-category):hover {
   transform: translateY(-3px);
-  border-color: #aebfd1;
   box-shadow: 0 14px 26px #152b4015;
 }
 
@@ -58,7 +57,6 @@
   background:
     linear-gradient(141deg, #f0f4f9 13%, transparent 36%, #ffffff90 52%, transparent 69%),
     radial-gradient(ellipse at 50% 36%, #fff 5%, #f3f6fa 58%, #e7eef6 100%);
-  border-bottom: 1px solid #dfe8f0;
 }
 
 .product-card .product-image img,
@@ -138,7 +136,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   margin-bottom: 9px;
-  border: 1px solid #e4ebf2;
+  border: 0;
   border-radius: 9px;
   background: #f6f9fc;
   color: var(--card-ink);

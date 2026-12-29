@@ -48,13 +48,10 @@
 </section>
 
 <!-- brands -->
-<section class="brand-band" aria-labelledby="brand-title" data-brand-band>
+<section class="brand-band" aria-labelledby="brand-title" data-store-motion>
   <div class="wrap brand-band-inner">
     <div class="brand-band-heading">
       <h2 id="brand-title">Marcas que trabajamos</h2>
-      <button class="brand-band-toggle" type="button" aria-label="Pausar carrusel de marcas" aria-controls="brand-window" hidden>
-        <svg aria-hidden="true"><use href="#pause"/></svg>
-      </button>
     </div>
     <div id="brand-window" class="brand-window" tabindex="0" aria-label="Logos de marcas">
       <div class="brand-track">{{brandLogos}}</div>
@@ -77,7 +74,6 @@
           <span class="category-range" data-category-range></span>
           <div class="category-buttons">
             <button type="button" data-category-prev aria-controls="category-track" aria-label="Categoría anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron-left"/></svg></button>
-            <button type="button" data-category-toggle aria-controls="category-track" aria-label="Pausar carrusel"><svg class="category-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><svg class="category-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button>
             <button type="button" data-category-next aria-controls="category-track" aria-label="Siguiente categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron-right"/></svg></button>
           </div>
         </div>

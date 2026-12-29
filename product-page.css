@@ -231,9 +231,10 @@
 }
 .afl-product-data,
 .woocommerce div.product .woocommerce-tabs { margin: clamp(17px,4vw,50px) 0 20px; }
+.item-content h2,
 .afl-product-data h2,
-.woocommerce div.product .woocommerce-tabs h2,
-.woocommerce div.product .related > h2 {
+body.single-product .afl-woo .woocommerce-tabs :is(h2, .woocommerce-Reviews-title),
+body.single-product .afl-woo :is(.related, .up-sells) > h2 {
   margin-bottom: 12px;
   color: #142e49;
   font: italic 400 clamp(1.8rem,3.2vw,3.2rem)/1 var(--editorial, "Barlow Condensed", sans-serif);

@@ -328,14 +328,6 @@ document.addEventListener('click', event => {
   if (storeMenu.open && !storeMenu.contains(event.target)) storeMenu.open = false;
 });
 
-const footerMarquee = document.querySelector('.footer-marquee');
-const motionToggle = footerMarquee.querySelector('.motion-toggle');
-motionToggle.addEventListener('click', () => {
-  const paused = footerMarquee.classList.toggle('paused');
-  motionToggle.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación');
-  motionToggle.innerHTML = icon(paused ? 'play' : 'pause');
-});
-
 if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
   const footer = document.querySelector('.editorial-footer');
   footer.addEventListener('pointermove', event => {

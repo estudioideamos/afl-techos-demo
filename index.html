@@ -7,7 +7,9 @@
   <meta name="description" content="Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.">
   <meta name="theme-color" content="#ffffff">
   <title>Materiales para construir | AFL Techos</title>
-  <link rel="icon" href="./assets/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/afl-icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/afl-icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/afl-icon-180.png">
   <link rel="preload" href="./assets/afl-acero-plateado.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,15 +17,15 @@
   <link rel="stylesheet" href="./styles.css?v=edicion">
   <link rel="stylesheet" href="./editorial.css?v=acero">
   <link rel="stylesheet" href="./carousel.css">
-  <script src="./carousel.js" defer></script>
-  <link rel="stylesheet" href="./brand-band.css">
-  <script src="./brand-band.js" defer></script>
-  <link rel="stylesheet" href="./product-cards.css?v=acero">
-  <link rel="stylesheet" href="./store-refinements.css">
-  <link rel="stylesheet" href="./product-page.css">
+  <script src="./carousel.js?v=detalle" defer></script>
+  <link rel="stylesheet" href="./brand-band.css?v=detalle">
+  <link rel="stylesheet" href="./product-cards.css?v=detalle">
+  <link rel="stylesheet" href="./store-refinements.css?v=detalle">
+  <link rel="stylesheet" href="./product-page.css?v=detalle">
+  <script src="./store-motion.js" defer></script>
   <script src="./inventory.js?v=full" defer></script>
   <script src="./catalog.js?v=acero" defer></script>
-  <script src="./app.js?v=chevrons" defer></script>
+  <script src="./app.js?v=detalle" defer></script>
   <script src="./editorial.js?v=chevrons" defer></script>
 </head>
 <body>
@@ -248,22 +250,18 @@
           <span class="category-range" data-category-range></span>
           <div class="category-buttons">
             <button type="button" data-category-prev aria-controls="category-track" aria-label="Categoría anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron-left"/></svg></button>
-            <button type="button" data-category-toggle aria-controls="category-track" aria-label="Pausar carrusel"><svg class="category-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><svg class="category-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button>
             <button type="button" data-category-next aria-controls="category-track" aria-label="Siguiente categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron-right"/></svg></button>
           </div>
         </div>
       </div>
     </section>
-<section class="brand-band" aria-labelledby="brand-title" data-brand-band>
+<section class="brand-band" aria-labelledby="brand-title" data-store-motion>
   <div class="wrap brand-band-inner">
     <div class="brand-band-heading">
       <h2 id="brand-title">Marcas que trabajamos</h2>
-      <button class="brand-band-toggle" type="button" aria-label="Pausar carrusel de marcas" aria-controls="brand-window" hidden>
-        <svg aria-hidden="true"><use href="#pause"/></svg>
-      </button>
     </div>
     <div id="brand-window" class="brand-window" tabindex="0" aria-label="Logos de marcas">
-      <div class="brand-track"><ul class="brand-track-group"><li><img src="./assets/store/ea647d95cf50cfea.webp" alt="Cincalum" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/dbe03620de4164df.webp" alt="Acindar" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/06bafd5831c91296.webp" alt="Ternium" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/c1d2bc6328c5e16b.webp" alt="Polygal" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/32342defd02f4ea6.webp" alt="Isover" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/978fdf819684d91d.webp" alt="Durlock" loading="lazy" width="150" height="84"></li></ul><ul class="brand-track-group" aria-hidden="true"><li><img src="./assets/store/ea647d95cf50cfea.webp" alt="" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/dbe03620de4164df.webp" alt="" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/06bafd5831c91296.webp" alt="" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/c1d2bc6328c5e16b.webp" alt="" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/32342defd02f4ea6.webp" alt="" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/978fdf819684d91d.webp" alt="" loading="lazy" width="150" height="84"></li></ul></div>
+      <div class="brand-track"><ul class="brand-track-group"><li><img src="./assets/store/ea647d95cf50cfea.webp" alt="Cincalum" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/dbe03620de4164df.webp" alt="Acindar" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/06bafd5831c91296.webp" alt="Ternium" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/c1d2bc6328c5e16b.webp" alt="Polygal" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/32342defd02f4ea6.webp" alt="Isover" loading="lazy" width="150" height="84"></li><li><img src="./assets/store/978fdf819684d91d.webp" alt="Durlock" loading="lazy" width="150" height="84"></li></ul></div>
     </div>
   </div>
 </section>
@@ -645,14 +643,10 @@
 <section class="section newsletter" aria-label="Newsletter"><div class="wrap"><div><p class="eyebrow"><span></span> Novedades de AFL</p><h2>Suscribite a nuestro Newsletter</h2><p>Suscribite a nuestro newsletter para recibir todas las novedades.</p></div><a class="button primary" href="https://afltechos.com.ar/nosotros/">Abrir suscripción en AFL <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div></section>
   </main>
   <footer class="footer editorial-footer">
-    <div class="footer-marquee" aria-label="Chapas, aislantes, policarbonatos y perfiles">
-      <div class="footer-marquee-window" aria-hidden="true">
-        <div class="footer-motion">
-          <span>Chapas <i></i> Aislantes <i></i> Policarbonatos <i></i> Perfiles <i></i></span>
-          <span>Chapas <i></i> Aislantes <i></i> Policarbonatos <i></i> Perfiles <i></i></span>
-        </div>
-      </div>
-      <button type="button" class="motion-toggle" aria-label="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    <div class="footer-marquee" data-store-motion aria-label="Chapas, aislantes, policarbonatos y perfiles">
+      <ul class="wrap footer-belt" aria-hidden="true">
+        <li>Chapas</li><li>Aislantes</li><li>Policarbonatos</li><li>Perfiles</li>
+      </ul>
     </div>
     <div class="wrap">
       <div class="footer-lead">
@@ -668,7 +662,7 @@
         <div><h2>Empresa</h2><a href="./nosotros/">Sobre AFL</a><a href="./profesionales/">Profesionales</a><a href="./servicios/">Servicios</a><a href="./contacto/">Contacto</a><a href="./blog/">Novedades</a></div>
         <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
       </div>
-      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a href="https://ideamos.com.ar/">Estudio Ideamos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="#inicio">Volver arriba <svg aria-hidden="true"><use href="#chevron-up"/></svg></a></div>
+      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a class="footer-credit" href="https://ideamos.com.ar/" aria-label="Diseño y desarrollo web por Ideamos"><span>Forjado en digital por</span><img src="./assets/ideamos-light.webp" alt="" width="870" height="213" loading="lazy"><svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
   </footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-title">
