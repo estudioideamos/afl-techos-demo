@@ -18,10 +18,11 @@
   <link rel="stylesheet" href="../../editorial.css?v=acero">
   <link rel="stylesheet" href="../../product-cards.css?v=calibre">
   <link rel="stylesheet" href="../../store-refinements.css?v=calibre">
-  <link rel="stylesheet" href="../../product-page.css?v=calibre">
-  <script src="../../footer-glow.js" defer></script>
+  <link rel="stylesheet" href="../../product-page.css?v=variantes">
+  <script src="../../variant-select.js" defer></script>
+  <script src="../../footer-glow.js?v=footer" defer></script>
   <script src="../../inventory.js?v=full" defer></script>
-  <script src="../../catalog.js?v=acero" defer></script>
+  <script src="../../catalog.js?v=variantes" defer></script>
   <script src="../../app.js?v=calibre" defer></script>
   <script src="../../editorial.js?v=chevrons" defer></script>
 </head>
@@ -116,12 +117,12 @@
       <div class="item-title-row"><h1 id="item-title">Placa policarbonato alveolar 4 mm</h1><button class="favorite-button" type="button" data-favorite="wc-2927" aria-label="Guardar Placa policarbonato alveolar 4 mm en favoritos" aria-pressed="false" title="Favoritos"><svg aria-hidden="true"><use href="#heart"/></svg></button></div>
 
       <div class="item-buy" data-variant-panel>
-        <label class="variant-picker">Presentación
-    <select data-variant-for="wc-2927">
+        <div class="variant-picker"><label for="variant-product-wc-2927">Presentación</label>
+    <select id="variant-product-wc-2927" data-variant-for="wc-2927">
       <option value="">Elegir presentación</option>
       <option value="3445">Largo: 1,45 mts, Color: Cristal</option><option value="3446">Largo: 1,45 mts, Color: Fumé (bronce)</option><option value="3447">Largo: 2,90 mts, Color: Cristal</option><option value="3448">Largo: 2,90 mts, Color: Fumé (bronce)</option><option value="3449">Largo: 4,35 mts, Color: Cristal</option><option value="3450">Largo: 4,35 mts, Color: Fumé (bronce)</option><option value="3451">Largo: 5,80 mts, Color: Cristal</option><option value="3452">Largo: 5,80 mts, Color: Fumé (bronce)</option>
     </select>
-  </label>
+  </div>
         <dl class="payment-prices item-prices">
     <div><dt>Transferencia o depósito</dt><dd><span class="price-from">Desde</span> $ 36.990</dd></div>
     <div><dt>Tarjeta vía Mercado Pago</dt><dd><span class="price-from">Desde</span> $ 40.689</dd></div>
@@ -144,10 +145,10 @@
     </div>
   </section>
   <section class="section wrap item-content item-editorial"><section class="product-story" aria-labelledby="product-story-title">
-    <div class="product-story-heading"><h2 id="product-story-title">Descripción</h2><p>Placa alveolar de policarbonato de 4 mm, con opciones cristal y fumé bronce según la publicación.</p></div>
+    <div class="product-story-heading"><h2 id="product-story-title">Sobre el producto</h2><p>Placa alveolar de policarbonato de 4 mm, con opciones cristal y fumé bronce según la publicación.</p></div>
     <dl class="product-facts"><div><dt>Medidas</dt><dd>2,10 x 5,80 mts; 2,10 x 4,35 mts; 2,10 x 2,90 mts; 2,10 x 1,45 mts</dd></div><div><dt>Espesor</dt><dd>4 mm</dd></div><div><dt>Ancho</dt><dd>2,10 mts</dd></div></dl>
 
-    <details class="product-source"><summary>Ficha original y condiciones de compra <svg aria-hidden="true"><use href="#chevron-down"/></svg></summary><div class="product-rich"><p><strong>Placa de policarbonato alveolar</strong></p>
+    <details class="product-source"><summary><span><svg aria-hidden="true"><use href="#file"/></svg> Ficha técnica y condiciones de compra</span><i><svg aria-hidden="true"><use href="#chevron-down"/></svg></i></summary><div class="product-rich"><p><strong>Placa de policarbonato alveolar</strong></p>
 <p><strong>Espesor:</strong> 4 mm<br/>
 <strong>Colores</strong>: Cristal;  fumé (bronce)<br/>
 <strong>Medidas:</strong> 2,10 x 5,80 mts; 2,10 x 4,35 mts; 2,10 x 2,90 mts; 2,10 x 1,45 mts</p>
@@ -277,7 +278,7 @@
         <div><h2>Empresa</h2><a href="../../nosotros/">Sobre AFL</a><a href="../../profesionales/">Profesionales</a><a href="../../servicios/">Servicios</a><a href="../../contacto/">Contacto</a><a href="../../blog/">Novedades</a></div>
         <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
       </div>
-      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a class="footer-credit" href="https://ideamos.com.ar/" aria-label="Diseño y desarrollo web por Ideamos"><span>Forjado en digital por</span><img src="../../assets/ideamos-light.webp" alt="" width="870" height="213" loading="lazy"><svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
+      <div class="footer-bottom"><span>&copy; <span data-copyright-year>2026</span> AFL Techos</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a class="footer-credit" href="https://ideamos.com.ar/" aria-label="Diseño y desarrollo web por Ideamos"><span>Forjado en digital por</span><img src="../../assets/ideamos-light.webp" alt="" width="870" height="213" loading="lazy"><svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
   </footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-title">

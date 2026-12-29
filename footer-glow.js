@@ -18,3 +18,7 @@ if (footerGlow) {
   footerGlow.addEventListener('pointerleave', clearGlow);
   glowMotion.addEventListener('change', clearGlow);
 }
+
+for (const year of document.querySelectorAll('[data-copyright-year]')) {
+  year.textContent = new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format();
+}

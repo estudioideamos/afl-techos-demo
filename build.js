@@ -69,6 +69,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     title: `${escapeHtml(title)} | AFL Techos`,
     description: escapeHtml(description),
     root,
+    copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
@@ -153,9 +154,9 @@ function descriptionChapter(product) {
   const facts = record.facts.length ? `<dl class="product-facts">${record.facts.map(([label, value]) =>
     `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : '';
   const source = [product.short, product.body].filter((part, index, all) => part && all.indexOf(part) === index);
-  const extra = source.length ? `<details class="product-source"><summary>Ficha original y condiciones de compra ${icon('chevron-down')}</summary><div class="product-rich">${source.join('')}</div></details>` : '';
+  const extra = source.length ? `<details class="product-source"><summary><span>${icon('file')} Ficha técnica y condiciones de compra</span><i>${icon('chevron-down')}</i></summary><div class="product-rich">${source.join('')}</div></details>` : '';
   return `<section class="product-story" aria-labelledby="product-story-title">
-    <div class="product-story-heading"><h2 id="product-story-title">Descripción</h2><p>${escapeHtml(record.intro)}</p></div>
+    <div class="product-story-heading"><h2 id="product-story-title">Sobre el producto</h2><p>${escapeHtml(record.intro)}</p></div>
     ${facts}
     ${record.note ? `<p class="product-story-note">${escapeHtml(record.note)}</p>` : ''}
     ${extra}
@@ -185,7 +186,7 @@ function productPage(root, product) {
       <div class="item-title-row"><h1 id="item-title">${name}</h1><button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button></div>
       ${product.sku ? `<p class="item-spec">SKU ${escapeHtml(product.sku)}</p>` : ''}
       <div class="item-buy" data-variant-panel>
-        ${variantPicker(product)}
+        ${variantPicker(product, 'product')}
         ${priceBlock(product, 'item-prices')}
         <p class="stock-note" data-variant-stock hidden>Sin stock en la última consulta.</p>
         <p class="payment-note">Importes de referencia. El precio con tarjeta incluye el 10% observado en el checkout de Mercado Pago. Confirmá el valor y las cuotas al comprar.</p>

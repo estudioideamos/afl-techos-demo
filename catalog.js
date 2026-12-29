@@ -33,17 +33,18 @@ function priceBlock(product, css = '') {
   </dl>`;
 }
 
-function variantPicker(product) {
+function variantPicker(product, context = 'quick') {
   if (!product.variations.length) return '';
-  return `<label class="variant-picker">Presentación
-    <select data-variant-for="${product.id}">
+  const pickerId = `variant-${context}-${product.id}`;
+  return `<div class="variant-picker"><label for="${pickerId}">Presentación</label>
+    <select id="${pickerId}" data-variant-for="${product.id}">
       <option value="">Elegir presentación</option>
       ${product.variations.map(option => {
         const unpublishedPrice = option.price === 0 && !option.query && product.price > 0;
         return `<option value="${option.id}"${unpublishedPrice ? ' disabled' : ''}>${escapeHtml(option.label)}${unpublishedPrice ? ' · Consultar' : option.stock ? '' : ' · Sin stock'}</option>`;
       }).join('')}
     </select>
-  </label>`;
+  </div>`;
 }
 
 function productCard(product, root) {
