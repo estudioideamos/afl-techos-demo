@@ -225,16 +225,38 @@
 }
 
 /* Industrial display type */
-:root { --editorial: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; }
-.campaign-hero h1, .section-heading h2, .order-process h2,
-.corporate-heading h1, .shop-page-heading h1, .item-copy h1,
-.footer-statement, .editorial-materials .category-card h3 { font-weight: 800; letter-spacing: -.008em; }
-.campaign-hero h1 { font-size: clamp(5rem, 8.1vw, 8.7rem); line-height: .82; }
-.campaign-hero h1 em, .section-heading h2 em, .order-process h2 em,
-.footer-statement em { font-weight: inherit; font-style: normal; }
-.footer-statement { font-size: clamp(3.45rem, 8.1vw, 8.7rem); line-height: .80; }
-.footer-motion span { font-style: normal; font-weight: 700; }
+@font-face {
+  font-family: "Compacta BT";
+  src: url("https://ideamosestudio.github.io/transportes-don-miguel/assets/fonts/compacta-bt-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --editorial: "Compacta BT", "Barlow Condensed", "Arial Narrow", sans-serif; }
+.campaign-hero h1,
+.section-heading h2,
+.page-heading h1,
+.item-copy h1,
+.order-process h2,
+.footer-statement,
+.editorial-materials .category-card h3 {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .005em;
+  line-height: .82;
+  text-transform: uppercase;
+}
+.campaign-hero h1 em, .section-heading h2 em, .order-process h2 em, .footer-statement em {
+  font-style: inherit;
+  font-weight: inherit;
+}
+.campaign-hero h1 { font-size: clamp(4.9rem, 8.1vw, 8.8rem); }
+.footer-statement { font-size: clamp(3.65rem, 8.1vw, 8.7rem); }
+.editorial-materials .category-card h3 { font-size: clamp(1.6rem, 8.1cqi, 3.85rem); }
+.footer-motion span { font-family: var(--editorial); font-style: italic; font-weight: 400; text-transform: uppercase; }
 @media (max-width: 760px) {
-  .campaign-hero h1 { font-size: clamp(3.5rem, 12.8vw, 6rem); line-height: .83; }
+  .campaign-hero h1 { font-size: clamp(3.2rem, 12.3vw, 5.9rem); }
   .footer-statement { font-size: clamp(3.3rem, 11.7vw, 6rem); }
+  .editorial-materials .category-card h3 { font-size: clamp(1.22rem, 5.6vw, 2.4rem); }
 }
