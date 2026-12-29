@@ -14,17 +14,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css?v=edicion">
   <link rel="stylesheet" href="../../editorial.css?v=impacto">
+  <link rel="stylesheet" href="../../product-cards.css">
   <script src="../../inventory.js?v=full" defer></script>
-  <script src="../../catalog.js?v=edicion-2" defer></script>
-  <script src="../../app.js?v=edicion" defer></script>
-  <script src="../../editorial.js?v=edicion-2" defer></script>
+  <script src="../../catalog.js?v=chevrons" defer></script>
+  <script src="../../app.js?v=chevrons" defer></script>
+  <script src="../../editorial.js?v=chevrons" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="chevron-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
     <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.3 5.7a4.8 4.8 0 0 0-6.8 0L12 7.2l-1.5-1.5a4.8 4.8 0 0 0-6.8 6.8l8.3 8.1 8.3-8.1a4.8 4.8 0 0 0 0-6.8Z"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></symbol>
@@ -61,11 +63,11 @@
       <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
       <nav id="navigation" aria-label="Principal">
         <details class="store-menu" data-active>
-    <summary>Tienda <svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <summary>Tienda <svg aria-hidden="true"><use href="#chevron-down"/></svg></summary>
     <div class="store-menu-panel">
       <div class="store-menu-feature"><p class="eyebrow"><span></span> Tienda AFL</p><p class="store-menu-title">Equipá tu obra.</p>
-        <a class="button primary" href="../../tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="../../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/home-deco/">Home deco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/promociones/">Promociones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../../categoria/sin-categoria/">Sin Categoría <svg aria-hidden="true"><use href="#up"/></svg></a></li></ul><a class="text-link" href="../../categorias/">Explorar categorías <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <a class="button primary" href="../../tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
+      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="../../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/home-deco/">Home deco <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/promociones/">Promociones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../../categoria/sin-categoria/">Sin Categoría <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li></ul><a class="text-link" href="../../categorias/">Explorar categorías <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
   </details>
         <a href="../../profesionales/">Profesionales</a>
@@ -109,8 +111,8 @@
           <button type="button" class="button outline" data-add="wc-3383">Sumar a mi selección <svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
         <p class="detail-feedback" role="status"></p>
-        <a class="button primary item-checkout" data-option-link href="https://afltechos.com.ar/producto/policarbonato-compacto-2-mm-de-122-x-244-m/">Ver en la tienda oficial <svg aria-hidden="true"><use href="#up"/></svg></a>
-        <a class="text-link" href="https://wa.me/5491165521738?text=Hola%2C%20AFL.%20Quisiera%20consultar%20por%20Policarbonato%20Compacto%202%20mm%20de%201%2C22%20x%202%2C44%20m.">Consultar por WhatsApp <svg aria-hidden="true"><use href="#up"/></svg></a>
+        <a class="button primary item-checkout" data-option-link href="https://afltechos.com.ar/producto/policarbonato-compacto-2-mm-de-122-x-244-m/">Ver en la tienda oficial <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+        <a class="text-link" href="https://wa.me/5491165521738?text=Hola%2C%20AFL.%20Quisiera%20consultar%20por%20Policarbonato%20Compacto%202%20mm%20de%201%2C22%20x%202%2C44%20m.">Consultar por WhatsApp <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
       </div>
       <dl class="item-delivery">
         <div><dt><svg aria-hidden="true"><use href="#truck"/></svg> Entrega</dt><dd>Coordiná el envío a obra o el retiro en Victoria.</dd></div>
@@ -123,7 +125,7 @@
 <strong>Espesor:</strong> 2 mm<br/>
 <strong>Color:</strong> cristal</p></div><div class="item-tags"><a href="../../categoria/compacto/">Compacto</a><a href="../../categoria/policarbonatos/">Policarbonatos</a></div></div></section>
   <section class="section wrap suggestions" aria-label="Otros materiales">
-    <div class="section-heading"><div><p class="eyebrow"><span></span> Seguí explorando</p><h2>Otros materiales</h2></div><a class="text-link" href="../../tienda/">Ver todo el catálogo <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="section-heading"><div><p class="eyebrow"><span></span> Seguí explorando</p><h2>Otros materiales</h2></div><a class="text-link" href="../../tienda/">Ver todo el catálogo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     <div class="product-grid">
     <article class="product-card">
       <div class="product-media">
@@ -143,7 +145,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 64.108</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../../producto/placa-policarbonato-alveolar-6-mm/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../../producto/placa-policarbonato-alveolar-6-mm/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3467" aria-label="Sumar Placa policarbonato alveolar 6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -166,7 +168,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 78.738</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../../producto/placa-policarbonato-alveolal-8-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../../producto/placa-policarbonato-alveolal-8-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3456" aria-label="Sumar Placa policarbonato alveolar 8 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -189,7 +191,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 221.969</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../../producto/policarbonato-compacto-3-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../../producto/policarbonato-compacto-3-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3385" aria-label="Sumar Policarbonato Compacto 3 mm de 1,25 x 2,44 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -212,7 +214,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 73.777</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../../producto/policarbonato-compacto-1-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../../producto/policarbonato-compacto-1-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3095" aria-label="Sumar Policarbonato Compacto 1 mm de 1,25 x 2,44 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -231,17 +233,17 @@
       <div class="footer-lead">
         <div><p class="eyebrow"><span></span> Ventas y despacho · Victoria</p><p class="footer-statement">Tu próxima obra<br> <em>empieza acá.</em></p></div>
         <div class="footer-lead-actions">
-          <a class="footer-action" href="https://wa.me/5491165521738"><span><svg aria-hidden="true"><use href="#chat"/></svg> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#up"/></svg></a>
-          <a class="footer-action" href="../../tienda/"><span><svg aria-hidden="true"><use href="#layers"/></svg> Explorá el catálogo</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+          <a class="footer-action" href="https://wa.me/5491165521738"><span><svg aria-hidden="true"><use href="#chat"/></svg> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          <a class="footer-action" href="../../tienda/"><span><svg aria-hidden="true"><use href="#layers"/></svg> Explorá el catálogo</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
         </div>
       </div>
       <div class="footer-inner">
-        <div><a class="brand" href="../../" aria-label="AFL Techos, volver al inicio"><img src="../../assets/logo.png" width="125" height="36" alt="AFL"></a><p>Malvinas Argentinas 2137/42<br>Victoria, Buenos Aires.</p><div class="footer-social"><a href="https://www.instagram.com/chapasafl_/">Instagram <svg><use href="#up"/></svg></a><a href="https://www.facebook.com/afl.chapas">Facebook <svg><use href="#up"/></svg></a></div></div>
+        <div><a class="brand" href="../../" aria-label="AFL Techos, volver al inicio"><img src="../../assets/logo.png" width="125" height="36" alt="AFL"></a><p>Malvinas Argentinas 2137/42<br>Victoria, Buenos Aires.</p><div class="footer-social"><a href="https://www.instagram.com/chapasafl_/">Instagram <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="https://www.facebook.com/afl.chapas">Facebook <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div></div>
         <div><h2>Tienda</h2><a href="../../categorias/">Todas las categorías</a><a href="../../categoria/promociones/">Promociones</a><a href="../../mi-cuenta/">Mi cuenta</a><a href="../../favoritos/">Favoritos</a><a href="../../carrito/">Carrito</a></div>
         <div><h2>Empresa</h2><a href="../../nosotros/">Sobre AFL</a><a href="../../profesionales/">Profesionales</a><a href="../../servicios/">Servicios</a><a href="../../contacto/">Contacto</a><a href="../../blog/">Novedades</a></div>
-        <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg><use href="#up"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
+        <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
       </div>
-      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a href="https://ideamos.com.ar/">Estudio Ideamos <svg><use href="#up"/></svg></a><a href="#inicio">Volver arriba <svg><use href="#up"/></svg></a></div>
+      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a href="https://ideamos.com.ar/">Estudio Ideamos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="#inicio">Volver arriba <svg aria-hidden="true"><use href="#chevron-up"/></svg></a></div>
     </div>
   </footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-title">
@@ -251,7 +253,7 @@
   <dialog id="selection-dialog" class="selection-dialog" aria-labelledby="selection-title">
     <div class="drawer-head"><h2 id="selection-title">Mi selección</h2><button class="icon-button" type="button" data-close aria-label="Cerrar selección"><svg><use href="#close"/></svg></button></div>
     <div id="selection-items" class="drawer-items"></div>
-    <div class="drawer-footer"><p>Podés mandar tu lista a AFL para confirmar medidas, disponibilidad y precios.</p><a class="button primary" id="selection-quote" href="https://wa.me/5491165521738">Consultar por WhatsApp <svg><use href="#up"/></svg></a> <a class="text-link" href="../../carrito/">Ver carrito y compra</a></div>
+    <div class="drawer-footer"><p>Podés mandar tu lista a AFL para confirmar medidas, disponibilidad y precios.</p><a class="button primary" id="selection-quote" href="https://wa.me/5491165521738">Consultar por WhatsApp <svg aria-hidden="true"><use href="#chevron-right"/></svg></a> <a class="text-link" href="../../carrito/">Ver carrito y compra</a></div>
   </dialog>
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Imagen ampliada">
     <button class="icon-button dialog-close" type="button" data-close aria-label="Cerrar imagen"><svg><use href="#close"/></svg></button>

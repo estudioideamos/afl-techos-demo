@@ -13,7 +13,7 @@ function renderCategorySlides(root) {
     return `<a class="category-slide" href="${root}${categoryPath(slug)}">
       <img src="${root}${image}" alt="" width="384" height="512" loading="lazy" decoding="async">
       <div class="category-caption">${group ? `<p>${escapeHtml(group)}</p>` : ''}<h3>${escapeHtml(label)}</h3></div>
-      <span class="category-jump" aria-hidden="true">${icon('up')}</span>
+      <span class="category-jump" aria-hidden="true">${icon('chevron-right')}</span>
     </a>`;
   }).join('\n');
 }
@@ -44,13 +44,13 @@ function breadcrumbs(root, items) {
 
 function storeMenu(root, active) {
   return `<details class="store-menu"${active ? ' data-active' : ''}>
-    <summary>Tienda ${icon('down')}</summary>
+    <summary>Tienda ${icon('chevron-down')}</summary>
     <div class="store-menu-panel">
       <div class="store-menu-feature"><p class="eyebrow"><span></span> Tienda AFL</p><p class="store-menu-title">Equipá tu obra.</p>
-        <a class="button primary" href="${root}tienda/">Ver toda la tienda ${icon('arrow')}</a></div>
+        <a class="button primary" href="${root}tienda/">Ver toda la tienda ${icon('chevron-right')}</a></div>
       <div class="store-menu-directory"><p>Categorías</p><ul>${topCategories.map(key => (
-        `<li><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('up')}</a></li>`
-      )).join('')}</ul><a class="text-link" href="${root}categorias/">Explorar categorías ${icon('arrow')}</a></div>
+        `<li><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a></li>`
+      )).join('')}</ul><a class="text-link" href="${root}categorias/">Explorar categorías ${icon('chevron-right')}</a></div>
     </div>
   </details>`;
 }
@@ -133,7 +133,7 @@ function shopPage(root, category) {
   const trail = [['Tienda', category ? 'tienda/' : ''],
     ...categoryFamily.map(key => [categoryTitle(key), categoryPath(key)]), ...(category ? [[headline]] : [])];
   const subnav = nextCategories.length ? `<div class="subcategories"><h2>Subcategorías</h2><div>${nextCategories.map(key =>
-    `<a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('arrow')}</a>`).join('')}</div></div>` : '';
+    `<a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a>`).join('')}</div></div>` : '';
   return `<div class="wrap">${breadcrumbs(root, trail)}${heading(category ? 'Comprá por categoría' : 'Tienda AFL', headline, intro, image, headingStyle)}${info?.description ? `<div class="source-description">${info.description}</div>` : ''}${subnav}</div>${section}`;
 }
 
@@ -171,8 +171,8 @@ function productPage(root, product) {
           <button type="button" class="button outline" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
         </div>
         <p class="detail-feedback" role="status"></p>
-        <a class="button primary item-checkout" data-option-link href="${official}">${product.variable ? 'Elegir variante y comprar en AFL' : 'Ver en la tienda oficial'} ${icon('up')}</a>
-        <a class="text-link" href="${whats}">Consultar por WhatsApp ${icon('up')}</a>
+        <a class="button primary item-checkout" data-option-link href="${official}">${product.variable ? 'Elegir variante y comprar en AFL' : 'Ver en la tienda oficial'} ${icon('chevron-right')}</a>
+        <a class="text-link" href="${whats}">Consultar por WhatsApp ${icon('chevron-right')}</a>
       </div>
       <dl class="item-delivery">
         <div><dt>${icon('truck')} Entrega</dt><dd>Coordiná el envío a obra o el retiro en Victoria.</dd></div>
@@ -181,7 +181,7 @@ function productPage(root, product) {
     </div>
   </section>
   ${product.body || attributes || crossCategories ? `<section class="section wrap item-content"><div>${product.body ? `<h2>Descripción</h2><div class="product-rich">${product.body}</div>` : ''}${crossCategories ? `<div class="item-tags">${crossCategories}</div>` : ''}</div>${attributes}</section>` : ''}
-  ${related.length ? productSection(root, 'Seguí explorando', 'Otros materiales', related, `<a class="text-link" href="${root}tienda/">Ver todo el catálogo ${icon('arrow')}</a>`) : ''}`;
+  ${related.length ? productSection(root, 'Seguí explorando', 'Otros materiales', related, `<a class="text-link" href="${root}tienda/">Ver todo el catálogo ${icon('chevron-right')}</a>`) : ''}`;
 }
 
 function manufacturerStrip(root) {
@@ -200,12 +200,12 @@ function homeApplications(root) {
   return `<section class="section application-lines" aria-label="Familias destacadas"><div class="wrap">
     <p class="eyebrow"><span></span> Soluciones para tu obra</p>
     <div class="section-heading"><h2>Todo para tu techo.</h2></div>
-    <div class="service-grid">${applications.map(([key,title,description]) => `<article><h3>${title}</h3><p>${description}</p><a class="text-link" href="${root}${categoryPath(key)}">Ver en la tienda ${icon('up')}</a></article>`).join('')}</div>
+    <div class="service-grid">${applications.map(([key,title,description]) => `<article><h3>${title}</h3><p>${description}</p><a class="text-link" href="${root}${categoryPath(key)}">Ver en la tienda ${icon('chevron-right')}</a></article>`).join('')}</div>
   </div></section>`;
 }
 
 function newsletter(root) {
-  return `<section class="section newsletter" aria-label="Newsletter"><div class="wrap"><div><p class="eyebrow"><span></span> Novedades de AFL</p><h2>${escapeHtml(editorial.about[16])}</h2><p>${escapeHtml(editorial.about[17])}</p></div><a class="button primary" href="https://afltechos.com.ar/nosotros/">Abrir suscripción en AFL ${icon('up')}</a></div></section>`;
+  return `<section class="section newsletter" aria-label="Newsletter"><div class="wrap"><div><p class="eyebrow"><span></span> Novedades de AFL</p><h2>${escapeHtml(editorial.about[16])}</h2><p>${escapeHtml(editorial.about[17])}</p></div><a class="button primary" href="https://afltechos.com.ar/nosotros/">Abrir suscripción en AFL ${icon('chevron-right')}</a></div></section>`;
 }
 
 function aboutContent(root) {
@@ -224,7 +224,7 @@ function servicesContent(root) {
   return `<div class="wrap">${breadcrumbs(root, [['Servicios']])}
   ${heading('Servicios AFL', copy[1], 'Asesoramiento, stock, presupuestos y entregas a obra.', editorial.photos.servicios[0], 'corporate-heading')}</div>
   <section class="section wrap story-grid"><div><p class="eyebrow"><span></span> Servicios</p><h2>Asesoramiento técnico.</h2></div><div><p>${escapeHtml(copy[2])}</p><ul class="service-values">${copy.slice(4,10).map(value => `<li>${icon('check')} ${escapeHtml(value)}</li>`).join('')}</ul></div></section>
-  <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('up')}</a></div><div class="service-grid full-services">
+  <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
   ${[[10,11,'truck'],[12,13,'layers'],[14,15,'file'],[16,17,'pin']].map(([title,description,glyph]) => `<article><div class="service-icon">${icon(glyph)}</div><h3>${escapeHtml(copy[title])}</h3><p>${escapeHtml(copy[description])}</p></article>`).join('')}
   </div></div></section>${sections.faq}${newsletter(root)}`;
 }
@@ -241,7 +241,7 @@ function orderProcess(root) {
       <div class="process-steps">${stages.map(([glyph,title,description,label,href,photo], index) => `
         <details class="process-step" name="afl-order-process" data-process-image="${root}assets/${photo}"${index === 0 ? ' open' : ''}>
           <summary>${icon(glyph)}<span>${title}</span>${icon('plus')}</summary>
-          <div><p>${description}</p><a class="text-link" href="${href}">${label} ${icon('arrow')}</a></div>
+          <div><p>${description}</p><a class="text-link" href="${href}">${label} ${icon('chevron-right')}</a></div>
         </details>`).join('')}</div>
     </div>
     <figure><img src="${root}assets/editorial-chapas.webp" alt="" loading="lazy" width="760" height="680"><figcaption>Materiales, presupuesto y despacho</figcaption></figure>
@@ -253,8 +253,8 @@ writePage('', {
   description: 'Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.',
   content: root => [
     sections.hero, sections.benefits, sections.categories.replace('{{categorySlides}}', () => renderCategorySlides(root)),
-    productSection(root, 'Tienda online', 'Ofertas de AFL', featured(editorial.offers), `<a class="text-link" href="${root}categoria/promociones/">Ver promociones ${icon('arrow')}</a>`),
-    productSection(root, 'Tienda online', 'Destacados de la semana', featured(editorial.featured), `<a class="text-link" href="${root}tienda/">Ver toda la tienda ${icon('arrow')}</a>`),
+    productSection(root, 'Tienda online', 'Ofertas de AFL', featured(editorial.offers), `<a class="text-link" href="${root}categoria/promociones/">Ver promociones ${icon('chevron-right')}</a>`),
+    productSection(root, 'Tienda online', 'Destacados de la semana', featured(editorial.featured), `<a class="text-link" href="${root}tienda/">Ver toda la tienda ${icon('chevron-right')}</a>`),
     orderProcess(root), homeApplications(root), manufacturerStrip(root), sections.trade, sections.services, sections.contact, newsletter(root)
   ].join('\n')
 });
@@ -270,7 +270,7 @@ writePage('categorias/', {
   description: 'Explorá todas las categorías y subcategorías de AFL Techos.',
   content: root => `<div class="wrap">${breadcrumbs(root, [['Categorías']])}${heading('Tienda AFL', 'Comprá por material.', 'Explorá las familias y subcategorías del catálogo.')}</div>
     <section class="section category-directory"><div class="wrap category-directory-grid">${topCategories.map(key => `
-      <article><h2><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('up')}</a></h2>
+      <article><h2><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a></h2>
       <p>${categoryInfo[key].count} productos</p>
       ${childrenOf(key).length ? `<ul>${childrenOf(key).map(child =>
         `<li><a href="${root}${categoryPath(child)}">${escapeHtml(categoryTitle(child))}</a>
@@ -317,13 +317,13 @@ writePage('contacto/', {
   content: root => `<div class="wrap">${breadcrumbs(root, [['Contacto']])}${heading('Ventas y atención', editorial.contact[0], editorial.contact[1])}</div>
     <section class="section wrap contact-page" aria-label="Canales de contacto">
       <div class="contact-channels">
-        <a href="${whatsapp}">${icon('chat')}<span><strong>WhatsApp</strong><small>+54 11 6552-1738</small></span>${icon('up')}</a>
-        <a href="tel:+541132211884">${icon('chat')}<span><strong>Línea directa</strong><small>(11) 3221-1884</small></span>${icon('up')}</a>
-        <a href="https://wa.me/5491162379601">${icon('chat')}<span><strong>WhatsApp alternativo</strong><small>+54 11 6237-9601</small></span>${icon('up')}</a>
-        <a href="tel:+541148902131">${icon('phone')}<span><strong>Teléfono</strong><small>(11) 4890-2131</small></span>${icon('up')}</a>
-        <a href="tel:+541132211390">${icon('phone')}<span><strong>Teléfono</strong><small>(11) 3221-1390</small></span>${icon('up')}</a>
-        <a href="mailto:ventas@afltechos.com.ar">${icon('file')}<span><strong>Correo de ventas</strong><small>ventas@afltechos.com.ar</small></span>${icon('up')}</a>
-        <div class="visit-card"><p class="eyebrow"><span></span> Local y despacho</p><h2>Visitá Victoria.</h2><p>Malvinas Argentinas 2137/42, Victoria, Buenos Aires.</p><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a class="text-link" href="${mapLink}">Cómo llegar ${icon('up')}</a></div>
+        <a href="${whatsapp}">${icon('chat')}<span><strong>WhatsApp</strong><small>+54 11 6552-1738</small></span>${icon('chevron-right')}</a>
+        <a href="tel:+541132211884">${icon('chat')}<span><strong>Línea directa</strong><small>(11) 3221-1884</small></span>${icon('chevron-right')}</a>
+        <a href="https://wa.me/5491162379601">${icon('chat')}<span><strong>WhatsApp alternativo</strong><small>+54 11 6237-9601</small></span>${icon('chevron-right')}</a>
+        <a href="tel:+541148902131">${icon('phone')}<span><strong>Teléfono</strong><small>(11) 4890-2131</small></span>${icon('chevron-right')}</a>
+        <a href="tel:+541132211390">${icon('phone')}<span><strong>Teléfono</strong><small>(11) 3221-1390</small></span>${icon('chevron-right')}</a>
+        <a href="mailto:ventas@afltechos.com.ar">${icon('file')}<span><strong>Correo de ventas</strong><small>ventas@afltechos.com.ar</small></span>${icon('chevron-right')}</a>
+        <div class="visit-card"><p class="eyebrow"><span></span> Local y despacho</p><h2>Visitá Victoria.</h2><p>Malvinas Argentinas 2137/42, Victoria, Buenos Aires.</p><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a class="text-link" href="${mapLink}">Cómo llegar ${icon('chevron-right')}</a></div>
       </div>
       <form class="contact-form" action="${whatsapp}" data-enquiry>
         <h2>Prepará tu consulta.</h2><p>Se abre en WhatsApp para que la revises y la envíes.</p>
@@ -331,7 +331,7 @@ writePage('contacto/', {
         <label>Email <input name="email" type="email" autocomplete="email" required maxlength="140"></label>
         <label>Asunto <input name="subject" required maxlength="120" placeholder="Presupuesto, envíos o asesoramiento"></label>
         <label>¿Qué necesitás? <textarea name="message" rows="5" required maxlength="1200"></textarea></label>
-        <button class="button primary" type="submit">Abrir consulta en WhatsApp ${icon('up')}</button>
+        <button class="button primary" type="submit">Abrir consulta en WhatsApp ${icon('chevron-right')}</button>
         <noscript><p><a href="${whatsapp}">Abrí WhatsApp</a> para escribir tu consulta.</p></noscript>
       </form>
     </section>${sections.faq}`
@@ -352,9 +352,9 @@ for (const [key, [title, description]] of Object.entries(accountPages)) {
       <section class="section wrap live-portal">
         ${key === 'carrito' ? '<div id="basket-preview" class="basket-preview" aria-label="Mi selección"></div>' : ''}
         ${key === 'favoritos' ? '<div class="product-grid saved-products" id="saved-products"></div>' : ''}
-        <a class="button primary" href="${editorial.pages[key]}">${key === 'blog' ? 'Ver todos los artículos' : 'Abrir en AFL Techos'} ${icon('up')}</a>
-        ${key === 'mi-cuenta' ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras ${icon('arrow')}</a>` : ''}
-        ${key === 'carrito' ? `<a class="text-link" href="${root}checkout/">Finalizar compra en AFL ${icon('arrow')}</a>` : ''}
+        <a class="button primary" href="${editorial.pages[key]}">${key === 'blog' ? 'Ver todos los artículos' : 'Abrir en AFL Techos'} ${icon('chevron-right')}</a>
+        ${key === 'mi-cuenta' ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras ${icon('chevron-right')}</a>` : ''}
+        ${key === 'carrito' ? `<a class="text-link" href="${root}checkout/">Finalizar compra en AFL ${icon('chevron-right')}</a>` : ''}
       </section>${key === 'blog' ? newsletter(root) : ''}`
   });
 }
@@ -370,7 +370,7 @@ for (const [older, actual] of Object.entries({
     title: 'Catálogo AFL',
     description: 'Accedé a la página actualizada del catálogo de AFL Techos.',
     content: root => `<div class="wrap">${heading('Tienda AFL', 'Catálogo actualizado.', 'Continuá a la página de esta categoría.')}</div>
-      <div class="wrap live-portal"><a class="button primary" href="${root}${actual}">Ver en la tienda ${icon('arrow')}</a></div>`
+      <div class="wrap live-portal"><a class="button primary" href="${root}${actual}">Ver en la tienda ${icon('chevron-right')}</a></div>`
   });
 }
 console.log(`Páginas generadas: ${generatedPages} · Productos: ${catalog.length} · Categorías: ${Object.keys(categoryInfo).length}`);

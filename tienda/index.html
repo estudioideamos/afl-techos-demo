@@ -14,17 +14,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=edicion">
   <link rel="stylesheet" href="../editorial.css?v=impacto">
+  <link rel="stylesheet" href="../product-cards.css">
   <script src="../inventory.js?v=full" defer></script>
-  <script src="../catalog.js?v=edicion-2" defer></script>
-  <script src="../app.js?v=edicion" defer></script>
-  <script src="../editorial.js?v=edicion-2" defer></script>
+  <script src="../catalog.js?v=chevrons" defer></script>
+  <script src="../app.js?v=chevrons" defer></script>
+  <script src="../editorial.js?v=chevrons" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-    <symbol id="up" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="chevron-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
     <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M20.3 5.7a4.8 4.8 0 0 0-6.8 0L12 7.2l-1.5-1.5a4.8 4.8 0 0 0-6.8 6.8l8.3 8.1 8.3-8.1a4.8 4.8 0 0 0 0-6.8Z"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></symbol>
@@ -61,11 +63,11 @@
       <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
       <nav id="navigation" aria-label="Principal">
         <details class="store-menu" data-active>
-    <summary>Tienda <svg aria-hidden="true"><use href="#down"/></svg></summary>
+    <summary>Tienda <svg aria-hidden="true"><use href="#chevron-down"/></svg></summary>
     <div class="store-menu-panel">
       <div class="store-menu-feature"><p class="eyebrow"><span></span> Tienda AFL</p><p class="store-menu-title">Equipá tu obra.</p>
-        <a class="button primary" href="../tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/home-deco/">Home deco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/promociones/">Promociones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/sin-categoria/">Sin Categoría <svg aria-hidden="true"><use href="#up"/></svg></a></li></ul><a class="text-link" href="../categorias/">Explorar categorías <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <a class="button primary" href="../tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
+      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/home-deco/">Home deco <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/promociones/">Promociones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/sin-categoria/">Sin Categoría <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li></ul><a class="text-link" href="../categorias/">Explorar categorías <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
   </details>
         <a href="../profesionales/">Profesionales</a>
@@ -113,7 +115,7 @@
             <label><input type="radio" name="price-band" value="mid"> Más de $30.000 a $60.000</label>
             <label><input type="radio" name="price-band" value="high"> Más de $60.000</label>
           </fieldset>
-          <button class="button primary filter-apply" id="filter-apply" type="button">Ver productos <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="button primary filter-apply" id="filter-apply" type="button">Ver productos <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
         </aside>
         <div class="shop-results">
           <div id="active-filters" class="active-filters" hidden></div>
@@ -136,7 +138,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 42.900</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/tubo-de-pvc-para-encofrado-x-3mts/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/tubo-de-pvc-para-encofrado-x-3mts/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5562" aria-label="Sumar Tubo de PVC para encofrado x 3mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -159,7 +161,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 36.300</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/canaleta-americana-pvc-x-3mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/canaleta-americana-pvc-x-3mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5560" aria-label="Sumar Canaleta americana PVC x 3mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -182,7 +184,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 93.500</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placas-texturadas-de-pvc-para-pared-y-techos-de-122-x-244mts/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placas-texturadas-de-pvc-para-pared-y-techos-de-122-x-244mts/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5548" aria-label="Sumar Placas Texturadas de PVC para pared y techos de 1,22 x 2,44mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -205,7 +207,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 18.480</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/wall-panel-de-pvc-16cm-x-290mts/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/wall-panel-de-pvc-16cm-x-290mts/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5533" aria-label="Sumar Wall Panel de PVC 16cm x 2,90mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -228,7 +230,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 77.000</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placas-de-pvc-simil-marmol-3mm-de-122-x-244mts/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placas-de-pvc-simil-marmol-3mm-de-122-x-244mts/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5521" aria-label="Sumar Placas de PVC Simil Marmol 3mm de 1,22 x 2,44mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -251,7 +253,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 33.000</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/rollo-autoadhesivo-de-piedras-3d-texturadas-de-3mts-x-060cm-de-ancho/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/rollo-autoadhesivo-de-piedras-3d-texturadas-de-3mts-x-060cm-de-ancho/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5495" aria-label="Sumar Rollo autoadhesivo de piedras 3D texturadas de 3mts x 0,60cm de ancho a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -274,7 +276,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 38.500</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/rollo-wall-panel-autoadhesivo-pvc-premium-de-060cm-x-3mts/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/rollo-wall-panel-autoadhesivo-pvc-premium-de-060cm-x-3mts/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5484" aria-label="Sumar Rollo Wall panel autoadhesivo pvc premium de 0,60cm x 3mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -297,7 +299,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 59.053,5</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/panel-aislante-15mm-poliuretano-acanalado-techo-chapa-x-mt-ancho-099cm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/panel-aislante-15mm-poliuretano-acanalado-techo-chapa-x-mt-ancho-099cm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5098" aria-label="Sumar Panel Aislante 15mm Poliuretano Acanalado Color Techo Chapa x Mt (ancho 0,99cm) a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -320,7 +322,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 59.053,5</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/panel-aislante-15mm-poliuretano-techo-chapas-color-trapezoidal-x-1mt-ancho-0-99cm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/panel-aislante-15mm-poliuretano-techo-chapas-color-trapezoidal-x-1mt-ancho-0-99cm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-5036" aria-label="Sumar Panel Aislante 15mm Poliuretano Techo Chapas Color Trapezoidal x 1mt (ancho 0.99cm) a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -343,7 +345,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 17.600</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-metalica-simil-teja-c25-x-mt/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-metalica-simil-teja-c25-x-mt/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4969" aria-label="Sumar Chapa Metalica Simil Teja c25 x Mt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -366,7 +368,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 7.370</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-plancha-telgopor-1-mt-x-1-mt-20-mm-densidad-alta/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-plancha-telgopor-1-mt-x-1-mt-20-mm-densidad-alta/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4966" aria-label="Sumar Aislante térmico plancha Telgopor 1 mt x 1 mt 20 mm densidad ALTA a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -389,7 +391,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 7.260</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cielorraso-de-eps-polipor/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cielorraso-de-eps-polipor/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4731" aria-label="Sumar Cielorraso Decorativo de Telgopor a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -412,7 +414,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 157.839</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/lana-de-vidrio-con-aluminio-glasswool-20m2/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/lana-de-vidrio-con-aluminio-glasswool-20m2/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4509" aria-label="Sumar Lana de vidrio con aluminio Glasswool 50mm (20m2) a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -435,7 +437,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 9.350</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/clavos-cabeza-de-plomo-21-2-x-100-un/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/clavos-cabeza-de-plomo-21-2-x-100-un/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4501" aria-label="Sumar Clavos Cabeza de plomo 2″1/2 x 100 un a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -458,7 +460,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 25.300</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/ruberoid-pesado/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/ruberoid-pesado/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4413" aria-label="Sumar Ruberoid pesado a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -481,7 +483,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 57.706</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/rollo-hidrofugo-aislahome-barrera-de-humedad-30-mt2/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/rollo-hidrofugo-aislahome-barrera-de-humedad-30-mt2/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4368" aria-label="Sumar Rollo Hidrofugo aislahome barrera de humedad 30 mt2 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -504,7 +506,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 8.580</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/revestimiento-machimbre-de-pvc-200-x-7mm/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/revestimiento-machimbre-de-pvc-200-x-7mm/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4300" aria-label="Sumar Revestimiento Machimbre de PVC 200mm x 7mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -527,7 +529,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 9.064</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/pintura-asfaltica-magnum/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/pintura-asfaltica-magnum/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4197" aria-label="Sumar Pintura asfáltica Magnum a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -550,7 +552,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 42.988</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/rollo-de-membrana-hidrofuga-x-30-m2-zonda/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/rollo-de-membrana-hidrofuga-x-30-m2-zonda/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4187" aria-label="Sumar Rollo de Membrana Hidrófuga x 30 M2 Zonda a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -573,7 +575,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 3.861</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-plancha-telgopor-1mt-x-1-mt-20-mm-densidad-std/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-plancha-telgopor-1mt-x-1-mt-20-mm-densidad-std/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4177" aria-label="Sumar Aislante térmico plancha Telgopor 1 mt x 1 mt 20 mm densidad std a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -596,7 +598,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 25.300</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-de-fibra-de-vidrio-transparente-x-metro/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-de-fibra-de-vidrio-transparente-x-metro/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4166" aria-label="Sumar Chapa lisa de fibra de vidrio transparente x metro ANCHO 1,20 MT a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -619,7 +621,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 25.300</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-de-fibra-de-vidrio-blanca-x-metro/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-de-fibra-de-vidrio-blanca-x-metro/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4159" aria-label="Sumar Chapa lisa de fibra de vidrio blanca x metro a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -642,7 +644,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 26.400</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-de-polipropileno-opalino-x-metro/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-de-polipropileno-opalino-x-metro/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4151" aria-label="Sumar Chapa lisa de polipropileno opalino x metro a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -665,7 +667,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 7.103,25</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/fibra-de-vidrio-verde-translucida-acanalada-reforzada-350g/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/fibra-de-vidrio-verde-translucida-acanalada-reforzada-350g/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4028" aria-label="Sumar Fibra de Vidrio Verde Translúcida Acanalada Reforzada 350g a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -688,7 +690,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 7.103,26</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/fibra-de-vidrio-transparente-acanalada-reforzada-350g/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/fibra-de-vidrio-transparente-acanalada-reforzada-350g/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-4002" aria-label="Sumar Fibra de Vidrio Transparente Acanalada Reforzada 350G a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -711,7 +713,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 95.271</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-80x80-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-80x80-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3816" aria-label="Sumar Caño estructural 80×80 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -734,7 +736,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 115.764</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-100x100-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-100x100-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3814" aria-label="Sumar Caño estructural 100×100 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -757,7 +759,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 91.377</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-100x50-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-100x50-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3812" aria-label="Sumar Caño estructural 100×50 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -780,7 +782,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 71.929</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-40-x-80-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-40-x-80-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3808" aria-label="Sumar Caño estructural 40 x 80 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -803,7 +805,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 58.322</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-40x60-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-40x60-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3804" aria-label="Sumar Caño estructural 40×60 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -826,7 +828,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 58.322</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-30-x-70-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-30-x-70-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3802" aria-label="Sumar Caño estructural 30 x 70 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -849,7 +851,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 58.322</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-50-x-50-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-50-x-50-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3800" aria-label="Sumar Caño estructural 50 x 50 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -872,7 +874,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 58.322</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-60x30-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-60x30-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3798" aria-label="Sumar Caño estructural 60×40 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -895,7 +897,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 46.662</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-50x30-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-50x30-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3796" aria-label="Sumar Caño estructural 50×30 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -918,7 +920,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 46.662</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-40-x-40-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-40-x-40-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3792" aria-label="Sumar Caño estructural 40 x 40 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -941,7 +943,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 39.281</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-20-x-50-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-20-x-50-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3787" aria-label="Sumar Caño estructural 20 x 50 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -964,7 +966,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 34.991</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-20-x-40-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-20-x-40-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3784" aria-label="Sumar Caño estructural 20 x 40 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -987,7 +989,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 29.161</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-20-x-30-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-20-x-30-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3782" aria-label="Sumar Caño estructural 20 x 30 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1010,7 +1012,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 29.161</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-25-x-25-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-25-x-25-de-6-mts-1-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3780" aria-label="Sumar Caño estructural 25 x 25 de 6 mts 1.6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1033,7 +1035,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 34.991</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-30-x-30-x-1-6-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-30-x-30-x-1-6-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3775" aria-label="Sumar Caño estructural 30 x 30 x 1.6 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1056,7 +1058,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 65.670</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-08-mm-color-cristal/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-08-mm-color-cristal/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3696" aria-label="Sumar Chapa de policarbonato sinusoidal 0,8 mm Color Cristal a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1079,7 +1081,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 68.959</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-08-mm-colores-blanco-opalino-o-fume-bronce/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-08-mm-colores-blanco-opalino-o-fume-bronce/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3692" aria-label="Sumar Chapa de policarbonato sinusoidal 0,8 mm/ Colores: Blanco (opalino) o Fumé (Bronce) a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1102,7 +1104,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 7.851,02</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/fibra-de-vidrio-trapezoidal-101-super-reforzada/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/fibra-de-vidrio-trapezoidal-101-super-reforzada/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3608" aria-label="Sumar Fibra de vidrio Trapezoidal-101 Súper Reforzada a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1125,7 +1127,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 154</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/tornillo-autoperforante-para-chapas-punta-mecha/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/tornillo-autoperforante-para-chapas-punta-mecha/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3568" aria-label="Sumar Tornillo autoperforante para chapas punta mecha a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1148,7 +1150,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 9.872,5</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/trapezoidal-cincalum-calibre-25/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/trapezoidal-cincalum-calibre-25/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3507" aria-label="Sumar Trapezoidal Cincalum Calibre 25 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1171,7 +1173,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 64.108</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-policarbonato-alveolar-6-mm/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-policarbonato-alveolar-6-mm/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3467" aria-label="Sumar Placa policarbonato alveolar 6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1194,7 +1196,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 78.738</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-policarbonato-alveolal-8-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-policarbonato-alveolal-8-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3456" aria-label="Sumar Placa policarbonato alveolar 8 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1217,7 +1219,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 72.930</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-policarbonato-trapezoidal-08-mm-color-cristal/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-policarbonato-trapezoidal-08-mm-color-cristal/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3416" aria-label="Sumar Chapa de policarbonato trapezoidal 0,8 mm Color cristal a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1240,7 +1242,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 76.582</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-policarbonato-trapezoidal-08-mm-colores-blanco-opalino-o-fume-bronce/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-policarbonato-trapezoidal-08-mm-colores-blanco-opalino-o-fume-bronce/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3403" aria-label="Sumar Chapa de policarbonato trapezoidal 0,8 mm / Colores: Blanco (opalino) o Fumé (Bronce) a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1263,7 +1265,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 55.792</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-06-mm-colores-blanco-opalino-o-fume-bronce/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-06-mm-colores-blanco-opalino-o-fume-bronce/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3395" aria-label="Sumar Chapa de policarbonato sinusoidal 0,6 mm/ Colores: Blanco (opalino) o Fumé (Bronce) a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1286,7 +1288,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 221.969</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/policarbonato-compacto-3-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/policarbonato-compacto-3-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3385" aria-label="Sumar Policarbonato Compacto 3 mm de 1,25 x 2,44 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1309,7 +1311,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 147.983</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/policarbonato-compacto-2-mm-de-122-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/policarbonato-compacto-2-mm-de-122-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3383" aria-label="Sumar Policarbonato Compacto 2 mm de 1,22 x 2,44 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1332,7 +1334,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 4.950</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-polipropileno-sinusoidal-blanco/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-polipropileno-sinusoidal-blanco/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3322" aria-label="Sumar Chapa de polipropileno sinusoidal blanco a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1355,7 +1357,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 2.186,8</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/soporte-para-tirantes-vigas-clavaderas-de-madera/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/soporte-para-tirantes-vigas-clavaderas-de-madera/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3313" aria-label="Sumar Soporte para tirantes/ vigas/ clavaderas de madera 2″ x 2″ a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1378,7 +1380,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 9.900</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/planchuela-con-pinches-x-mt/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/planchuela-con-pinches-x-mt/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3288" aria-label="Sumar Planchuela con pinches x mt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1401,7 +1403,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 9.273</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/preservador-curador-para-maderas-dharma-x-18-litros/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/preservador-curador-para-maderas-dharma-x-18-litros/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3280" aria-label="Sumar Preservador Curador para maderas Dharma a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1424,7 +1426,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 14.850</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-trapezoidal-101-prepintada/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-trapezoidal-101-prepintada/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3221" aria-label="Sumar Chapa Trapezoidal 101 Prepintada a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1447,7 +1449,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 14.355</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-calibre-25-trapezoidal-prepintada-negra/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-calibre-25-trapezoidal-prepintada-negra/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3168" aria-label="Sumar Chapa calibre 25 Trapezoidal Prepintada Negra a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1470,7 +1472,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 14.355</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-calibre-25-sinusoidal-prepintada-negra/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-calibre-25-sinusoidal-prepintada-negra/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3116" aria-label="Sumar Chapa calibre 25 Sinusoidal Prepintada Negra a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1493,7 +1495,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 12.100</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/silicona-neutra/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/silicona-neutra/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3107" aria-label="Sumar Silicona Neutra a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1516,7 +1518,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 13.200</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/silicona-para-zingueria/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/silicona-para-zingueria/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3105" aria-label="Sumar Silicona para zingueria a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1539,7 +1541,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 73.777</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/policarbonato-compacto-1-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/policarbonato-compacto-1-mm-de-125-x-244-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3095" aria-label="Sumar Policarbonato Compacto 1 mm de 1,25 x 2,44 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1562,7 +1564,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 6.930</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/clavos-para-madera-punta-paris-x-kg/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/clavos-para-madera-punta-paris-x-kg/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3077" aria-label="Sumar Clavos para madera Punta París x kg a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1585,7 +1587,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 6.006</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-de-union-u-para-policarbonato-alveolar-4-a-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-de-union-u-para-policarbonato-alveolar-4-a-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3091" aria-label="Sumar Perfil de terminacion U para policarbonato alveolar 4 a 6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1608,7 +1610,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 34.628</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-de-union-h-para-policarbonato-4-a-6-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-de-union-h-para-policarbonato-4-a-6-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3082" aria-label="Sumar Perfil de union H para policarbonato 4 a 6 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1631,7 +1633,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 21.615</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/electrodos-2-5-mm-punta-azul-conarco-x-kg/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/electrodos-2-5-mm-punta-azul-conarco-x-kg/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3080" aria-label="Sumar Electrodos 2.5 mm punta azul Conarco x kg a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1654,7 +1656,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 5.379</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/buna-perimetral/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/buna-perimetral/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3071" aria-label="Sumar Buña Perimetral a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1677,7 +1679,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 5.720</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-omega-para-durlock/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-omega-para-durlock/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3069" aria-label="Sumar Perfil Omega para Durlock a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1700,7 +1702,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 2.409</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/angulo-de-ajuste-para-durlock/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/angulo-de-ajuste-para-durlock/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3067" aria-label="Sumar Angulo de Ajuste para Durlock a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1723,7 +1725,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 3.542</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cantonera-metalica-x-260-mt/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cantonera-metalica-x-260-mt/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3065" aria-label="Sumar Cantonera Metalica x 2,60 mt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1746,7 +1748,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 7.205</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfiles-soleras-70x35-cm-x-260-mt/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfiles-soleras-70x35-cm-x-260-mt/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3063" aria-label="Sumar Perfiles Soleras 70×35 cm x 2,60 mt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1769,7 +1771,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 5.258</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfiles-soleras-35x35-cm-x-260-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfiles-soleras-35x35-cm-x-260-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3061" aria-label="Sumar Perfiles soleras 35×35 cm x 2,60 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1792,7 +1794,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 7.777</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfiles-montantes-69x35-cm-x-260-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfiles-montantes-69x35-cm-x-260-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3059" aria-label="Sumar Perfiles Montantes 69×35 cm x 2,60 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1815,7 +1817,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 5.951</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfiles-montantes-34-x-35-cm-x-260-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfiles-montantes-34-x-35-cm-x-260-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3057" aria-label="Sumar Perfiles Montantes 34 x 35 cm x 2,60 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1838,7 +1840,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 10.670</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/masilla-para-durlock-18-kg-lista-para-usar/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/masilla-para-durlock-18-kg-lista-para-usar/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3051" aria-label="Sumar Masilla para durlock lista para usar a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1861,7 +1863,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 154</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/tornillo-autoperforante-para-chapas-punta-aguja/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/tornillo-autoperforante-para-chapas-punta-aguja/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3047" aria-label="Sumar Tornillo autoperforante para chapas punta aguja a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1884,7 +1886,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 108.108</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-galvanizado-140-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-galvanizado-140-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3035" aria-label="Sumar Perfil C Galvanizado 140 x 50 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1907,7 +1909,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 88.693</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-galvanizado-120-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-galvanizado-120-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3032" aria-label="Sumar Perfil C Galvanizado 120 x 50 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1930,7 +1932,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 73.678</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-galvanizado-100-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-galvanizado-100-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3028" aria-label="Sumar Perfil C Galvanizado 100 x 45 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1953,7 +1955,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 2.057</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/burlete-compriband-liso-para-junta-x-2-metros/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/burlete-compriband-liso-para-junta-x-2-metros/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3025" aria-label="Sumar Burlete compriband liso para junta x 1 metro a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1976,7 +1978,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 66.836</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-galvanizado-80-x-40-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-galvanizado-80-x-40-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3026" aria-label="Sumar Perfil C Galvanizado 80 x 40 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -1999,7 +2001,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 3.322</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/burlete-compriband-trapezoidal-para-junta-chapa-x-1-metro/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/burlete-compriband-trapezoidal-para-junta-chapa-x-1-metro/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3021" aria-label="Sumar Burlete Compriband trapezoidal para junta chapa x 1 metro a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2022,7 +2024,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 99.407</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-negro-140-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-negro-140-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3013" aria-label="Sumar Perfil C Negro 140 x 50 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2045,7 +2047,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 83.072</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-negro-120-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-negro-120-x-50-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3010" aria-label="Sumar Perfil C negro 120 x 50 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2068,7 +2070,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 1.870</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/burlete-compriband-sinusoidal-para-junta-chapa-x-metro-lineal/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/burlete-compriband-sinusoidal-para-junta-chapa-x-metro-lineal/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3003" aria-label="Sumar Burlete compriband sinusoidal para junta chapa x metro lineal a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2091,7 +2093,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 68.211</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-negro-100-x-50-x-2-mm-de-6-mt/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-negro-100-x-50-x-2-mm-de-6-mt/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3008" aria-label="Sumar Perfil C negro 100 x 45 x 2 mm de 6 mt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2114,7 +2116,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 66.836</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/perfil-c-negro-80-x-40-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/perfil-c-negro-80-x-40-x-2-mm-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-3005" aria-label="Sumar Perfil C negro 80 x 40 x 2 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2137,7 +2139,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 24.376</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cupertina-galvanizada-x-2-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cupertina-galvanizada-x-2-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2999" aria-label="Sumar Cupertina galvanizada x 2 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2160,7 +2162,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 28.776</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/zingueria-canaleta-americana-galvanizada-x-2-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/zingueria-canaleta-americana-galvanizada-x-2-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2994" aria-label="Sumar Zinguería canaleta americana galvanizada x 2 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2183,7 +2185,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 16.016</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/hierro-angulo-de-1-2-x-1-8-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/hierro-angulo-de-1-2-x-1-8-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2979" aria-label="Sumar Hierro Ángulo de 1/2″ x 1/8 x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2206,7 +2208,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 28.776</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/hierro-angulo-de-1-x-1-8-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/hierro-angulo-de-1-x-1-8-x-6-mts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2975" aria-label="Sumar Hierro Ángulo de 1″ x 1/8 x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2229,7 +2231,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 24.376</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cumbrera-galvanizada-lisa-x-2-mt/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cumbrera-galvanizada-lisa-x-2-mt/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2963" aria-label="Sumar Cumbrera galvanizada lisa x 2 mt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2252,7 +2254,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 83.160</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-prepintada-negra-calibre-25/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-prepintada-negra-calibre-25/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2957" aria-label="Sumar Chapa lisa Prepintada Negra calibre 25 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2275,7 +2277,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 47.921,5</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-galvanizada-calibre-27/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-galvanizada-calibre-27/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2956" aria-label="Sumar Chapa lisa Galvanizada calibre 27 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2298,7 +2300,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 10.483</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/machimbre-de-1-2-x-m2/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/machimbre-de-1-2-x-m2/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2946" aria-label="Sumar Machimbre de 1/2 x M2 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2321,7 +2323,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 12.826</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/tirante-de-madera-2x4-de-pino-elliotis-x-unidad/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/tirante-de-madera-2x4-de-pino-elliotis-x-unidad/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2945" aria-label="Sumar Tirante De Madera 2×4 De Pino Elliotis x unidad a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2344,7 +2346,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 15.851</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/tirante-de-madera-2x5-de-pino-elliotis-x-unidad/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/tirante-de-madera-2x5-de-pino-elliotis-x-unidad/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2944" aria-label="Sumar Tirante De Madera 2×5 De Pino Elliotis x unidad a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2367,7 +2369,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 19.052</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/tirante-de-madera-2x6-de-pino-eliottis/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/tirante-de-madera-2x6-de-pino-eliottis/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2941" aria-label="Sumar Tirante de Madera 2×6 De Pino Eliotis x unidad a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2390,7 +2392,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 30.376,5</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-galvanizada-calibre-28/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-galvanizada-calibre-28/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2940" aria-label="Sumar Chapa lisa Galvanizada calibre 28 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2413,7 +2415,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 52.800</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/sealer-techos-4-lts/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/sealer-techos-4-lts/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2936" aria-label="Sumar Sealer techos 4 lts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2436,7 +2438,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 19.800</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/sealer-techos-x-1-lt/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/sealer-techos-x-1-lt/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2933" aria-label="Sumar Sealer techos x 1 lt a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2459,7 +2461,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 22.473</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/cano-estructural-de-hierro-20-x-20-16-mm/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/cano-estructural-de-hierro-20-x-20-16-mm/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2931" aria-label="Sumar Caño estructural de hierro 20 x 20 1,6 mm x 6 mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2482,7 +2484,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 40.689</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-policarbonato-alveolar-4-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-policarbonato-alveolar-4-mm-2/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2927" aria-label="Sumar Placa policarbonato alveolar 4 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2505,7 +2507,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 41.096</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-de-durlock-verde-anti-humedad-125mm-de-120-x-240m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-de-durlock-verde-anti-humedad-125mm-de-120-x-240m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2928" aria-label="Sumar Placa de Durlock verde anti-humedad 12,5mm de 1,20 x 2,40m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2528,7 +2530,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 26.004</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-de-durlock-estandar-125mm-de-120-x-240m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-de-durlock-estandar-125mm-de-120-x-240m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2926" aria-label="Sumar Placa de Durlock estándar 12,5mm de 1,20 x 2,40m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2551,7 +2553,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 87.340</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-policarbonato-alveolar-10-mm/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-policarbonato-alveolar-10-mm/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2924" aria-label="Sumar Placa policarbonato alveolar 10 mm a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2574,7 +2576,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 23.342</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/placa-de-durlock-estandar-95mm-120-x-240m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/placa-de-durlock-estandar-95mm-120-x-240m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2909" aria-label="Sumar Placa de Durlock estándar 9,5mm 1,20 x 2,40mts a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2597,7 +2599,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 67.100</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/membrana-asfaltica-1-x-10-m-x-40-kg/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/membrana-asfaltica-1-x-10-m-x-40-kg/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2901" aria-label="Sumar Membrana asfáltica 1 x 10 m x 40 kg a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2620,7 +2622,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 25.583,8</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-lisa-galvanizada-calibre-30/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-lisa-galvanizada-calibre-30/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2899" aria-label="Sumar Chapa lisa Galvanizada calibre 30 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2643,7 +2645,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 52.800</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/membrana-hifrofuga-30-mt2/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/membrana-hifrofuga-30-mt2/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2879" aria-label="Sumar Rollo de Membrana Hidrófuga x 30 M2 Patagonico a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2666,7 +2668,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 36.289</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-aluminizado-5-mm-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-aluminizado-5-mm-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2866" aria-label="Sumar Aislante termico aluminizado 5 mm 1×20 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2689,7 +2691,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 71.159</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-de-aluminio-puro-5-mm-dos-caras/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-de-aluminio-puro-5-mm-dos-caras/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2864" aria-label="Sumar Aislante térmico 5 mm con doble cara de aluminio puro de 1×20 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2712,7 +2714,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 92.224</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-con-doble-cara-de-aluminio-puro-10-mm-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-con-doble-cara-de-aluminio-puro-10-mm-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2861" aria-label="Sumar Aislante térmico de 10 mm con doble cara de aluminio puro de 1×20 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2735,7 +2737,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 46.112</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-de-5-mm-con-1-cara-de-aluminio-puro-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-de-5-mm-con-1-cara-de-aluminio-puro-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2855" aria-label="Sumar Aislante térmico de 5 mm con 1 cara de aluminio puro 1×20 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2758,7 +2760,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 65.483</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/aislante-termico-de-10-mm-con-1-cara-de-aluminio-puro-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/aislante-termico-de-10-mm-con-1-cara-de-aluminio-puro-1x20-m/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-2853" aria-label="Sumar Aislante térmico de 10 mm con 1 cara de aluminio puro 1×20 m a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2781,7 +2783,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 9.872,5</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/sinusoidal-cincalum-calibre-25/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/sinusoidal-cincalum-calibre-25/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-46" aria-label="Sumar Sinusoidal Cincalum Calibre 25 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2804,7 +2806,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 8.964,99</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-sinusoidal-cincalum-calibre-27/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-sinusoidal-cincalum-calibre-27/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-45" aria-label="Sumar Chapa Sinusoidal Cincalum Calibre 27 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2827,7 +2829,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 9.680</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/acanalada-galvanizada-calibre-25/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/acanalada-galvanizada-calibre-25/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-44" aria-label="Sumar Acanalada Galvanizada Calibre 25 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2850,7 +2852,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 8.415</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-sinusoidal-galvanizada-calibre-27/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-sinusoidal-galvanizada-calibre-27/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-43" aria-label="Sumar Chapa Sinusoidal Galvanizada Calibre 27 a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2873,7 +2875,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 7.103,25</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/fibra-de-vidrio-blanca-translucida-acanalada-reforzada-350g/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/fibra-de-vidrio-blanca-translucida-acanalada-reforzada-350g/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-42" aria-label="Sumar Fibra de Vidrio Blanca Translúcida Acanalada Reforzada 350g a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2896,7 +2898,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>$ 165</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/soporte-plastico-acanalado-sinusoidal/">Ver producto <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/soporte-plastico-acanalado-sinusoidal/">Ver producto <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-1696" aria-label="Sumar Soporte Plástico Acanalado / Sinusoidal a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2919,7 +2921,7 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 53.130</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-06-mm-color-cristal/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-de-policarbonato-sinusoidal-06-mm-color-cristal/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-1689" aria-label="Sumar Chapa de policarbonato sinusoidal 0,6 mm Color Cristal a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
@@ -2942,12 +2944,12 @@
     <div><dt>Tarjeta vía Mercado Pago</dt><dd>Desde $ 14.850</dd></div>
   </dl>
         <div class="product-bottom">
-          <a class="product-shop" href="../producto/chapa-calibre-25-sinusoidal-prepintada/">Ver opciones <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="product-shop" href="../producto/chapa-calibre-25-sinusoidal-prepintada/">Ver opciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <button class="add" type="button" data-add="wc-1631" aria-label="Sumar Chapa calibre 25 Sinusoidal Prepintada a mi selección" title="Sumar a mi selección"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         </div>
       </div>
     </article></div>
-          <div class="shop-more" hidden><button class="button outline" id="show-more" type="button">Mostrar más productos <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+          <div class="shop-more" hidden><button class="button outline" id="show-more" type="button">Mostrar más productos <svg aria-hidden="true"><use href="#chevron-right"/></svg></button></div>
           <noscript>Activá JavaScript para explorar la demo o <a href="https://afltechos.com.ar/">visitá la tienda oficial</a>.</noscript>
           <p class="catalog-note">Precios de referencia en pesos argentinos. El importe con tarjeta usa la comisión del 10% observada en el checkout de Mercado Pago. Confirmá el precio, el stock y las cuotas en la tienda oficial.</p>
         </div>
@@ -2966,17 +2968,17 @@
       <div class="footer-lead">
         <div><p class="eyebrow"><span></span> Ventas y despacho · Victoria</p><p class="footer-statement">Tu próxima obra<br> <em>empieza acá.</em></p></div>
         <div class="footer-lead-actions">
-          <a class="footer-action" href="https://wa.me/5491165521738"><span><svg aria-hidden="true"><use href="#chat"/></svg> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#up"/></svg></a>
-          <a class="footer-action" href="../tienda/"><span><svg aria-hidden="true"><use href="#layers"/></svg> Explorá el catálogo</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+          <a class="footer-action" href="https://wa.me/5491165521738"><span><svg aria-hidden="true"><use href="#chat"/></svg> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          <a class="footer-action" href="../tienda/"><span><svg aria-hidden="true"><use href="#layers"/></svg> Explorá el catálogo</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
         </div>
       </div>
       <div class="footer-inner">
-        <div><a class="brand" href="../" aria-label="AFL Techos, volver al inicio"><img src="../assets/logo.png" width="125" height="36" alt="AFL"></a><p>Malvinas Argentinas 2137/42<br>Victoria, Buenos Aires.</p><div class="footer-social"><a href="https://www.instagram.com/chapasafl_/">Instagram <svg><use href="#up"/></svg></a><a href="https://www.facebook.com/afl.chapas">Facebook <svg><use href="#up"/></svg></a></div></div>
+        <div><a class="brand" href="../" aria-label="AFL Techos, volver al inicio"><img src="../assets/logo.png" width="125" height="36" alt="AFL"></a><p>Malvinas Argentinas 2137/42<br>Victoria, Buenos Aires.</p><div class="footer-social"><a href="https://www.instagram.com/chapasafl_/">Instagram <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="https://www.facebook.com/afl.chapas">Facebook <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div></div>
         <div><h2>Tienda</h2><a href="../categorias/">Todas las categorías</a><a href="../categoria/promociones/">Promociones</a><a href="../mi-cuenta/">Mi cuenta</a><a href="../favoritos/">Favoritos</a><a href="../carrito/">Carrito</a></div>
         <div><h2>Empresa</h2><a href="../nosotros/">Sobre AFL</a><a href="../profesionales/">Profesionales</a><a href="../servicios/">Servicios</a><a href="../contacto/">Contacto</a><a href="../blog/">Novedades</a></div>
-        <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg><use href="#up"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
+        <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
       </div>
-      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a href="https://ideamos.com.ar/">Estudio Ideamos <svg><use href="#up"/></svg></a><a href="#inicio">Volver arriba <svg><use href="#up"/></svg></a></div>
+      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a href="https://ideamos.com.ar/">Estudio Ideamos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a href="#inicio">Volver arriba <svg aria-hidden="true"><use href="#chevron-up"/></svg></a></div>
     </div>
   </footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-title">
@@ -2986,7 +2988,7 @@
   <dialog id="selection-dialog" class="selection-dialog" aria-labelledby="selection-title">
     <div class="drawer-head"><h2 id="selection-title">Mi selección</h2><button class="icon-button" type="button" data-close aria-label="Cerrar selección"><svg><use href="#close"/></svg></button></div>
     <div id="selection-items" class="drawer-items"></div>
-    <div class="drawer-footer"><p>Podés mandar tu lista a AFL para confirmar medidas, disponibilidad y precios.</p><a class="button primary" id="selection-quote" href="https://wa.me/5491165521738">Consultar por WhatsApp <svg><use href="#up"/></svg></a> <a class="text-link" href="../carrito/">Ver carrito y compra</a></div>
+    <div class="drawer-footer"><p>Podés mandar tu lista a AFL para confirmar medidas, disponibilidad y precios.</p><a class="button primary" id="selection-quote" href="https://wa.me/5491165521738">Consultar por WhatsApp <svg aria-hidden="true"><use href="#chevron-right"/></svg></a> <a class="text-link" href="../carrito/">Ver carrito y compra</a></div>
   </dialog>
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Imagen ampliada">
     <button class="icon-button dialog-close" type="button" data-close aria-label="Cerrar imagen"><svg><use href="#close"/></svg></button>

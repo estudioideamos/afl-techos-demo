@@ -64,7 +64,7 @@ function productCard(product, root) {
         ${product.spec ? `<p class="spec">${escapeHtml(product.spec)}</p>` : ''}
         ${priceBlock(product, 'product-prices')}
         <div class="product-bottom">
-          <a class="product-shop" href="${path}">${product.variable ? 'Ver opciones' : 'Ver producto'} ${icon('arrow')}</a>
+          <a class="product-shop" href="${path}">${product.variable ? 'Ver opciones' : 'Ver producto'} ${icon('chevron-right')}</a>
           <button class="add" type="button" data-add="${product.id}" aria-label="Sumar ${name} a mi selección" title="Sumar a mi selección">${icon('plus')}</button>
         </div>
       </div>

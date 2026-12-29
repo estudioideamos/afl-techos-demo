@@ -122,7 +122,7 @@ function showDetail(product) {
           <button type="button" class="button outline" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
         </div>
         <p class="detail-feedback" role="status"></p>
-        <a class="button primary" data-option-link href="${root}${productPath(product)}">Ver ficha completa ${icon('arrow')}</a>
+        <a class="button primary" data-option-link href="${root}${productPath(product)}">Ver ficha completa ${icon('chevron-right')}</a>
       </div>
     </div>`;
   detailDialog.showModal();

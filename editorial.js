@@ -25,7 +25,7 @@ function renderFavorites() {
   const saved = catalog.filter(product => favorites.has(product.id));
   savedProducts.innerHTML = saved.length
     ? saved.map(product => productCard(product, editorialRoot)).join('')
-    : `<div class="empty-results"><h2>Todavía no guardaste materiales.</h2><a class="text-link" href="${editorialRoot}tienda/">Explorar la tienda ${icon('arrow')}</a></div>`;
+    : `<div class="empty-results"><h2>Todavía no guardaste materiales.</h2><a class="text-link" href="${editorialRoot}tienda/">Explorar la tienda ${icon('chevron-right')}</a></div>`;
 }
 
 document.addEventListener('click', event => {
