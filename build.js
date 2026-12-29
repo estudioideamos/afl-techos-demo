@@ -63,6 +63,50 @@ function storeMenu(root, active) {
   return menuTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
 }
 
+function categoryDirectory(root) {
+  const highlights = categorySlides.slice(0, 3).map(({ slug }) => slug);
+  const groups = menuGroups.map(group => ({
+    title: group.title,
+    slugs: group.slugs.filter(slug => !highlights.includes(slug))
+  }));
+  const other = topCategories.filter(slug =>
+    !highlights.includes(slug) && !groups.some(group => group.slugs.includes(slug))
+  );
+  if (other.length) groups.push({ title: 'Más categorías', slugs: other });
+
+  function card(slug, heading, eager = false) {
+    const { count } = categoryInfo[slug];
+    const title = slug === 'home-deco' ? 'Revestimientos' : categoryTitle(slug);
+    return `<a class="directory-card" href="${root}${categoryPath(slug)}">
+      <img src="${root}${categoryCover(slug)}" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
+      <div class="directory-card-caption">
+        ${count ? `<span class="directory-card-count">${count} ${count === 1 ? 'producto' : 'productos'}</span>` : ''}
+        <${heading}>${escapeHtml(title)}</${heading}>
+      </div><span class="directory-chevron" aria-hidden="true">${icon('chevron-right')}</span>
+    </a>`;
+  }
+
+  return `<div class="category-directory-page">
+    <header class="directory-masthead"><div class="wrap">
+      ${breadcrumbs(root, [['Categorías']])}
+      <div class="directory-intro">
+        <div><p class="eyebrow"><span></span> Tienda AFL</p><h1>Comprá <span>por material.</span></h1>
+          <p>Encontrá lo que necesitás para cubrir, construir y terminar tu obra.</p></div>
+        <a class="directory-all" href="${root}tienda/">Ver todos los productos ${icon('chevron-right')}</a>
+      </div>
+      <nav class="directory-index" aria-label="Familias de materiales">${groups.map(({ title }, index) =>
+        `<a href="#familia-${index + 1}">${escapeHtml(title)} ${icon('chevron-right')}</a>`
+      ).join('')}</nav>
+    </div></header>
+    <div class="directory-content wrap">
+      <section class="directory-featured" aria-label="Categorías destacadas">${highlights.map(slug => card(slug, 'h2', true)).join('')}</section>
+      ${groups.map(({ title, slugs }, index) => `<section class="directory-group" id="familia-${index + 1}">
+        <h2>${escapeHtml(title)}</h2><div class="directory-grid">${slugs.map(slug => card(slug, 'h3')).join('')}</div>
+      </section>`).join('')}
+    </div>
+  </div>`;
+}
+
 function writePage(route, { title, description, attributes = '', current, shop = false, content }) {
   const root = route ? '../'.repeat(route.split('/').length - 1) : './';
   const product = route.startsWith('producto/') ? productsBySlug.get(route.split('/')[1]) : null;
@@ -74,6 +118,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
+    directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css">` : '',
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
@@ -283,15 +328,7 @@ writePage('tienda/', {
 writePage('categorias/', {
   title: 'Categorías', current: 'categorias/',
   description: 'Explorá todas las categorías y subcategorías de AFL Techos.',
-  content: root => `<div class="wrap">${breadcrumbs(root, [['Categorías']])}${heading('Tienda AFL', 'Comprá por material.', 'Explorá las familias y subcategorías del catálogo.')}</div>
-    <section class="section category-directory"><div class="wrap category-directory-grid">${topCategories.map(key => `
-      <article><h2><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a></h2>
-      <p>${categoryInfo[key].count} productos</p>
-      ${childrenOf(key).length ? `<ul>${childrenOf(key).map(child =>
-        `<li><a href="${root}${categoryPath(child)}">${escapeHtml(categoryTitle(child))}</a>
-        ${childrenOf(child).length ? `<ul>${childrenOf(child).map(leaf => `<li><a href="${root}${categoryPath(leaf)}">${escapeHtml(categoryTitle(leaf))}</a></li>`).join('')}</ul>` : ''}</li>`
-      ).join('')}</ul>` : ''}</article>`
-    ).join('')}</div></section>`
+  content: categoryDirectory
 });
 
 for (const [key, info] of Object.entries(categoryInfo)) {
