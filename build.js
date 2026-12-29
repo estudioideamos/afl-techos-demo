@@ -5,6 +5,7 @@ const { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPick
 
 const { categoryCover, categorySlides } = require('./category-media.js');
 const archiveIntros = require('./category-archive.json');
+const archivePanoramas = require('./category-panoramas.json');
 const factIcons = require('./src/product-fact-icons.json');
 const factSymbols = fs.readFileSync('src/product-fact-symbols.svg', 'utf8').trimEnd();
 
@@ -116,7 +117,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
-    archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css">` : '',
+    archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
@@ -187,21 +188,25 @@ function shopPage(root, category) {
     return `<div class="wrap">${heading('Tienda AFL', headline, intro, '', 'shop-page-heading')}</div>${section}`;
   }
 
-  const cover = categoryCover(category);
+  const panorama = archivePanoramas[category] || archivePanoramas[categoryFamily[0]];
+  const cover = assetUrl(panorama || categoryCover(category), root);
   const intro = archiveIntros[category] || 'Compará opciones y precios para tu obra.';
   const subnav = nextCategories.length ? `<section class="archive-nav" aria-labelledby="archive-subcategories"><h2 id="archive-subcategories">Subcategorías</h2><ul>${nextCategories.map(key =>
     `<li><a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))} ${icon('chevron-right')}</a></li>`).join('')}</ul></section>` : '';
-  return `<div class="category-archive"><div class="wrap">
+  return `<div class="category-archive">
     <header class="archive-hero">
-      <div class="archive-hero-copy"><p class="eyebrow"><span></span> Tienda AFL</p>
+      <div class="archive-hero-copy wrap"><p class="eyebrow"><span></span> Tienda AFL</p>
         <h1>${escapeHtml(headline)}</h1><p class="archive-intro">${escapeHtml(intro)}</p>
         <a class="archive-hero-link" href="#catalogo">Ver productos ${icon('chevron-down')}</a>
       </div>
-      <figure class="archive-hero-media"><img${cover.startsWith('assets/store/') ? ' class="archive-product-photo"' : ''} src="${assetUrl(cover, root)}" alt="" fetchpriority="high"></figure>
+      <figure class="archive-hero-media${panorama ? '' : ' has-portrait'}">
+        ${panorama ? '' : `<img class="archive-hero-backdrop" src="${cover}" alt="">`}
+        <img class="archive-hero-image" src="${cover}" alt="" fetchpriority="high" decoding="async">
+      </figure>
     </header>
-    ${subnav}
-    ${info.description ? `<div class="archive-description">${info.description}</div>` : ''}
-  </div>${section.replace('class="catalog section"', 'class="catalog section category-catalog"')}</div>`;
+    <div class="wrap">${subnav}
+      ${info.description ? `<div class="archive-description">${info.description}</div>` : ''}
+    </div>${section.replace('class="catalog section"', 'class="catalog section category-catalog"')}</div>`;
 }
 
 const productDescriptions = require('./product-descriptions.json');
