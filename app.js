@@ -328,14 +328,6 @@ document.addEventListener('click', event => {
   if (storeMenu.open && !storeMenu.contains(event.target)) storeMenu.open = false;
 });
 
-if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-  const footer = document.querySelector('.editorial-footer');
-  footer.addEventListener('pointermove', event => {
-    const box = footer.getBoundingClientRect();
-    footer.style.setProperty('--glow-x', `${event.clientX - box.left}px`);
-    footer.style.setProperty('--glow-y', `${event.clientY - box.top}px`);
-  });
-}
 
 renderSelection();
 refreshAddedButtons();

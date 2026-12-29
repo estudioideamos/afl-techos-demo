@@ -109,10 +109,9 @@
 .product-card h3,
 .woocommerce ul.products li.product .woocommerce-loop-product__title {
   color: var(--card-ink);
-  font-size: clamp(.96rem, 8cqi, 1.27rem);
-  font-weight: 800;
-  line-height: 1.19;
-  letter-spacing: -.025em;
+  font: italic 400 clamp(1.22rem, 9.4cqi, 1.75rem)/1.06 var(--editorial, "Barlow Condensed", sans-serif);
+  text-transform: uppercase;
+  letter-spacing: .012em;
   overflow-wrap: anywhere;
 }
 

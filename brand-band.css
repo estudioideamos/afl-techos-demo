@@ -49,15 +49,17 @@
 
 .brand-window {
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  overflow: hidden;
   mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
+.brand-track { display: flex; width: max-content; animation: afl-brand-loop 36s linear infinite; }
+
 .brand-track-group {
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(6, minmax(108px, 1fr));
-  min-width: 100%;
+  grid-template-columns: repeat(6, clamp(128px, 14.5vw, 220px));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -67,7 +69,7 @@
   display: grid;
   place-items: center;
   min-height: clamp(85px, 9.25vw, 126px);
-  padding-inline: 7px;
+  padding-inline: 10px;
 }
 
 .brand-track-group img {
@@ -79,13 +81,14 @@
   opacity: .82;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .brand-band.store-motion-entered .brand-track { animation: afl-brand-enter 4.2s cubic-bezier(.16,.8,.27,1) both; }
-}
+@keyframes afl-brand-loop { to { transform: translateX(-50%); } }
 
-@keyframes afl-brand-enter {
-  from { transform: translateX(23px); opacity: .7; }
-  to { transform: translateX(0); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-window { mask-image: none; }
+  .brand-track { width: 100%; animation: none; }
+  .brand-track-group { width: 100%; grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .brand-track-group[aria-hidden] { display: none; }
+  .brand-track-group li { min-height: 66px; }
 }
 
 @media (max-width: 650px) {
@@ -98,4 +101,8 @@
   }
   .brand-band-heading h2 { max-width: none; }
   .brand-band-heading h2::before { display: inline-block; margin: 0 8px 4px 0; width: 17px; }
+}
+
+@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
+  .brand-track-group { grid-template-columns: repeat(3, minmax(0,1fr)); }
 }

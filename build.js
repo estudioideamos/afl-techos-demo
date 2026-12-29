@@ -75,7 +75,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
   <script src="${root}carousel.js?v=detalle" defer></script>
-  <link rel="stylesheet" href="${root}brand-band.css?v=detalle">`
+  <link rel="stylesheet" href="${root}brand-band.css?v=calibre">`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -146,6 +146,22 @@ function shopPage(root, category) {
   return `<div class="wrap">${breadcrumbs(root, trail)}${heading(category ? 'Comprá por categoría' : 'Tienda AFL', headline, intro, image, headingStyle)}${info?.description ? `<div class="source-description">${info.description}</div>` : ''}${subnav}</div>${section}`;
 }
 
+const productDescriptions = require('./product-descriptions.json');
+
+function descriptionChapter(product) {
+  const record = productDescriptions[product.slug];
+  const facts = record.facts.length ? `<dl class="product-facts">${record.facts.map(([label, value]) =>
+    `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : '';
+  const source = [product.short, product.body].filter((part, index, all) => part && all.indexOf(part) === index);
+  const extra = source.length ? `<details class="product-source"><summary>Ficha original y condiciones de compra ${icon('chevron-down')}</summary><div class="product-rich">${source.join('')}</div></details>` : '';
+  return `<section class="product-story" aria-labelledby="product-story-title">
+    <div class="product-story-heading"><h2 id="product-story-title">Descripción</h2><p>${escapeHtml(record.intro)}</p></div>
+    ${facts}
+    ${record.note ? `<p class="product-story-note">${escapeHtml(record.note)}</p>` : ''}
+    ${extra}
+  </section>`;
+}
+
 function productPage(root, product) {
   const cat = categoryTitle(product.category);
   const related = catalog.filter(item => item.id !== product.id && categoryMatches(item, product.category)).slice(0, 4);
@@ -188,14 +204,16 @@ function productPage(root, product) {
       </dl>
     </div>
   </section>
-  ${product.short || product.body || attributes || crossCategories ? `<section class="section wrap item-content"><div>${product.short ? `<h2>Datos del producto</h2><div class="item-description product-rich">${product.short}</div>` : ''}${product.body ? `<h2>Descripción</h2><div class="product-rich">${product.body}</div>` : ''}${crossCategories ? `<div class="item-tags">${crossCategories}</div>` : ''}</div>${attributes}</section>` : ''}
+  <section class="section wrap item-content item-editorial">${descriptionChapter(product)}
+    ${attributes || crossCategories ? `<div class="item-editorial-side">${attributes}${crossCategories ? `<nav class="item-tags" aria-label="Categorías del producto">${crossCategories}</nav>` : ''}</div>` : ''}
+  </section>
   ${related.length ? productSection(root, 'Seguí explorando', 'Otros materiales', related, `<a class="text-link" href="${root}tienda/">Ver todo el catálogo ${icon('chevron-right')}</a>`) : ''}`;
 }
 
 function manufacturerStrip(root) {
-  const logos = editorial.logos.map(logo =>
-    `<li><img src="${assetUrl(logo.image, root)}" alt="${escapeHtml(logo.name)}" loading="lazy" width="150" height="84"></li>`).join('');
-  return sections.brands.replace('{{brandLogos}}', () => `<ul class="brand-track-group">${logos}</ul>`);
+  const group = duplicate => `<ul class="brand-track-group"${duplicate ? ' aria-hidden="true"' : ''}>${editorial.logos.map(logo =>
+    `<li><img src="${assetUrl(logo.image, root)}" alt="${duplicate ? '' : escapeHtml(logo.name)}" loading="lazy" width="150" height="84"></li>`).join('')}</ul>`;
+  return sections.brands.replace('{{brandLogos}}', () => group(false) + group(true));
 }
 
 function homeApplications(root) {

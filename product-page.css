@@ -263,3 +263,124 @@ body.single-product .afl-woo :is(.related, .up-sells) > h2 {
   .item-copy h1, .woocommerce div.product .afl-product-stage .product_title { font-size: clamp(2.6rem,10.5vw,4rem); }
   .afl-product-stage .item-delivery div { grid-template-columns: minmax(80px,.72fr) minmax(0,1fr); }
 }
+
+/* Editorial product information */
+.afl-product-stage,
+.item-page {
+  padding-bottom: clamp(20px, 3.5vw, 46px);
+  border-bottom: 1px solid #dce6ef;
+}
+
+.afl-product-stage .item-delivery,
+.item-page .item-delivery {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  border: 0;
+}
+
+.afl-product-stage .item-delivery div,
+.item-page .item-delivery div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #e0e9f0;
+  border-radius: 8px;
+  background: #f6f9fc;
+}
+
+.woocommerce div.product .afl-product-buy .variations tbody {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px 12px;
+}
+.woocommerce div.product .afl-product-buy .variations tr { display: block; min-width: 0; }
+.woocommerce div.product .afl-product-buy .variations tr:only-child { grid-column: 1 / -1; }
+.woocommerce div.product .afl-product-buy .variations th { min-height: 26px; }
+
+.item-content.item-editorial { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); align-items: start; }
+.item-content.item-editorial > .item-editorial-side { padding: 0; border: 0; }
+.item-editorial-side .item-attributes { margin-bottom: 10px; }
+
+.product-story {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  gap: clamp(13px,2.2vw,29px);
+  align-items: start;
+  min-width: 0;
+}
+
+.product-story-heading {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 148px;
+  padding: clamp(13px,2.5vw,32px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(125deg,#102941,#1c415e);
+  color: #fff;
+}
+.product-story-heading::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 55%;
+  background: repeating-linear-gradient(135deg,transparent 0 16px,#b5def527 16px 17px);
+  mask-image: linear-gradient(90deg,transparent,#000);
+  content: "";
+}
+.product-story-heading h2,
+body.single-product .afl-woo .woocommerce-tabs .product-story-heading h2 {
+  color: #fff;
+  margin: 0 0 10px;
+  font: italic 400 clamp(2.05rem,4vw,3.55rem)/.95 var(--editorial, "Barlow Condensed", sans-serif);
+  text-transform: uppercase;
+}
+.product-story-heading h2::before {
+  display: block;
+  content: "";
+  width: 29px;
+  height: 3px;
+  background: #f14b42;
+  margin-bottom: 8px;
+}
+.product-story-heading p { margin: 0; color: #e9f0f6; font-size: clamp(.92rem,1.35vw,1.07rem); line-height: 1.56; }
+
+.product-story-heading:only-child,
+.product-story:not(:has(.product-facts)) .product-story-heading,
+.product-story-note,
+.product-source { grid-column: 1 / -1; }
+
+.product-facts {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid #e0e9f1;
+  background: #f5f8fb;
+}
+.product-facts > div { min-width: 0; padding: 9px 11px; border-bottom: 1px solid #dce6ef; }
+.product-facts > div:nth-child(odd) { border-right: 1px solid #dce6ef; }
+.product-facts > div:nth-last-child(-n+2) { border-bottom: 0; }
+.product-facts dt { color: #435f7a; font-size: .74rem; line-height: 1.2; font-weight: 830; }
+.product-facts dd { margin: 4px 0 0; color: #102e4a; font-size: .87rem; line-height: 1.35; font-weight: 750; overflow-wrap: anywhere; }
+.product-story-note { margin: 0; padding: 10px 12px; border-left: 2px solid #b42b26; color: #294761; background: #f5f7fa; font-size: .82rem; font-weight: 700; }
+.product-source { min-width: 0; border-top: 1px solid #dce6ef; }
+.product-source summary { display: flex; gap: 8px; align-items: center; justify-content: space-between; min-height: 43px; color: #214563; font-weight: 800; cursor: pointer; list-style: none; }
+.product-source summary::-webkit-details-marker { display: none; }
+.product-source summary svg { width: 16px; height: 16px; }
+.product-source[open] summary svg { transform: rotate(180deg); }
+.product-source .product-rich { overflow-wrap: anywhere; padding-bottom: 10px; }
+.woocommerce-tabs .woocommerce-Tabs-panel:has(.product-story) { max-width: none; }
+@media (max-width: 930px) {
+  .item-content.item-editorial,
+  .product-story { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 440px) {
+  .woocommerce div.product .afl-product-buy .variations tbody { grid-template-columns: minmax(0,1fr); }
+}
