@@ -3,6 +3,21 @@ const path = require('node:path');
 const { catalog, categoryInfo, editorial, officialStore, priceBlock, variantPicker, escapeHtml, icon,
   productCard, productPath, categoryPath, categoryTitle, categoryMatches, assetUrl, getProductImage } = require('./catalog.js');
 
+const { categoryCover, categorySlides } = require('./category-media.js');
+
+function renderCategorySlides(root) {
+  return categorySlides.map(({ slug, image }) => {
+    const info = categoryInfo[slug];
+    const label = slug === 'home-deco' ? 'Revestimientos' : categoryTitle(slug);
+    const group = info.parent ? categoryTitle(info.parent) : '';
+    return `<a class="category-slide" href="${root}${categoryPath(slug)}">
+      <img src="${root}${image}" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption">${group ? `<p>${escapeHtml(group)}</p>` : ''}<h3>${escapeHtml(label)}</h3></div>
+      <span class="category-jump" aria-hidden="true">${icon('up')}</span>
+    </a>`;
+  }).join('\n');
+}
+
 const layout = fs.readFileSync('src/layout.html', 'utf8');
 const blocks = fs.readFileSync('src/sections.html', 'utf8').split(/^<!-- (\w+) -->$/m);
 const sections = {};
@@ -48,7 +63,10 @@ function writePage(route, { title, description, attributes = '', current, shop =
     root,
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
-    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-impacto.webp" as="image">`
+    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-impacto.webp" as="image">`,
+    carouselAssets: route ? '' : `
+  <link rel="stylesheet" href="${root}carousel.css">
+  <script src="${root}carousel.js" defer></script>`
   };
   let output = layout.replace('{{content}}', () => content(root));
   output = output.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -90,9 +108,9 @@ function productSection(root, label, title, products, action = '') {
 function shopPage(root, category) {
   const headline = category ? categoryTitle(category) : 'Equipá tu obra.';
   const intro = category ? 'Explorá los productos y subcategorías disponibles en AFL Techos.' : 'Encontrá materiales para cubiertas, estructuras y terminaciones. Compará el precio por transferencia y con tarjeta.';
-  const editorialCover = { chapas: 'editorial-chapas', policarbonatos: 'editorial-policarbonato', 'home-deco': 'editorial-revestimientos' };
   const info = category ? categoryInfo[category] : null;
-  const cover = editorialCover[category];
+  const editorialCategories = ['chapas', 'policarbonatos', 'home-deco'];
+  const cover = category && (editorialCategories.includes(category) || !info.image) ? categoryCover(category) : '';
   const image = cover || info?.image || '';
   const headingStyle = `shop-page-heading${image && !cover ? ' contain-photo' : ''}`;
   const matches = catalog.filter(product => categoryMatches(product, category));
@@ -234,7 +252,7 @@ writePage('', {
   title: 'Materiales para construir',
   description: 'Chapas, aislantes y materiales para la construcción. Explorá la tienda de AFL Techos en Victoria, Buenos Aires.',
   content: root => [
-    sections.hero, sections.benefits, sections.categories,
+    sections.hero, sections.benefits, sections.categories.replace('{{categorySlides}}', () => renderCategorySlides(root)),
     productSection(root, 'Tienda online', 'Ofertas de AFL', featured(editorial.offers), `<a class="text-link" href="${root}categoria/promociones/">Ver promociones ${icon('arrow')}</a>`),
     productSection(root, 'Tienda online', 'Destacados de la semana', featured(editorial.featured), `<a class="text-link" href="${root}tienda/">Ver toda la tienda ${icon('arrow')}</a>`),
     orderProcess(root), homeApplications(root), manufacturerStrip(root), sections.trade, sections.services, sections.contact, newsletter(root)

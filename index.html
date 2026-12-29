@@ -14,6 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=edicion">
   <link rel="stylesheet" href="./editorial.css?v=impacto">
+  <link rel="stylesheet" href="./carousel.css">
+  <script src="./carousel.js" defer></script>
   <script src="./inventory.js?v=full" defer></script>
   <script src="./catalog.js?v=edicion-2" defer></script>
   <script src="./app.js?v=edicion" defer></script>
@@ -113,25 +115,442 @@
         <div><p class="eyebrow"><span></span> Comprá por categoría</p><h2 id="category-title">El material <em>cambia todo.</em></h2></div>
         <a class="text-link" href="./tienda/">Ver todo el catálogo <svg><use href="#up"/></svg></a>
       </div>
-      <div class="category-grid">
-        <a class="category-card" href="./categoria/chapas/">
-          <img src="./assets/editorial-chapas.webp" alt="" loading="lazy" width="512" height="700">
-          <div><p>Chapa acanalada, trapezoidal y más</p><h3>Chapas para techos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-        <a class="category-card" href="./categoria/policarbonatos/">
-          <img src="./assets/editorial-policarbonato.webp" alt="" loading="lazy" width="512" height="700">
-          <div><p>Alveolar y compacto</p><h3>Policarbonatos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-        <a class="category-card" href="./categoria/home-deco/">
-          <img src="./assets/editorial-revestimientos.webp" alt="" loading="lazy" width="512" height="700">
-          <div><p>Paneles y terminaciones</p><h3>Revestimientos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-      </div>
-      <div class="category-links" aria-label="Más categorías">
-        <a href="./categoria/aislantes/">Aislantes <svg><use href="#up"/></svg></a>
-        <a href="./categoria/canos-hierros/">Caños y hierros <svg><use href="#up"/></svg></a>
-        <a href="./categoria/construccion-en-seco/">Construcción en seco <svg><use href="#up"/></svg></a>
-        <a href="./categoria/zingueria-2/">Zinguería <svg><use href="#up"/></svg></a>
+      <div class="category-carousel" data-category-carousel role="region" aria-labelledby="category-title">
+        <div class="category-track" id="category-track" tabindex="0" aria-label="Todas las categorías">
+          <a class="category-slide" href="./categoria/chapas/">
+      <img src="./assets/editorial-chapas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Chapas para Techos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/policarbonatos/">
+      <img src="./assets/editorial-policarbonato.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Policarbonatos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/home-deco/">
+      <img src="./assets/editorial-revestimientos.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Revestimientos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/aislantes/">
+      <img src="./assets/categorias/aislantes.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Aislantes</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/perfiles/">
+      <img src="./assets/categorias/perfiles.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Perfiles</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/canos-hierros/">
+      <img src="./assets/categorias/canos-hierros.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Caños &amp; Hierros</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/construccion-en-seco/">
+      <img src="./assets/categorias/construccion-en-seco.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Construcción en Seco</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/maderas/">
+      <img src="./assets/categorias/maderas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Maderas</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/fijaciones/">
+      <img src="./assets/categorias/fijaciones.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Fijaciones</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/accesorios-membranas/">
+      <img src="./assets/categorias/accesorios-membranas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Accesorios &amp; Membranas</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/zingueria-2/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Zinguería</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/chapas-lisas/">
+      <img src="./assets/categorias/chapas-lisas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Chapas Lisas</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/pvc/">
+      <img src="./assets/categorias/pvc.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>PVC</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/accesorios-2/">
+      <img src="./assets/categorias/accesorios-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Accesorios</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/promociones/">
+      <img src="./assets/categorias/promociones.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Promociones</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/acrilicos/">
+      <img src="./assets/categorias/acrilicos.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Acrilicos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/membranas-pinturas-de-chapa/">
+      <img src="./assets/categorias/membranas-pinturas-de-chapa.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Membranas &amp; Pinturas de Chapa</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/sin-categoria/">
+      <img src="./assets/categorias/sin-categoria.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><h3>Sin Categoría</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/chapa-acanalada/">
+      <img src="./assets/store/711f5eb77539a5b9.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas para Techos</p><h3>Chapa Acanalada</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/cincalum-chapa-acanalada/">
+      <img src="./assets/store/f62d2087a341111c.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Acanalada</p><h3>Cincalum</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/galvanizada/">
+      <img src="./assets/store/f62d2087a341111c.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Acanalada</p><h3>Galvanizada</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/plastica/">
+      <img src="./assets/store/711f5eb77539a5b9.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Acanalada</p><h3>Plástica</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/policarbonato/">
+      <img src="./assets/store/0545d6bc263d8147.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Acanalada</p><h3>Policarbonato</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/prepintada-chapa-acanalada/">
+      <img src="./assets/store/711f5eb77539a5b9.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Acanalada</p><h3>Prepintada</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/chapa-trapezoidal/">
+      <img src="./assets/store/b1e5c44d35f9553c.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas para Techos</p><h3>Chapa Trapezoidal</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/cincalum-chapa-trapezoidal/">
+      <img src="./assets/store/7af2e8c72b383575.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Trapezoidal</p><h3>Cincalum</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/plastica-chapa-trapezoidal/">
+      <img src="./assets/store/b1e5c44d35f9553c.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Trapezoidal</p><h3>Plástica</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/policarbonato-chapa-trapezoidal/">
+      <img src="./assets/store/dffe4a3c08f7a745.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Trapezoidal</p><h3>Policarbonato</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/prepintada-chapa-trapezoidal/">
+      <img src="./assets/store/4e20265a987b3f21.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapa Trapezoidal</p><h3>Prepintada</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/tejados-metalicos/">
+      <img src="./assets/store/711f5eb77539a5b9.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas para Techos</p><h3>Tejados Metálicos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/accesorios-policarbonatos/">
+      <img src="./assets/editorial-policarbonato.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Policarbonatos</p><h3>Accesorios</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/alveolar/">
+      <img src="./assets/store/85c93a567739724f.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Policarbonatos</p><h3>Alveolar</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/compacto/">
+      <img src="./assets/store/93d833f7f624c5fd.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Policarbonatos</p><h3>Compacto</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/perfil-h/">
+      <img src="./assets/store/a29b69bee80eafa1.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Policarbonatos</p><h3>Perfil h</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/perfil-u/">
+      <img src="./assets/store/078f58c5b4ce1e5e.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Policarbonatos</p><h3>Perfil U</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/accesorios/">
+      <img src="./assets/store/25fe3f95fc505570.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Aislantes</p><h3>Accesorios para aislantes</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/aislahome/">
+      <img src="./assets/categorias/aislantes.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Aislantes</p><h3>Aislahome</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/burbujas/">
+      <img src="./assets/categorias/aislantes.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Aislantes</p><h3>Burbujas</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/espuma/">
+      <img src="./assets/store/f66bedaccb3f717d.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Aislantes</p><h3>Espuma</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/lana-de-vidrio/">
+      <img src="./assets/store/4cdab0f664191911.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Aislantes</p><h3>Lana de Vidrio</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/telgopor/">
+      <img src="./assets/store/d75aa07e01488660.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Aislantes</p><h3>Telgopor</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/perfil-c-galvanizado/">
+      <img src="./assets/store/c4f342210116a2f3.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Perfiles</p><h3>Perfil C Galvanizado</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/perfil-c-negro/">
+      <img src="./assets/store/3586330bf7086ed9.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Perfiles</p><h3>Perfil C Negro</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/canos-cuadrados/">
+      <img src="./assets/store/1ccddf8929fa9a74.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Caños &amp; Hierros</p><h3>Caños Cuadrados</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/canos-rectangulares/">
+      <img src="./assets/store/4eaabb117a7de6fa.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Caños &amp; Hierros</p><h3>Caños Rectangulares</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/hierro-cuadrado/">
+      <img src="./assets/categorias/canos-hierros.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Caños &amp; Hierros</p><h3>Hierro Cuadrado</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/hierro-redondo/">
+      <img src="./assets/categorias/canos-hierros.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Caños &amp; Hierros</p><h3>Hierro Redondo</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/planchuela/">
+      <img src="./assets/store/23cb458e57f700b6.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Caños &amp; Hierros</p><h3>Planchuela</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/angulos/">
+      <img src="./assets/store/e89bbc02639f2639.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Caños &amp; Hierros</p><h3>Ángulos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/accesorios-construccion-en-seco/">
+      <img src="./assets/categorias/construccion-en-seco.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Construcción en Seco</p><h3>Accesorios para Durlock</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/durlock/">
+      <img src="./assets/store/29cbde9a74d0ba78.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Construcción en Seco</p><h3>Durlock</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/masillas/">
+      <img src="./assets/store/ce359758e6808339.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Construcción en Seco</p><h3>Masillas</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/multiplaca/">
+      <img src="./assets/categorias/construccion-en-seco.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Construcción en Seco</p><h3>Multiplaca</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/perfileria/">
+      <img src="./assets/store/29cbde9a74d0ba78.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Construcción en Seco</p><h3>Perfileria</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/clavadores/">
+      <img src="./assets/categorias/maderas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Maderas</p><h3>Clavadores</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/machimbre/">
+      <img src="./assets/store/4d6f08187bd8716d.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Maderas</p><h3>Machimbre</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/ruberoid/">
+      <img src="./assets/store/db7f4cb983afbf27.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Maderas</p><h3>Ruberoid</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/tirantes/">
+      <img src="./assets/store/8c066b26a3d94412.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Maderas</p><h3>Tirantes</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/accesorios-fijaciones/">
+      <img src="./assets/categorias/fijaciones.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Fijaciones</p><h3>Accesorios</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/clavos-fijaciones/">
+      <img src="./assets/store/b1e462b9763db928.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Fijaciones</p><h3>Clavos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/clavos/">
+      <img src="./assets/categorias/fijaciones.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Fijaciones</p><h3>Ganchos J</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/tornillos/">
+      <img src="./assets/store/c3fc3cf7921b148e.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Fijaciones</p><h3>Tornillos</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/antincondensante/">
+      <img src="./assets/categorias/accesorios-membranas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Antincondensante</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/impermeabilizantes/">
+      <img src="./assets/store/b2fc69b2baee70b4.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Impermeabilizantes</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/membrana-asfaltica/">
+      <img src="./assets/store/49a3bb8503df1421.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Membrana Asfáltica</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/membrana-en-pasta/">
+      <img src="./assets/categorias/accesorios-membranas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Membrana en Pasta</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/membrana-hidrofuga/">
+      <img src="./assets/store/ca303a5cf33042ae.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Membrana Hidrófuga</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/pintura-aislante-termica/">
+      <img src="./assets/categorias/accesorios-membranas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Pintura aislante térmica</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/pintura-para-chapa/">
+      <img src="./assets/categorias/accesorios-membranas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Pintura para Chapa</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/selladores/">
+      <img src="./assets/store/6a7a667e6a9f6e9c.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Accesorios &amp; Membranas</p><h3>Selladores</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/babeta-de-amure/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Babeta de Amure</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/banda-riel/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Banda Riel</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/caballete/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Caballete</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/canaleta-americana/">
+      <img src="./assets/store/6da20552037c8119.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Canaleta Americana</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/canaleta-conversa/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Canaleta Conversa</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/cano-recto/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Caño Recto</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/cumbrera/">
+      <img src="./assets/store/3fccfefd8e779f4a.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Cumbrera</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/esquinero/">
+      <img src="./assets/store/00b4160b72d81ec1.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Esquinero</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/flor-de-lis/">
+      <img src="./assets/categorias/zingueria-2.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Zinguería</p><h3>Flor de Lis</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/chapas-de-acero-inoxidable/">
+      <img src="./assets/categorias/chapas-lisas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas Lisas</p><h3>Chapas de Acero Inoxidable</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/cincalum/">
+      <img src="./assets/categorias/chapas-lisas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas Lisas</p><h3>Cincalum</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/fibra-de-vidrio/">
+      <img src="./assets/store/7b81e7b2e7be6802.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas Lisas</p><h3>Fibra de Vidrio</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/galvanizadas/">
+      <img src="./assets/store/ab62915b138294e9.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas Lisas</p><h3>Galvanizadas</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/polipropileno/">
+      <img src="./assets/store/d0a9400b463a5827.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas Lisas</p><h3>Polipropileno</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+<a class="category-slide" href="./categoria/prepintada/">
+      <img src="./assets/categorias/chapas-lisas.webp" alt="" width="384" height="512" loading="lazy" decoding="async">
+      <div class="category-caption"><p>Chapas Lisas</p><h3>Prepintada</h3></div>
+      <span class="category-jump" aria-hidden="true"><svg aria-hidden="true"><use href="#up"/></svg></span>
+    </a>
+        </div>
+        <div class="category-controls" hidden>
+          <span class="category-range" data-category-range></span>
+          <div class="category-buttons">
+            <button type="button" data-category-prev aria-controls="category-track" aria-label="Categoría anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+            <button type="button" data-category-toggle aria-controls="category-track" aria-label="Pausar carrusel"><svg class="category-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><svg class="category-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button>
+            <button type="button" data-category-next aria-controls="category-track" aria-label="Siguiente categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 <section class="section wrap suggestions" aria-label="Ofertas de AFL">

@@ -35,25 +35,18 @@
         <div><p class="eyebrow"><span></span> Comprá por categoría</p><h2 id="category-title">El material <em>cambia todo.</em></h2></div>
         <a class="text-link" href="{{category:Todas}}">Ver todo el catálogo <svg><use href="#up"/></svg></a>
       </div>
-      <div class="category-grid">
-        <a class="category-card" href="{{category:Chapas}}">
-          <img src="{{root}}assets/editorial-chapas.webp" alt="" loading="lazy" width="512" height="700">
-          <div><p>Chapa acanalada, trapezoidal y más</p><h3>Chapas para techos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-        <a class="category-card" href="{{category:Policarbonatos}}">
-          <img src="{{root}}assets/editorial-policarbonato.webp" alt="" loading="lazy" width="512" height="700">
-          <div><p>Alveolar y compacto</p><h3>Policarbonatos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-        <a class="category-card" href="{{category:Revestimientos}}">
-          <img src="{{root}}assets/editorial-revestimientos.webp" alt="" loading="lazy" width="512" height="700">
-          <div><p>Paneles y terminaciones</p><h3>Revestimientos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-      </div>
-      <div class="category-links" aria-label="Más categorías">
-        <a href="{{category:Aislantes}}">Aislantes <svg><use href="#up"/></svg></a>
-        <a href="{{category:Caños y hierros}}">Caños y hierros <svg><use href="#up"/></svg></a>
-        <a href="{{category:Construcción en seco}}">Construcción en seco <svg><use href="#up"/></svg></a>
-        <a href="{{category:Zinguería}}">Zinguería <svg><use href="#up"/></svg></a>
+      <div class="category-carousel" data-category-carousel role="region" aria-labelledby="category-title">
+        <div class="category-track" id="category-track" tabindex="0" aria-label="Todas las categorías">
+          {{categorySlides}}
+        </div>
+        <div class="category-controls" hidden>
+          <span class="category-range" data-category-range></span>
+          <div class="category-buttons">
+            <button type="button" data-category-prev aria-controls="category-track" aria-label="Categoría anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+            <button type="button" data-category-toggle aria-controls="category-track" aria-label="Pausar carrusel"><svg class="category-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg><svg class="category-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg></button>
+            <button type="button" data-category-next aria-controls="category-track" aria-label="Siguiente categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
 
