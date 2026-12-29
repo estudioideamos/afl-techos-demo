@@ -79,7 +79,7 @@
 .woocommerce ul.products li.product .woocommerce-loop-product__link:hover img { transform: scale(1.05); }
 
 .product-copy,
-.woocommerce ul.products li.product .woocommerce-loop-product__link {
+.woocommerce ul.products li.product a.woocommerce-loop-product__link {
   display: flex;
   flex: 1;
   flex-direction: column;
