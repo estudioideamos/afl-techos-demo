@@ -65,10 +65,12 @@ function storeMenu(root, active) {
 
 function writePage(route, { title, description, attributes = '', current, shop = false, content }) {
   const root = route ? '../'.repeat(route.split('/').length - 1) : './';
+  const product = route.startsWith('producto/') ? productsBySlug.get(route.split('/')[1]) : null;
   const data = {
     title: `${escapeHtml(title)} | AFL Techos`,
     description: escapeHtml(description),
     root,
+    floatingWhatsApp: product ? `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}` : whatsapp,
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
@@ -153,8 +155,12 @@ const productDescriptions = require('./product-descriptions.json');
 
 function descriptionChapter(product) {
   const record = productDescriptions[product.slug];
-  const facts = record.facts.length ? `<dl class="product-facts">${record.facts.map(([label, value]) =>
-    `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : '';
+  const measurements = ['Medidas', 'Medida', 'Ancho', 'Ancho útil', 'Largo', 'Altura', 'Sección', 'Desarrollo'];
+  const facts = record.facts.length ? `<dl class="product-facts">${record.facts.map(([label, value]) => {
+    const glyph = label === 'Espesor' ? 'spec-thickness' : measurements.includes(label) ? 'spec-measure' : '';
+    const factIcon = glyph ? `<span class="fact-icon">${icon(glyph)}</span>` : '';
+    return `<div${glyph ? ' class="fact-with-icon"' : ''}><dt>${factIcon}${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
+  }).join('')}</dl>` : '';
   const source = [product.short, product.body].filter((part, index, all) => part && all.indexOf(part) === index);
   const extra = source.length ? `<details class="product-source"><summary><span>${icon('file')} Ficha técnica y condiciones de compra</span><i>${icon('chevron-down')}</i></summary><div class="product-rich">${source.join('')}</div></details>` : '';
   return `<section class="product-story" aria-labelledby="product-story-title">

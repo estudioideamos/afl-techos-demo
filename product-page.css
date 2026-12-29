@@ -727,3 +727,41 @@ body.single-product .afl-woo .woocommerce-tabs .product-story-heading h2 {
 @media (prefers-reduced-motion: reduce) {
   .afl-quantity-step { transition: none; }
 }
+
+/* Drawing-style accents for measurements and material thickness */
+.product-facts:has(.fact-with-icon) { align-self: center; }
+
+.product-story .product-facts > .fact-with-icon {
+  padding: 11px 12px 12px;
+  background: linear-gradient(145deg,#fff,#eef4f9);
+}
+
+.fact-with-icon dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+
+.fact-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1px solid #d8e4ee;
+  color: #214e73;
+  background: #fff;
+  box-shadow: 0 2px 6px #1e48640f;
+}
+
+.fact-icon svg { width: 24px; height: 24px; stroke-width: 1.55; }
+.product-story .fact-with-icon dd { margin-top: 7px; }
+
+@media (max-width: 390px) {
+  .product-story .product-facts > .fact-with-icon { padding-inline: 8px; }
+  .fact-with-icon dt { gap: 5px; }
+  .fact-icon { flex-basis: 29px; width: 29px; height: 29px; }
+  .fact-icon svg { width: 21px; height: 21px; }
+}
