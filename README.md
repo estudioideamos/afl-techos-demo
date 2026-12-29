@@ -1,17 +1,17 @@
 # AFL Techos · Demo multipágina
 
-Tienda estática en español con catálogo, categorías y fichas de producto individuales. La cabecera abre un megamenú con acceso a todas las categorías de la demo. La selección se conserva entre páginas y permite armar un presupuesto por WhatsApp. La compra se completa en la tienda oficial.
+Tienda estática con los 123 productos publicados en WooCommerce y las 85 categorías y subcategorías expuestas por la API pública. Incluye archivos de categoría, fichas, galerías, opciones, descripciones, precios de referencia, selección para cotizar y las páginas de contenido del sitio.
 
 ## Editar y previsualizar
 
-1. Editá el catálogo en `catalog.js`, la cabecera y el pie en `src/layout.html`, las secciones compartidas en `src/sections.html` y los diseños de página en `build.js`.
-2. Ejecutá `node build.js` para regenerar el HTML de inicio y de las carpetas de cada sección.
-3. Ejecutá `python -m http.server 8000` y abrí [localhost:8000](http://localhost:8000).
+1. `inventory.js` contiene una captura del catálogo público y el contenido editorial importados. `catalog.js` contiene las funciones de presentación para esos datos.
+2. Editá la cabecera y el pie en `src/layout.html`, las secciones compartidas en `src/sections.html` o las plantillas en `build.js`.
+3. Ejecutá `node build.js` para regenerar el HTML. Ejecutá `python -m http.server 8000` y abrí [localhost:8000](http://localhost:8000).
 
-GitHub Pages sirve los archivos HTML generados. El navegador utiliza `app.js` para la búsqueda, los filtros, la galería, la vista rápida y la selección. Las rutas, fichas y tarjetas tienen contenido HTML desde la carga inicial.
+GitHub Pages sirve los archivos generados. La selección se guarda en el navegador. La cuenta, los favoritos de WooCommerce, las compras, los pagos y la suscripción se gestionan en el sitio oficial.
 
-## Futura migración a WooCommerce
+## Precios y migración
 
-Las rutas de tienda, categoría y producto tienen diseños propios. El catálogo reúne identificadores, slugs de origen, precios de referencia y categorías. Al migrar, WooCommerce será la fuente de los productos, variaciones, precios, stock y compra. Las páginas de Nosotros, Servicios, Profesionales y Contacto tienen plantillas de contenido independientes.
+El precio por transferencia se toma del catálogo de WooCommerce. El importe de referencia con tarjeta aplica el 10% de comisión observado con Mercado Pago en el checkout original. WooCommerce debe proveer precios vigentes, variaciones, stock, envío, comisión y financiación cuando se migre el diseño.
 
-El logo, las fotos de producto y los datos comerciales provienen de [AFL Techos](https://afltechos.com.ar/). La portada y las imágenes editoriales se generaron para la demo.
+La fuente del inventario es la API pública Store de [AFL Techos](https://afltechos.com.ar/wp-json/wc/store/v1/products). El listado se cotejó con el [sitemap de productos](https://afltechos.com.ar/wp-sitemap-posts-product-1.xml). El logo, fotos de productos, marcas, textos de empresa y contactos provienen del sitio oficial. La portada y las imágenes editoriales de la demo son ilustrativas.

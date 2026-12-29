@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Explorá todas las categorías de AFL Techos.">
+  <meta name="description" content="Explorá todas las categorías y subcategorías de AFL Techos.">
   <meta name="theme-color" content="#ffffff">
   <title>Categorías | AFL Techos</title>
   <link rel="icon" href="../assets/logo.png">
@@ -12,9 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=pages">
-  <script src="../catalog.js?v=pages" defer></script>
-  <script src="../app.js?v=pages" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=full">
+  <script src="../inventory.js?v=full" defer></script>
+  <script src="../catalog.js?v=full" defer></script>
+  <script src="../app.js?v=full" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -33,6 +34,12 @@
     <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="truck" viewBox="0 0 24 24"><path d="M2 5h12v12H2zm12 4h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
     <symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="account" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3 4 4c-3 3 10 16 14 16l3-3-5-3-2 2c-3-1-5-3-6-6l2-2-3-5Z"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
     <symbol id="chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l1.4-3.1A8 8 0 1 1 20 11Z"/><path d="M8.5 11h7"/></symbol>
     <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
@@ -53,7 +60,7 @@
     <div class="store-menu-panel">
       <div class="store-menu-feature"><p class="eyebrow"><span></span> Tienda AFL</p><p class="store-menu-title">Equipá tu obra.</p>
         <a class="button primary" href="../tienda/">Ver toda la tienda <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="../categoria/chapas/">Chapas para techos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/revestimientos/">Revestimientos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/construccion-en-seco/">Construcción en seco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/canos-y-hierros/">Caños y hierros <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/zingueria/">Zinguería <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/accesorios-y-membranas/">Accesorios y membranas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/chapas-lisas/">Chapas lisas <svg aria-hidden="true"><use href="#up"/></svg></a></li></ul><a class="text-link" href="../categorias/">Explorar categorías <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="store-menu-directory"><p>Categorías</p><ul><li><a href="../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/home-deco/">Home deco <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/promociones/">Promociones <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#up"/></svg></a></li><li><a href="../categoria/sin-categoria/">Sin Categoría <svg aria-hidden="true"><use href="#up"/></svg></a></li></ul><a class="text-link" href="../categorias/">Explorar categorías <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </details>
         <a href="../profesionales/">Profesionales</a>
@@ -61,6 +68,7 @@
         <a href="../contacto/">Contacto</a>
       </nav>
       <div class="nav-tools">
+        <a class="icon-button account-link" href="../mi-cuenta/" aria-label="Mi cuenta"><svg><use href="#account"/></svg></a>
         <a class="icon-button search-trigger" href="../tienda/#search-input" aria-label="Buscar productos"><svg><use href="#search"/></svg></a>
         <button class="bag-trigger" type="button" aria-label="Abrir selección, 0 productos"><svg><use href="#bag"/></svg><span class="bag-label">Mi selección</span><span id="bag-count">0</span></button>
       </div>
@@ -68,57 +76,147 @@
   </header>
   <main id="contenido">
 <div class="wrap"><nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="../">Inicio</a></li><li aria-current="page">Categorías</li></ol></nav><header class="page-heading "><div class="page-heading-copy">
-    <p class="eyebrow"><span></span> Tienda AFL</p><h1>Comprá por material.</h1><p>Encontrá la familia de productos indicada para tu proyecto.</p>
+    <p class="eyebrow"><span></span> Tienda AFL</p><h1>Comprá por material.</h1><p>Explorá las familias y subcategorías del catálogo.</p>
   </div></header></div>
-    <section class="section wrap materials" id="categorias" aria-labelledby="category-title">
-      <div class="section-heading">
-        <div><p class="eyebrow"><span></span> Comprá por categoría</p><h2 id="category-title">El material cambia todo.</h2></div>
-        <a class="text-link" href="../tienda/">Ver todo el catálogo <svg><use href="#up"/></svg></a>
-      </div>
-      <div class="category-grid">
-        <a class="category-card" href="../categoria/chapas/">
-          <img src="../assets/obra-chapas.webp" alt="" loading="lazy" width="512" height="700">
-          <div><h3>Chapas para techos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-        <a class="category-card" href="../categoria/policarbonatos/">
-          <img src="../assets/obra-policarbonato.webp" alt="" loading="lazy" width="512" height="700">
-          <div><h3>Policarbonatos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-        <a class="category-card" href="../categoria/revestimientos/">
-          <img src="../assets/obra-revestimientos.webp" alt="" loading="lazy" width="512" height="700">
-          <div><h3>Revestimientos</h3><span aria-hidden="true"><svg><use href="#up"/></svg></span></div>
-        </a>
-      </div>
-      <div class="category-links" aria-label="Más categorías">
-        <a href="../categoria/aislantes/">Aislantes <svg><use href="#up"/></svg></a>
-        <a href="../categoria/canos-y-hierros/">Caños y hierros <svg><use href="#up"/></svg></a>
-        <a href="../categoria/construccion-en-seco/">Construcción en seco <svg><use href="#up"/></svg></a>
-        <a href="../categoria/zingueria/">Zinguería <svg><use href="#up"/></svg></a>
-      </div>
-    </section>
     <section class="section category-directory"><div class="wrap category-directory-grid">
-      <a href="../categoria/chapas/"><h2>Chapas para techos</h2><p>Perfiles trapezoidales y sinusoidales para cubiertas y cerramientos. Compará perfiles y acabados antes de elegir.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/policarbonatos/"><h2>Policarbonatos</h2><p>Placas translúcidas para cubiertas, galerías y espacios que necesitan aprovechar la luz natural.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/revestimientos/"><h2>Revestimientos</h2><p>Terminaciones para paredes y cielorrasos. Explorá las texturas y los acabados disponibles.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/aislantes/"><h2>Aislantes</h2><p>Materiales para complementar tu cubierta. Compará las medidas y el formato de cada rollo.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/construccion-en-seco/"><h2>Construcción en seco</h2><p>Placas y materiales para tabiques y cielorrasos. Revisá espesores y medidas para tu proyecto.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/canos-y-hierros/"><h2>Caños y hierros</h2><p>Perfiles de acero y caños estructurales. Consultá secciones, espesores y largos disponibles.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/zingueria/"><h2>Zinguería</h2><p>Canaletas y terminaciones para resolver el desagüe y el encuentro de los elementos de la cubierta.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/perfiles/"><h2>Perfiles</h2><p>Perfiles de acero. Compará secciones, espesores y largos para armar tu pedido.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/maderas/"><h2>Maderas</h2><p>Tirantes y materiales de madera para cubiertas. Consultá secciones y largos disponibles.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/fijaciones/"><h2>Fijaciones</h2><p>Tornillos y fijaciones para chapas. Revisá las medidas y presentaciones antes de comprar.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/accesorios-y-membranas/"><h2>Accesorios y membranas</h2><p>Membranas y materiales para complementar la impermeabilización de la cubierta.</p><svg aria-hidden="true"><use href="#up"/></svg></a>
-      <a href="../categoria/chapas-lisas/"><h2>Chapas lisas</h2><p>Planchas lisas para cubiertas y cerramientos. Consultá el material, el formato y la presentación.</p><svg aria-hidden="true"><use href="#up"/></svg></a></div></section>
+      <article><h2><a href="../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>22 productos</p>
+      <ul><li><a href="../categoria/chapa-acanalada/">Chapa Acanalada</a>
+        <ul><li><a href="../categoria/cincalum-chapa-acanalada/">Cincalum</a></li><li><a href="../categoria/galvanizada/">Galvanizada</a></li><li><a href="../categoria/plastica/">Plástica</a></li><li><a href="../categoria/policarbonato/">Policarbonato</a></li><li><a href="../categoria/prepintada-chapa-acanalada/">Prepintada</a></li></ul></li><li><a href="../categoria/chapa-trapezoidal/">Chapa Trapezoidal</a>
+        <ul><li><a href="../categoria/cincalum-chapa-trapezoidal/">Cincalum</a></li><li><a href="../categoria/plastica-chapa-trapezoidal/">Plástica</a></li><li><a href="../categoria/policarbonato-chapa-trapezoidal/">Policarbonato</a></li><li><a href="../categoria/prepintada-chapa-trapezoidal/">Prepintada</a></li></ul></li><li><a href="../categoria/tejados-metalicos/">Tejados Metálicos</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>10 productos</p>
+      <ul><li><a href="../categoria/accesorios/">Accesorios para aislantes</a>
+        </li><li><a href="../categoria/aislahome/">Aislahome</a>
+        </li><li><a href="../categoria/burbujas/">Burbujas</a>
+        </li><li><a href="../categoria/espuma/">Espuma</a>
+        </li><li><a href="../categoria/lana-de-vidrio/">Lana de Vidrio</a>
+        </li><li><a href="../categoria/telgopor/">Telgopor</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>8 productos</p>
+      <ul><li><a href="../categoria/perfil-c-galvanizado/">Perfil C Galvanizado</a>
+        </li><li><a href="../categoria/perfil-c-negro/">Perfil C Negro</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>19 productos</p>
+      <ul><li><a href="../categoria/canos-cuadrados/">Caños Cuadrados</a>
+        </li><li><a href="../categoria/canos-rectangulares/">Caños Rectangulares</a>
+        </li><li><a href="../categoria/hierro-cuadrado/">Hierro Cuadrado</a>
+        </li><li><a href="../categoria/hierro-redondo/">Hierro Redondo</a>
+        </li><li><a href="../categoria/planchuela/">Planchuela</a>
+        </li><li><a href="../categoria/angulos/">Ángulos</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>16 productos</p>
+      <ul><li><a href="../categoria/accesorios-construccion-en-seco/">Accesorios para Durlock</a>
+        </li><li><a href="../categoria/durlock/">Durlock</a>
+        </li><li><a href="../categoria/masillas/">Masillas</a>
+        </li><li><a href="../categoria/multiplaca/">Multiplaca</a>
+        </li><li><a href="../categoria/perfileria/">Perfileria</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>9 productos</p>
+      <ul><li><a href="../categoria/accesorios-policarbonatos/">Accesorios</a>
+        </li><li><a href="../categoria/alveolar/">Alveolar</a>
+        </li><li><a href="../categoria/compacto/">Compacto</a>
+        </li><li><a href="../categoria/perfil-h/">Perfil h</a>
+        </li><li><a href="../categoria/perfil-u/">Perfil U</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>6 productos</p>
+      <ul><li><a href="../categoria/clavadores/">Clavadores</a>
+        </li><li><a href="../categoria/machimbre/">Machimbre</a>
+        </li><li><a href="../categoria/ruberoid/">Ruberoid</a>
+        </li><li><a href="../categoria/tirantes/">Tirantes</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>3 productos</p>
+      <ul><li><a href="../categoria/accesorios-fijaciones/">Accesorios</a>
+        </li><li><a href="../categoria/clavos-fijaciones/">Clavos</a>
+        </li><li><a href="../categoria/clavos/">Ganchos J</a>
+        </li><li><a href="../categoria/tornillos/">Tornillos</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>8 productos</p>
+      <ul><li><a href="../categoria/antincondensante/">Antincondensante</a>
+        </li><li><a href="../categoria/impermeabilizantes/">Impermeabilizantes</a>
+        </li><li><a href="../categoria/membrana-asfaltica/">Membrana Asfáltica</a>
+        </li><li><a href="../categoria/membrana-en-pasta/">Membrana en Pasta</a>
+        </li><li><a href="../categoria/membrana-hidrofuga/">Membrana Hidrófuga</a>
+        </li><li><a href="../categoria/pintura-aislante-termica/">Pintura aislante térmica</a>
+        </li><li><a href="../categoria/pintura-para-chapa/">Pintura para Chapa</a>
+        </li><li><a href="../categoria/selladores/">Selladores</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>3 productos</p>
+      <ul><li><a href="../categoria/babeta-de-amure/">Babeta de Amure</a>
+        </li><li><a href="../categoria/banda-riel/">Banda Riel</a>
+        </li><li><a href="../categoria/caballete/">Caballete</a>
+        </li><li><a href="../categoria/canaleta-americana/">Canaleta Americana</a>
+        </li><li><a href="../categoria/canaleta-conversa/">Canaleta Conversa</a>
+        </li><li><a href="../categoria/cano-recto/">Caño Recto</a>
+        </li><li><a href="../categoria/cumbrera/">Cumbrera</a>
+        </li><li><a href="../categoria/esquinero/">Esquinero</a>
+        </li><li><a href="../categoria/flor-de-lis/">Flor de Lis</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>7 productos</p>
+      <ul><li><a href="../categoria/chapas-de-acero-inoxidable/">Chapas de Acero Inoxidable</a>
+        </li><li><a href="../categoria/cincalum/">Cincalum</a>
+        </li><li><a href="../categoria/fibra-de-vidrio/">Fibra de Vidrio</a>
+        </li><li><a href="../categoria/galvanizadas/">Galvanizadas</a>
+        </li><li><a href="../categoria/polipropileno/">Polipropileno</a>
+        </li><li><a href="../categoria/prepintada/">Prepintada</a>
+        </li></ul></article>
+      <article><h2><a href="../categoria/home-deco/">Home deco <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>5 productos</p>
+      </article>
+      <article><h2><a href="../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>3 productos</p>
+      </article>
+      <article><h2><a href="../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>6 productos</p>
+      </article>
+      <article><h2><a href="../categoria/promociones/">Promociones <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>1 productos</p>
+      </article>
+      <article><h2><a href="../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>0 productos</p>
+      </article>
+      <article><h2><a href="../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>0 productos</p>
+      </article>
+      <article><h2><a href="../categoria/sin-categoria/">Sin Categoría <svg aria-hidden="true"><use href="#up"/></svg></a></h2>
+      <p>1 productos</p>
+      </article></div></section>
   </main>
-  <footer class="footer"><div class="wrap">
-    <div class="footer-inner">
-      <div><a class="brand" href="../" aria-label="AFL Techos, volver al inicio"><img src="../assets/logo-light.png" width="112" height="32" alt="AFL"></a><p>Materiales para la construcción.<br>Victoria, Buenos Aires.</p></div>
-      <div><h2>Tienda</h2><a href="../categorias/">Categorías</a><a href="../tienda/">Catálogo</a><a href="https://afltechos.com.ar/">Tienda oficial <svg><use href="#up"/></svg></a></div>
-      <div><h2>Empresa</h2><a href="../nosotros/">Sobre AFL</a><a href="../profesionales/">Profesionales</a><a href="../servicios/">Servicios</a></div>
-      <div><h2>Ventas</h2><a href="../contacto/">Contacto y horarios</a><a href="https://wa.me/5491165521738">WhatsApp <svg><use href="#up"/></svg></a></div>
+  <footer class="footer editorial-footer">
+    <div class="footer-marquee" aria-label="Chapas, aislantes, policarbonatos y perfiles">
+      <div class="footer-motion" aria-hidden="true">
+        <span>Chapas <svg><use href="#spark"/></svg> Aislantes <svg><use href="#spark"/></svg> Policarbonatos <svg><use href="#spark"/></svg> Perfiles <svg><use href="#spark"/></svg></span>
+        <span>Chapas <svg><use href="#spark"/></svg> Aislantes <svg><use href="#spark"/></svg> Policarbonatos <svg><use href="#spark"/></svg> Perfiles <svg><use href="#spark"/></svg></span>
+      </div>
+      <button type="button" class="motion-toggle" aria-label="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
     </div>
-    <div class="footer-bottom">AFL Techos · Demo de rediseño</div>
-  </div></footer>
+    <div class="wrap">
+      <div class="footer-lead">
+        <div><p class="eyebrow"><span></span> Ventas y despacho · Victoria</p><p class="footer-statement">Tu próxima obra<br> <em>empieza acá.</em></p></div>
+        <div class="footer-lead-actions">
+          <a class="footer-action" href="https://wa.me/5491165521738"><span><svg aria-hidden="true"><use href="#chat"/></svg> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+          <a class="footer-action" href="../tienda/"><span><svg aria-hidden="true"><use href="#layers"/></svg> Explorá el catálogo</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <div><a class="brand" href="../" aria-label="AFL Techos, volver al inicio"><img src="../assets/logo.png" width="125" height="36" alt="AFL"></a><p>Malvinas Argentinas 2137/42<br>Victoria, Buenos Aires.</p><div class="footer-social"><a href="https://www.instagram.com/chapasafl_/">Instagram <svg><use href="#up"/></svg></a><a href="https://www.facebook.com/afl.chapas">Facebook <svg><use href="#up"/></svg></a></div></div>
+        <div><h2>Tienda</h2><a href="../categorias/">Todas las categorías</a><a href="../categoria/promociones/">Promociones</a><a href="../mi-cuenta/">Mi cuenta</a><a href="../favoritos/">Favoritos</a><a href="../carrito/">Carrito</a></div>
+        <div><h2>Empresa</h2><a href="../nosotros/">Sobre AFL</a><a href="../profesionales/">Profesionales</a><a href="../servicios/">Servicios</a><a href="../contacto/">Contacto</a><a href="../blog/">Novedades</a></div>
+        <div><h2>Ventas y atención</h2><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a href="tel:+541132211884">(11) 3221-1884</a><a href="tel:+541148902131">(11) 4890-2131</a><a href="tel:+541132211390">(11) 3221-1390</a><a href="https://wa.me/5491162379601">WhatsApp alternativo <svg><use href="#up"/></svg></a><a href="mailto:ventas@afltechos.com.ar">ventas@afltechos.com.ar</a></div>
+      </div>
+      <div class="footer-bottom"><span>AFL Techos · Demo de rediseño</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a href="https://ideamos.com.ar/">Estudio Ideamos <svg><use href="#up"/></svg></a><a href="#inicio">Volver arriba <svg><use href="#up"/></svg></a></div>
+    </div>
+  </footer>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="detail-title">
     <button class="icon-button dialog-close" type="button" data-close aria-label="Cerrar ficha"><svg><use href="#close"/></svg></button>
     <div id="product-detail"></div>
@@ -126,7 +224,7 @@
   <dialog id="selection-dialog" class="selection-dialog" aria-labelledby="selection-title">
     <div class="drawer-head"><h2 id="selection-title">Mi selección</h2><button class="icon-button" type="button" data-close aria-label="Cerrar selección"><svg><use href="#close"/></svg></button></div>
     <div id="selection-items" class="drawer-items"></div>
-    <div class="drawer-footer"><p>Podés mandar tu lista a AFL para confirmar medidas, disponibilidad y precios.</p><a class="button primary" id="selection-quote" href="https://wa.me/5491165521738">Consultar por WhatsApp <svg><use href="#up"/></svg></a></div>
+    <div class="drawer-footer"><p>Podés mandar tu lista a AFL para confirmar medidas, disponibilidad y precios.</p><a class="button primary" id="selection-quote" href="https://wa.me/5491165521738">Consultar por WhatsApp <svg><use href="#up"/></svg></a> <a class="text-link" href="../carrito/">Ver carrito y compra</a></div>
   </dialog>
   <p class="toast" role="status" id="toast"></p>
 </body>

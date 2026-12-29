@@ -1,6 +1,8 @@
 const root = document.documentElement.dataset.root;
 const pageCategory = document.documentElement.dataset.category;
 const products = document.querySelector('#products');
+const showMore = document.querySelector('#show-more');
+const basketPreview = document.querySelector('#basket-preview');
 const search = document.querySelector('#search-input');
 const results = document.querySelector('#results');
 const sort = document.querySelector('#catalog-sort');
@@ -26,14 +28,28 @@ const nav = document.querySelector('#navigation');
 const storeMenu = nav.querySelector('.store-menu');
 const toast = document.querySelector('#toast');
 const storageKey = 'afl-demo-selection';
+const productIndex = new Map(catalog.map(product => [product.id, product]));
+const variationKey = (product, option) => option ? `${product.id}:${option.id}` : product.id;
+
+function selectionRow(key) {
+  const [id, variantId] = key.split(':');
+  const product = productIndex.get(id);
+  if (!product) return null;
+  const option = variantId ? product.variations.find(variant => String(variant.id) === variantId) : null;
+  if (variantId && !option) return null;
+  const display = option ? { ...product, name: `${product.name} · ${option.label}`, price: option.price, maxPrice: null } : product;
+  return { key, product: display, option };
+}
 
 let selection = {};
 let toastTimer;
+const pageSize = 24;
+let shown = pageSize;
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
-  for (const { id } of catalog) {
-    if (Number.isSafeInteger(saved?.[id]) && saved[id] > 0) {
-      selection[id] = Math.min(saved[id], 999);
+  for (const [key, quantity] of Object.entries(saved || {})) {
+    if (Number.isSafeInteger(quantity) && quantity > 0 && selectionRow(key)) {
+      selection[key] = Math.min(quantity, 999);
     }
   }
 } catch {
@@ -47,9 +63,9 @@ function renderCatalog() {
   const activePrice = priceFilters.querySelector(':checked');
   const [minimum, maximum] = priceBands[activePrice.value];
   const visible = catalog.filter(product => (
-    (!pageCategory || product.category === pageCategory) &&
-    product.price > minimum && product.price <= maximum &&
-    terms.every(term => norm(`${product.name} ${product.category} ${product.spec}`).includes(term))
+    categoryMatches(product, pageCategory) &&
+    (activePrice.value === 'all' || (product.price > minimum && product.price <= maximum)) &&
+    terms.every(term => norm(`${product.name} ${product.groups.map(categoryTitle).join(' ')} ${product.spec} ${product.sku}`).includes(term))
   ));
   const filterTotal = Number(activePrice.value !== 'all');
   filterCount.textContent = filterTotal;
@@ -73,32 +89,39 @@ function renderCatalog() {
     activeFilters.append(chip);
   }
   activeFilters.hidden = !activeFilters.childElementCount;
-  if (sort.value === 'low') visible.sort((first, second) => first.price - second.price);
-  if (sort.value === 'high') visible.sort((first, second) => second.price - first.price);
+  if (sort.value === 'low') visible.sort((first, second) => (first.price ?? Infinity) - (second.price ?? Infinity));
+  if (sort.value === 'high') visible.sort((first, second) => (second.price ?? -Infinity) - (first.price ?? -Infinity));
   results.textContent = visible.length === 1 ? '1 producto' : `${visible.length} productos`;
-  products.innerHTML = visible.map(product => productCard(product, root)).join('');
+  products.innerHTML = visible.slice(0, shown).map(product => productCard(product, root)).join('');
+  showMore.parentElement.hidden = visible.length <= shown;
   refreshAddedButtons();
   if (!visible.length) {
-    products.innerHTML = `<div class="empty-results">${icon('search')}<h3>Sin coincidencias</h3><p>Probá otra búsqueda o quitá los filtros.</p><button type="button" class="button outline" data-clear-filters>Limpiar búsqueda y filtros</button></div>`;
+    const isEmptyCategory = pageCategory && !categoryInfo[pageCategory].count;
+    products.innerHTML = isEmptyCategory
+      ? `<div class="empty-results">${icon('layers')}<h3>Sin productos publicados</h3><p>Consultá disponibilidad con el equipo de AFL.</p><a class="button outline" href="${root}contacto/">Consultar a AFL</a></div>`
+      : `<div class="empty-results">${icon('search')}<h3>Sin coincidencias</h3><p>Probá otra búsqueda o quitá los filtros.</p><button type="button" class="button outline" data-clear-filters>Limpiar búsqueda y filtros</button></div>`;
   }
 }
 
 function showDetail(product) {
+  const name = escapeHtml(product.name);
   document.querySelector('#product-detail').innerHTML = `
     <div class="detail">
-      <img src="${root}assets/${product.id}.webp" alt="${product.name}">
-      <div class="detail-copy">
-        <p class="kind">${product.category}</p>
-        <h2 id="detail-title">${product.name}</h2>
-        <p class="spec">${product.spec}</p>
-        <p>${product.description}</p>
-        <div class="detail-price"><span class="price">${priceLabel(product)}</span><small>Precio de referencia por transferencia</small></div>
+      <img src="${getProductImage(product, root)}" alt="${name}">
+      <div class="detail-copy" data-variant-panel>
+        <p class="kind">${escapeHtml(categoryTitle(product.category))}</p>
+        <h2 id="detail-title">${name}</h2>
+        ${product.spec ? `<p class="spec">${escapeHtml(product.spec)}</p>` : ''}
+        ${variantPicker(product)}
+        ${priceBlock(product)}
+        <p class="stock-note" data-variant-stock hidden>Sin stock en la última consulta.</p>
+        <p class="payment-note">Precios de referencia. Confirmá el importe y las cuotas en AFL.</p>
         <div class="detail-quantity" data-product-quantity>
           <label>Cantidad <input id="detail-quantity" type="number" required min="1" max="999" step="1" value="1" inputmode="numeric"></label>
           <button type="button" class="button outline" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
         </div>
         <p class="detail-feedback" role="status"></p>
-        <a class="button primary" href="${root}${productPath(product)}">Ver ficha completa ${icon('arrow')}</a>
+        <a class="button primary" data-option-link href="${root}${productPath(product)}">Ver ficha completa ${icon('arrow')}</a>
       </div>
     </div>`;
   detailDialog.showModal();
@@ -108,25 +131,31 @@ function renderSelection(focusedQuantity) {
   const count = Object.values(selection).reduce((total, quantity) => total + quantity, 0);
   document.querySelector('#bag-count').textContent = count;
   bag.setAttribute('aria-label', `Abrir selección, ${count} ${count === 1 ? 'producto' : 'productos'}`);
-  const selectedProducts = catalog.filter(product => selection[product.id]);
-  const lines = selectedProducts.map(product => `- ${selection[product.id]} × ${product.name}`);
+  const selectedProducts = Object.keys(selection).map(selectionRow).filter(Boolean);
+  const lines = selectedProducts.map(({ key, product }) => `- ${selection[key]} × ${product.name}`);
   const message = lines.length
     ? ['Hola, AFL. Quisiera cotizar estos materiales:', ...lines].join('\n')
     : 'Hola, AFL. Quisiera consultar por un presupuesto de materiales.';
   const quoteUrl = new URL('https://wa.me/5491165521738');
   quoteUrl.searchParams.set('text', message);
   quoteLink.href = quoteUrl.href;
-  selectionItems.innerHTML = selectedProducts.map(product => `
+  selectionItems.innerHTML = selectedProducts.map(({ key, product, option }) => `
     <article class="drawer-item">
-      <img src="${root}assets/${product.id}.webp" alt="">
-      <h3>${product.name}</h3>
+      <img src="${getProductImage(product, root)}" alt="">
+      <h3><a href="${root}${productPath(product)}${option ? `?variante=${option.id}` : ''}">${escapeHtml(product.name)}</a></h3>
       <div class="qty">
-        <button type="button" data-remove="${product.id}" aria-label="Quitar una unidad de ${product.name}">${icon('minus')}</button>
-        <span aria-label="Cantidad: ${selection[product.id]}">${selection[product.id]}</span>
-        <button type="button" data-add="${product.id}" aria-label="Sumar una unidad de ${product.name}">${icon('plus')}</button>
+        <button type="button" data-remove="${key}" aria-label="Quitar una unidad de ${escapeHtml(product.name)}">${icon('minus')}</button>
+        <span aria-label="Cantidad: ${selection[key]}">${selection[key]}</span>
+        <button type="button" data-add="${key}" aria-label="Sumar una unidad de ${escapeHtml(product.name)}">${icon('plus')}</button>
       </div>
     </article>`).join('') || '<p>Todavía no sumaste materiales a tu selección.</p>';
 
+  if (basketPreview) {
+    basketPreview.innerHTML = selectedProducts.map(({ key, product, option }) => `<article>
+      <a href="${root}${productPath(product)}${option ? `?variante=${option.id}` : ''}">${escapeHtml(product.name)}</a>
+      <span>${selection[key]} unidades</span>${priceBlock(product)}
+    </article>`).join('') || '<p>Todavía no sumaste materiales a tu selección.</p>';
+  }
   if (focusedQuantity) {
     const nextFocus = selectionItems.querySelector(focusedQuantity) ||
       selectionItems.querySelector('.qty button') || selectionDialog.querySelector('[data-close]');
@@ -149,8 +178,9 @@ function updateSelection(id, delta) {
 }
 
 function refreshAddedButtons() {
+  const selectedIds = new Set(Object.keys(selection).map(key => key.split(':')[0]));
   for (const button of document.querySelectorAll('.product-card [data-add]')) {
-    button.innerHTML = icon(selection[button.dataset.add] ? 'check' : 'plus');
+    button.innerHTML = icon(selectedIds.has(button.dataset.add) ? 'check' : 'plus');
   }
 }
 
@@ -176,7 +206,7 @@ document.addEventListener('click', event => {
   }
   if (removeFilter || button.hasAttribute('data-clear-filters')) {
     resetFilters(removeFilter);
-    renderCatalog();
+    refreshCatalog();
     if (document.activeElement === document.body || button.hidden) {
       (activeFilters.querySelector('button') || search).focus({ preventScroll: true });
     }
@@ -185,7 +215,11 @@ document.addEventListener('click', event => {
   if (add || remove) {
     const quantity = button.closest('[data-product-quantity]')?.querySelector('input');
     if (quantity && !quantity.reportValidity()) return;
-    updateSelection(add || remove, add ? (quantity?.valueAsNumber ?? 1) : -1);
+    const option = button.closest('[data-variant-panel]')?.querySelector('[data-variant-for]')?.value;
+    const product = productIndex.get(add);
+    const choice = option ? product?.variations.find(variant => String(variant.id) === option) : null;
+    const key = choice ? variationKey(product, choice) : add || remove;
+    updateSelection(key, add ? (quantity?.valueAsNumber ?? 1) : -1);
     if (add && quantity) {
       quantity.closest('[data-product-quantity]').nextElementSibling.textContent = 'Selección actualizada.';
     } else if (add && !selectionDialog.open) {
@@ -207,10 +241,21 @@ for (const dialog of [detailDialog, selectionDialog]) {
   });
 }
 
+function refreshCatalog() {
+  shown = pageSize;
+  renderCatalog();
+}
+
 if (products) {
-  search.addEventListener('input', renderCatalog);
-  sort.addEventListener('change', renderCatalog);
-  priceFilters.addEventListener('change', renderCatalog);
+  search.addEventListener('input', refreshCatalog);
+  sort.addEventListener('change', refreshCatalog);
+  priceFilters.addEventListener('change', refreshCatalog);
+  showMore.addEventListener('click', () => {
+    const firstNew = shown;
+    shown += pageSize;
+    renderCatalog();
+    products.children[firstNew]?.querySelector('a')?.focus();
+  });
   filterToggle.addEventListener('click', () => setFiltersOpen(!filterPanel.classList.contains('open')));
   document.querySelector('#filter-apply').addEventListener('click', () => {
     setFiltersOpen(false);
@@ -220,12 +265,38 @@ if (products) {
   if (location.hash === '#search-input') search.focus();
 }
 
+function updateVariant(select) {
+  const product = productIndex.get(select.dataset.variantFor);
+  const variant = product.variations.find(option => String(option.id) === select.value);
+  const panel = select.closest('[data-variant-panel]');
+  const price = panel.querySelector('.payment-prices');
+  const current = variant ? { ...product, price: variant.price, maxPrice: null } : product;
+  price.outerHTML = priceBlock(current, panel.classList.contains('item-buy') ? 'item-prices' : '');
+  panel.querySelector('[data-variant-stock]').hidden = !variant || variant.stock;
+  const link = panel.querySelector('[data-option-link]');
+  const fullPage = panel.classList.contains('item-buy');
+  const destination = fullPage ? officialStore + product.slug + '/' : root + productPath(product);
+  const query = variant ? (fullPage ? variant.query : `variante=${variant.id}`) : '';
+  link.href = query ? `${destination}?${query}` : destination;
+}
+
+document.addEventListener('change', event => {
+  if (event.target.matches('[data-variant-for]')) updateVariant(event.target);
+});
+
+const preset = new URLSearchParams(location.search).get('variante');
+const picker = document.querySelector('.item-buy [data-variant-for]');
+if (preset && picker && [...picker.options].some(option => option.value === preset)) {
+  picker.value = preset;
+  updateVariant(picker);
+}
+
 document.querySelector('[data-enquiry]')?.addEventListener('submit', event => {
   event.preventDefault();
   const form = event.currentTarget;
   const data = new FormData(form);
   const url = new URL(form.action);
-  url.searchParams.set('text', `Hola, AFL. Soy ${data.get('name')}.\n${data.get('subject')}\n\n${data.get('message')}`);
+  url.searchParams.set('text', `Hola, AFL. Soy ${data.get('name')}.\nEmail: ${data.get('email')}\n${data.get('subject')}\n\n${data.get('message')}`);
   location.assign(url);
 });
 bag.addEventListener('click', () => selectionDialog.showModal());
@@ -255,6 +326,23 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (storeMenu.open && !storeMenu.contains(event.target)) storeMenu.open = false;
 });
+
+const footerMarquee = document.querySelector('.footer-marquee');
+const motionToggle = footerMarquee.querySelector('.motion-toggle');
+motionToggle.addEventListener('click', () => {
+  const paused = footerMarquee.classList.toggle('paused');
+  motionToggle.setAttribute('aria-label', paused ? 'Reanudar animación' : 'Pausar animación');
+  motionToggle.innerHTML = icon(paused ? 'play' : 'pause');
+});
+
+if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  const footer = document.querySelector('.editorial-footer');
+  footer.addEventListener('pointermove', event => {
+    const box = footer.getBoundingClientRect();
+    footer.style.setProperty('--glow-x', `${event.clientX - box.left}px`);
+    footer.style.setProperty('--glow-y', `${event.clientY - box.top}px`);
+  });
+}
 
 renderSelection();
 refreshAddedButtons();
