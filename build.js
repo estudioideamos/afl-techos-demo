@@ -116,6 +116,8 @@ function writePage(route, { title, description, attributes = '', current, shop =
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
+    commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/'].includes(route)
@@ -414,16 +416,40 @@ const accountPages = {
   favoritos: ['Favoritos', 'Guardá materiales para volver a verlos cuando prepares tu obra.'],
   blog: ['Últimas novedades', 'Consultá los artículos y las novedades de AFL Techos.']
 };
+function commercePreview(key, root, title, description) {
+  const account = key === 'mi-cuenta';
+  const cart = key === 'carrito';
+  const action = account ? 'Ingresar a mi cuenta en AFL' : cart ? 'Abrir carrito en AFL' : 'Ir al checkout de AFL';
+  return `<div class="commerce-page"><div class="wrap">
+    <header class="commerce-head">
+      ${icon(account ? 'account' : cart ? 'bag' : 'card')}
+      <p class="eyebrow"><span></span> Tienda AFL</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p>
+      ${account ? '' : `<nav class="commerce-steps" aria-label="Pasos de compra">
+        ${cart ? '<span aria-current="step">Carrito</span>' : `<a href="${root}carrito/">Carrito</a>`}
+        ${icon('chevron-right')}<span${cart ? '' : ' aria-current="step"'}>Finalizar compra</span></nav>`}
+    </header>
+    <section class="commerce-body"><div class="commerce-preview-panel">
+      ${cart ? '<h2>Tu selección</h2><div id="basket-preview" class="basket-preview" aria-label="Mi selección"></div>' : ''}
+      <div class="commerce-preview-actions">
+        <a class="button primary commerce-primary" href="${editorial.pages[key]}">${action} ${icon('chevron-right')}</a>
+        ${account ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras</a>` : ''}
+        ${cart ? `<a class="text-link" href="${root}checkout/">Finalizar compra</a>` : ''}
+      </div>
+    </div></section>
+  </div></div>`;
+}
+
 for (const [key, [title, description]] of Object.entries(accountPages)) {
+  if (['mi-cuenta', 'carrito', 'checkout'].includes(key)) {
+    writePage(key + '/', { title, description, content: root => commercePreview(key, root, title, description) });
+    continue;
+  }
   writePage(key + '/', {
     title, description,
     content: root => `<div class="wrap">${heading('AFL Techos', title, description)}</div>
       <section class="section wrap live-portal">
-        ${key === 'carrito' ? '<div id="basket-preview" class="basket-preview" aria-label="Mi selección"></div>' : ''}
         ${key === 'favoritos' ? '<div class="product-grid saved-products" id="saved-products"></div>' : ''}
         <a class="button primary" href="${editorial.pages[key]}">${key === 'blog' ? 'Ver todos los artículos' : 'Abrir en AFL Techos'} ${icon('chevron-right')}</a>
-        ${key === 'mi-cuenta' ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras ${icon('chevron-right')}</a>` : ''}
-        ${key === 'carrito' ? `<a class="text-link" href="${root}checkout/">Finalizar compra en AFL ${icon('chevron-right')}</a>` : ''}
       </section>${key === 'blog' ? newsletter(root) : ''}`
   });
 }

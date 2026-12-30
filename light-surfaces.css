@@ -1,0 +1,76 @@
+/* Fondos claros de AFL */
+:root {
+  --afl-surface: #fff;
+  --afl-frost: #f5f8fb;
+  --afl-steel: #eaf1f7;
+  --afl-surface-line: #d9e5ee;
+  --afl-surface-texture: repeating-linear-gradient(130deg, transparent 0 13px, rgb(31 72 108 / 9%) 13px 14px);
+  --afl-surface-wash: radial-gradient(ellipse at 87% 0%, #eaf3fa 0%, transparent 57%), linear-gradient(145deg,#fff 22%,#f5f8fb 100%);
+}
+main .catalog,
+main .directory-masthead {
+  background: radial-gradient(ellipse 78% 460px at 87% 0%,#e8f1f8,transparent 75%), linear-gradient(180deg,#fafcfe,#f2f6fa 66%,#f8fafc);
+  border-color: var(--afl-surface-line);
+}
+main .directory-masthead { padding-bottom: clamp(18px, 3vw, 35px); }
+main .page-heading {
+  border: 1px solid var(--afl-surface-line);
+  border-radius: 12px;
+  background: var(--afl-surface-wash);
+  box-shadow: 0 14px 32px rgb(18 43 66 / 5%);
+}
+main .page-heading-copy {
+  background: var(--afl-surface-texture) no-repeat;
+  background-size: 100% 100%;
+  background-image: linear-gradient(95deg,#ffffffee 28%,#f8fbfeaa 70%,#f8fbfe44), var(--afl-surface-texture);
+}
+main .home-shop-services,
+main :is(.services,.faq,.newsletter,.contact) {
+  border-block: 1px solid var(--afl-surface-line);
+  background: var(--afl-surface-wash);
+}
+main .services { background: linear-gradient(180deg,#f3f7fb,#fff 85%); }
+main .faq { background: linear-gradient(152deg,#fff 25%,#f5f9fc); }
+main .newsletter { background: radial-gradient(ellipse at 87% 65%,#e2edf6,transparent 60%),#f4f8fb; }
+main .home-shop-services .benefits-inner,
+main .contact-card,
+main .contact-form {
+  background: #fff;
+  border-color: var(--afl-surface-line);
+  box-shadow: 0 12px 30px rgb(20 49 73 / 6%);
+}
+main .contact-form { border-radius: 12px; }
+main .section-heading:where(:not(.shop-heading)) { position: relative; }
+main :is(.editorial-materials,.suggestions) > .section-heading {
+  background: radial-gradient(ellipse at 87% 10%,rgb(224 238 248 / 65%),transparent 57%);
+}
+main :is(.editorial-materials,.suggestions) > .section-heading::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(35%,360px);
+  pointer-events: none;
+  background: var(--afl-surface-texture);
+  mask-image: linear-gradient(110deg,transparent 12%,black 100%);
+}
+main :is(.editorial-materials,.suggestions) > .section-heading > * { position: relative; z-index: 1; }
+main .catalog .shop-toolbar,
+main .archive-toolbar {
+  border-color: var(--afl-surface-line);
+  background: linear-gradient(105deg,#fff 12%,#f1f6fa);
+}
+main .product-card .product-image,
+main .afl-loop-media {
+  background: radial-gradient(ellipse at 48% 35%,#fff 12%,#f2f6f9 67%,#e8eff5);
+}
+main .item-photo,
+.single-product main div.product div.images .flex-viewport,
+.single-product main div.product div.images .woocommerce-product-gallery__wrapper > .woocommerce-product-gallery__image {
+  background: radial-gradient(ellipse at 48% 39%,#fff 13%,#f2f6fa 67%,#e5eef5);
+}
+.single-product main div.product div.images .flex-viewport .woocommerce-product-gallery__image { background: transparent; }
+main .product-service-panel,
+.woocommerce main div.product .woocommerce-tabs { background: linear-gradient(145deg,#fff 22%,#f6f9fc); }
+@media (max-width: 650px) {
+  main :is(.editorial-materials,.suggestions) > .section-heading::after { opacity: .55; }
+}
