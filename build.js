@@ -151,7 +151,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=faq-compartidas">` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
-    servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css?v=editorial">` : '',
+    servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css?v=contraste">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -203,10 +203,10 @@ function cards(products, root) {
 }
 
 function productSection(root, label, title, products, action = '', home = false) {
-  return `<section class="section suggestions ${home ? 'home-product-section' : 'wrap'}" aria-label="${title}">${home ? '<div class="wrap">' : ''}
+  return `<section class="section suggestions${home ? ' home-product-section' : ''}" aria-label="${title}"><div class="wrap">
     <div class="section-heading"><div><p class="eyebrow"><span></span> ${label}</p><h2>${title}</h2></div>${action}</div>
     <div class="product-grid">${cards(products, root)}</div>
-  ${home ? '</div>' : ''}</section>`;
+  </div></section>`;
 }
 
 function shopPage(root, category, searchPage = false) {
@@ -370,7 +370,7 @@ function servicesContent(root) {
   const copy = editorial.services;
   return `${heading('Servicios AFL', copy[1], 'Asesoramiento, stock, presupuestos y entregas a obra.', 'servicios')}
   ${fs.readFileSync('src/service-advice.html', 'utf8').trim()}
-  <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
+  <section class="section services afl-service-program"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
   ${[[10,11,'truck'],[12,13,'layers'],[14,15,'file'],[16,17,'pin']].map(([title,description,glyph]) => `<article><div class="service-icon">${icon(glyph)}</div><h3>${escapeHtml(copy[title])}</h3><p>${escapeHtml(copy[description])}</p></article>`).join('')}
   </div></div></section>${frequentlyAskedQuestions()}${editorialNewsletter}`;
 }

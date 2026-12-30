@@ -172,6 +172,18 @@
   color: #4b6075;
 }
 
+.payment-prices dt:has(> svg) {
+  display: flex;
+  align-items: start;
+  gap: 5px;
+}
+.payment-prices dt > svg {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  margin-top: .04em;
+}
+
 .product-card .payment-prices dd,
 .afl-loop-prices dd {
   font-size: clamp(.88rem, 6cqi, 1.18rem);
