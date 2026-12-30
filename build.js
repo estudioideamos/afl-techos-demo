@@ -142,13 +142,14 @@ function writePage(route, { title, description, attributes = '', current, shop =
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=resumen-compra">` : '',
-    accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=botones">` : '',
+    accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
     aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=newsletter">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=faq-compartidas">` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
+    servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -365,7 +366,7 @@ function aboutContent(root) {
 function servicesContent(root) {
   const copy = editorial.services;
   return `${heading('Servicios AFL', copy[1], 'Asesoramiento, stock, presupuestos y entregas a obra.', 'servicios')}
-  <section class="section wrap story-grid"><div><p class="eyebrow"><span></span> Servicios</p><h2>Asesoramiento técnico.</h2></div><div><p>${escapeHtml(copy[2])}</p><ul class="service-values">${copy.slice(4,10).map(value => `<li>${icon('check')} ${escapeHtml(value)}</li>`).join('')}</ul></div></section>
+  ${fs.readFileSync('src/service-advice.html', 'utf8').trim()}
   <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
   ${[[10,11,'truck'],[12,13,'layers'],[14,15,'file'],[16,17,'pin']].map(([title,description,glyph]) => `<article><div class="service-icon">${icon(glyph)}</div><h3>${escapeHtml(copy[title])}</h3><p>${escapeHtml(copy[description])}</p></article>`).join('')}
   </div></div></section>${frequentlyAskedQuestions()}${newsletter(root)}`;
