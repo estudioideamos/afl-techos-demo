@@ -1,0 +1,25 @@
+[
+  {
+    "icon": "file",
+    "question": "¿Puedo pedir una cotización por volumen?",
+    "answer": "Sí. Mandanos los productos, las medidas y las cantidades que necesitás. El equipo de ventas prepara el presupuesto sin cargo.",
+    "professionalAnswer": "Sí. Mandanos los productos, las medidas y las cantidades. El equipo de ventas prepara el presupuesto sin cargo."
+  },
+  {
+    "icon": "truck",
+    "question": "¿Cómo coordino el envío a obra?",
+    "answer": "Indicá la localidad y la dirección al consultar. AFL te confirma el costo y las fechas disponibles para la entrega."
+  },
+  {
+    "icon": "card",
+    "question": "¿Puedo pagar en cuotas?",
+    "answer": "La tienda oficial muestra las opciones de financiación con tarjeta en la ficha de cada producto.",
+    "professionalAnswer": "Consultá las opciones de pago y financiación disponibles para tu compra."
+  },
+  {
+    "icon": "pin",
+    "question": "¿Dónde puedo retirar mi pedido?",
+    "answer": "Consultá por el retiro en el local de Victoria, en Malvinas Argentinas 2137/42, y coordiná el horario con AFL.",
+    "professionalAnswer": "Coordiná el retiro con AFL en Malvinas Argentinas 2137/42, Victoria."
+  }
+]

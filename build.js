@@ -9,6 +9,17 @@ const archivePanoramas = require('./category-panoramas.json');
 const factIcons = require('./src/product-fact-icons.json');
 const factSymbols = fs.readFileSync('src/product-fact-symbols.svg', 'utf8').trimEnd();
 const searchTemplate = fs.readFileSync('src/store-search.html', 'utf8').trim();
+const faqTemplate = fs.readFileSync('src/faq.html', 'utf8').trim();
+const faqItems = require('./src/faq-items.json');
+
+function frequentlyAskedQuestions(professional = false) {
+  const items = faqItems.map((item, index) => `
+    <details name="afl-faq"${index === 0 ? ' open' : ''}>
+      <summary><span class="afl-faq-icon">${icon(item.icon)}</span><span>${escapeHtml(item.question)}</span><span class="afl-faq-chevron">${icon('chevron-down')}</span></summary>
+      <p>${escapeHtml(professional ? item.professionalAnswer ?? item.answer : item.answer)}</p>
+    </details>`).join('');
+  return faqTemplate.replace('{{faqItems}}', () => items);
+}
 
 function storefrontSearch(root) {
   const query = term => root + 'buscar/?q=' + encodeURIComponent(term);
@@ -133,9 +144,11 @@ function writePage(route, { title, description, attributes = '', current, shop =
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=barra-carrito">` : '',
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
-    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=canales">` : '',
+    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
     aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=newsletter">` : '',
-    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css">` : '',
+    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=faq-compartidas">` : '',
+    faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
+      ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -355,7 +368,7 @@ function servicesContent(root) {
   <section class="section wrap story-grid"><div><p class="eyebrow"><span></span> Servicios</p><h2>Asesoramiento técnico.</h2></div><div><p>${escapeHtml(copy[2])}</p><ul class="service-values">${copy.slice(4,10).map(value => `<li>${icon('check')} ${escapeHtml(value)}</li>`).join('')}</ul></div></section>
   <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
   ${[[10,11,'truck'],[12,13,'layers'],[14,15,'file'],[16,17,'pin']].map(([title,description,glyph]) => `<article><div class="service-icon">${icon(glyph)}</div><h3>${escapeHtml(copy[title])}</h3><p>${escapeHtml(copy[description])}</p></article>`).join('')}
-  </div></div></section>${sections.faq}${newsletter(root)}`;
+  </div></div></section>${frequentlyAskedQuestions()}${newsletter(root)}`;
 }
 
 writePage('', {
@@ -412,7 +425,7 @@ writePage('profesionales/', {
   description: 'Presupuestos de materiales para constructoras, instaladores y estudios de arquitectura.',
   content: () => `${heading('Venta a profesionales', 'De tu plano a la obra.', 'Compartí tu cómputo o tu lista de materiales para cotizar cantidades y coordinar el despacho.', 'profesionales', {
     action: `<a class="interior-hero-link" href="#cotizar">Preparar cotización ${icon('chevron-down')}</a>`
-  })}${fs.readFileSync('src/professionals-editorial.html', 'utf8').trim()}`
+  })}${fs.readFileSync('src/professionals-editorial.html', 'utf8').trim()}${frequentlyAskedQuestions(true)}`
 });
 
 writePage('servicios/', {
@@ -426,7 +439,7 @@ writePage('contacto/', {
   description: 'Ventas, WhatsApp, teléfono, dirección y horarios del local de AFL Techos en Victoria.',
   content: root => `${heading('Ventas y atención', editorial.contact[0], editorial.contact[1], 'contacto')}
     ${fs.readFileSync('src/contact-editorial.html', 'utf8').trim()}
-    ${fs.readFileSync('src/contact-faq.html', 'utf8').trim()}`
+    ${frequentlyAskedQuestions()}`
 });
 
 const accountPages = {
