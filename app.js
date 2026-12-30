@@ -3,6 +3,7 @@ const pageCategory = document.documentElement.dataset.category;
 const products = document.querySelector('#products');
 const showMore = document.querySelector('#show-more');
 const basketPreview = document.querySelector('#basket-preview');
+const basketPaymentTotals = document.querySelector('#basket-payment-totals');
 const search = document.querySelector('#search-input');
 const results = document.querySelector('#results');
 const sort = document.querySelector('#catalog-sort');
@@ -170,9 +171,14 @@ function renderSelection(focusedQuantity) {
 
   if (basketPreview) {
     basketPreview.innerHTML = selectedProducts.map(({ key, product, option }) => `<article>
-      <a href="${root}${productPath(product)}${option ? `?variante=${option.id}` : ''}">${escapeHtml(product.name)}</a>
-      <span>${selection[key]} unidades</span>${priceBlock(product)}
+      <img src="${getProductImage(product, root)}" alt="">
+      <div><a href="${root}${productPath(product)}${option ? `?variante=${option.id}` : ''}">${escapeHtml(product.name)}</a>
+      <span>Cantidad ${selection[key]}</span></div>
+      <strong>${Number.isFinite(product.price) ? priceLabel({ price: product.price * selection[key] }) : 'Consultar'}</strong>
     </article>`).join('') || '<p>Todavía no sumaste materiales a tu selección.</p>';
+    basketPaymentTotals.hidden = !priced.length || priced.length !== selectedProducts.length;
+    basketPaymentTotals.querySelector('[data-transfer-total]').textContent = priceLabel({ price: subtotal / 100 });
+    basketPaymentTotals.querySelector('[data-card-total]').textContent = priceLabel({ price: subtotal / 100 }, 'card');
   }
   if (focusedQuantity) {
     const nextFocus = selectionItems.querySelector(focusedQuantity) ||

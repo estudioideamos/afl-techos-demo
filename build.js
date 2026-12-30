@@ -130,7 +130,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=totales">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
@@ -455,20 +455,33 @@ function commercePreview(key, root, title, description) {
   const account = key === 'mi-cuenta';
   const cart = key === 'carrito';
   const action = account ? 'Ingresar a mi cuenta en AFL' : cart ? 'Abrir carrito en AFL' : 'Ir al checkout de AFL';
+  const actions = `<div class="commerce-preview-actions">
+    <a class="button primary commerce-primary" href="${editorial.pages[key]}">${action} ${icon('chevron-right')}</a>
+    ${account ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras</a>` : ''}
+    ${cart ? `<a class="text-link" href="${root}checkout/">Finalizar compra</a>` : ''}
+  </div>`;
+  const content = cart ? `<div class="cart-demo-layout">
+    <div class="commerce-preview-panel"><h2>Tus materiales</h2><div id="basket-preview" class="basket-preview"></div></div>
+    <aside class="commerce-preview-panel cart-demo-summary" aria-label="Resumen del carrito">
+      <h2>Totales del carrito</h2>
+      <section class="afl-cart-payment-comparison" id="basket-payment-totals" aria-label="Comparación de medios de pago" hidden>
+        <h3>Totales según cómo pagues</h3>
+        <dl aria-live="polite">
+          <div><dt>Transferencia o depósito</dt><dd data-transfer-total></dd></div>
+          <div><dt>Tarjeta vía Mercado Pago</dt><dd data-card-total></dd></div>
+        </dl>
+        <p>Importes de referencia. Confirmá los precios, el envío y las cuotas en la tienda oficial.</p>
+      </section>
+      ${actions}
+    </aside>
+  </div>` : `<div class="commerce-preview-panel">${actions}</div>`;
   return `<div class="commerce-page">
     ${heading('Tienda AFL', title, description, account ? 'cuenta' : key, { variant: 'compact' })}
     <div class="wrap">
       ${account ? '' : `<nav class="commerce-steps" aria-label="Pasos de compra">
         ${cart ? '<span aria-current="step">Carrito</span>' : `<a href="${root}carrito/">Carrito</a>`}
         ${icon('chevron-right')}<span${cart ? '' : ' aria-current="step"'}>Finalizar compra</span></nav>`}
-    <section class="commerce-body"><div class="commerce-preview-panel">
-      ${cart ? '<h2>Tu selección</h2><div id="basket-preview" class="basket-preview" aria-label="Mi selección"></div>' : ''}
-      <div class="commerce-preview-actions">
-        <a class="button primary commerce-primary" href="${editorial.pages[key]}">${action} ${icon('chevron-right')}</a>
-        ${account ? `<a class="text-link" href="${root}mis-compras/">Ver mis compras</a>` : ''}
-        ${cart ? `<a class="text-link" href="${root}checkout/">Finalizar compra</a>` : ''}
-      </div>
-    </div></section>
+    <section class="commerce-body">${content}</section>
   </div></div>`;
 }
 
