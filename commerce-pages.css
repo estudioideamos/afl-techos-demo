@@ -412,6 +412,16 @@
 .commerce-page--cart .wc-block-cart__sidebar .wc-block-components-panel__button { min-height: 43px; }
 .commerce-page--cart .wc-block-cart__submit-button,
 .commerce-page--cart .cart-demo-summary .commerce-primary { width: 100%; }
+/* Keep WooCommerce's native checkout action in the summary at every viewport. */
+.commerce-page--cart .wc-block-cart .wc-block-cart__submit-container--sticky {
+  display: block;
+  position: static;
+  width: auto;
+  padding: 0;
+  z-index: auto;
+  background: transparent !important;
+}
+.commerce-page--cart .wc-block-cart__submit-container--sticky::before { display: none; }
 
 /* Account */
 .commerce-page--account .commerce-body > .woocommerce:has(> .woocommerce-MyAccount-navigation) {
