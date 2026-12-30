@@ -88,16 +88,6 @@
   border-color: var(--pager-ink);
   color: #fff;
 }
-.woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers.current::after {
-  content: '';
-  position: absolute;
-  width: 13px;
-  height: 2px;
-  inset: auto 0 4px;
-  margin-inline: auto;
-  border-radius: 2px;
-  background: #ff5e54;
-}
 .woocommerce .catalog-pagination nav.woocommerce-pagination li > .page-numbers.dots {
   min-width: 18px;
   padding-inline: 2px;
