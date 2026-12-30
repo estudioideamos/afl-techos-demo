@@ -8,6 +8,7 @@ const archiveIntros = require('./category-archive.json');
 const archivePanoramas = require('./category-panoramas.json');
 const factIcons = require('./src/product-fact-icons.json');
 const factSymbols = fs.readFileSync('src/product-fact-symbols.svg', 'utf8').trimEnd();
+const siteSymbols = fs.readFileSync('icon-symbols.svg', 'utf8').trimEnd();
 const searchTemplate = fs.readFileSync('src/store-search.html', 'utf8').trim();
 const faqTemplate = fs.readFileSync('src/faq.html', 'utf8').trim();
 const faqItems = require('./src/faq-items.json');
@@ -173,6 +174,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     description: escapeHtml(description),
     root,
     factSymbols: product ? '\n' + factSymbols : '',
+    siteSymbols,
     floatingWhatsApp: product ? productWhatsApp(product) : whatsapp,
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/', route, product),
@@ -180,11 +182,11 @@ function writePage(route, { title, description, attributes = '', current, shop =
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=iconos-pago">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=iconos-afl">` : '',
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
-    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=de-victoria">` : '',
+    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=servicios-en-tarjetas">` : '',
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion-editorial">` : '',

@@ -443,3 +443,72 @@ body:has(.cookieadmin_reconsent_wrap) .floating-whatsapp { bottom: max(76px, cal
 @media (prefers-reduced-motion: reduce) {
   .editorial-footer .footer-social > a { transition: none; }
 }
+
+/* Iconos de navegación y acciones */
+:root {
+  --afl-icon-ink: #153b57;
+  --afl-icon-border: #cddfeb;
+  --afl-icon-surface: #edf5fa;
+}
+svg:has(> use[href^="#"]) { stroke-width: 1.8; }
+.header .nav-tools > .icon-button,
+.header .nav-tools > .bag-trigger,
+.header .mobile-menu {
+  border-color: var(--afl-icon-border);
+  color: var(--afl-icon-ink);
+}
+.header .nav-tools > .icon-button,
+.header .mobile-menu { background: linear-gradient(150deg, #fff 35%, #f0f6fa); }
+.header .nav-tools > .icon-button:hover,
+.header .nav-tools > .bag-trigger:hover,
+.header .mobile-menu:hover {
+  border-color: #94b7cf;
+  background: var(--afl-icon-surface);
+}
+.header .mobile-menu {
+  border: 1px solid var(--afl-icon-border);
+  border-radius: 50%;
+}
+.header .nav-tools > .favorites-link[aria-current="page"] {
+  border-color: #eed3d1;
+  color: #a92420;
+  background: #fff2f1;
+}
+.header :is(.nav-tools > a, .mobile-menu):focus-visible {
+  outline: 2px solid #236d9f;
+  outline-offset: 2px;
+}
+.footer-contact-list dt img { display: block; flex: none; width: 16px; height: 16px; }
+.service-link .service-link-icon {
+  border-color: var(--afl-icon-border);
+  background: linear-gradient(150deg, #f8fcff, #e4eff7);
+  color: var(--afl-icon-ink);
+}
+.service-link .service-link-icon svg { width: 59%; height: 59%; stroke-width: 1.75; }
+
+@supports (mask: url("assets/afl-icon-heart.svg") center / contain no-repeat) {
+  .afl-favorite:has(> svg) {
+    --afl-favorite-mask: url("assets/afl-icon-heart.svg");
+  }
+  .afl-favorite[aria-pressed="true"]:has(> svg) {
+    --afl-favorite-mask: url("assets/afl-icon-heart-solid.svg");
+  }
+  .afl-favorite:has(> svg)::before {
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: var(--afl-favorite-mask) center / contain no-repeat;
+    content: "";
+  }
+  .afl-favorite:has(> svg) > svg { display: none; }
+  .commerce-page .wc-block-cart-item__remove-link:has(> svg)::before {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    background: currentColor;
+    mask: url("assets/afl-icon-trash.svg") center / contain no-repeat;
+    content: "";
+  }
+  .commerce-page .wc-block-cart-item__remove-link:has(> svg) > svg { display: none; }
+}
