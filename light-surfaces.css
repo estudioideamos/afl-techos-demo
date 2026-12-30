@@ -418,10 +418,67 @@ html.lenis dialog[open] { overscroll-behavior: contain; }
     font-size: .85rem;
   }
   .footer-group .footer-directory a + a { border-top: 1px solid #9fc6e233; }
-  .editorial-footer .footer-contact { margin-top: 12px; padding: 0 3px; }
-  .editorial-footer .footer-contact-list { gap: 10px; }
-  .editorial-footer .footer-contact-list > div { padding: 9px 10px; border: 1px solid #84aacc36; border-radius: 7px; background: #142f43; }
-  .editorial-footer .footer-contact-list > :is(:first-child,:last-child) { grid-column: 1 / -1; }
-  .editorial-footer .footer-contact-list dd { margin-inline-start: 0; }
+  .editorial-footer .footer-contact {
+    margin-top: 12px;
+    padding: clamp(13px, 4vw, 19px);
+    border: 1px solid #729cb84f;
+    border-radius: 11px;
+    background: linear-gradient(152deg, #1a3e56, #0d263b);
+    text-align: center;
+  }
+  .editorial-footer .footer-contact h2 {
+    justify-content: center;
+    margin: 0 0 14px;
+    font-size: 1.06rem;
+  }
+  .editorial-footer .footer-contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .editorial-footer .footer-contact-list > div {
+    padding: 10px 7px;
+    border: 1px solid #9fc6e237;
+    border-radius: 8px;
+    background: #091f3166;
+  }
+  .editorial-footer .footer-contact-list > :is(:first-child,:nth-child(2)) { grid-column: 1 / -1; }
+  .editorial-footer .footer-contact-list dt {
+    justify-content: center;
+    gap: 5px;
+    font-size: .66rem;
+    font-weight: 850;
+    text-wrap: balance;
+  }
+  .editorial-footer .footer-contact-list dd {
+    margin: 6px auto 0;
+    color: #eef6fb;
+    font-size: .78rem;
+  }
+  .editorial-footer .footer-contact-list > :nth-child(2) dd {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .editorial-footer .footer-contact-list dd a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    min-height: 40px;
+    color: #eef6fb;
+    line-height: 1.35;
+  }
+  .editorial-footer .footer-contact-list a[href^="tel:"] {
+    padding: 4px 6px;
+    border: 1px solid #a9cbe53b;
+    border-radius: 5px;
+    background: #b5def414;
+    white-space: nowrap;
+  }
+  .editorial-footer .footer-contact-list > :nth-child(3) { background: #104136; }
+  .editorial-footer .footer-contact-list > :nth-child(3) :is(dt, a) { color: #b6f0d7; }
+  .editorial-footer .footer-contact-list a[href^="mailto:"] { overflow-wrap: anywhere; }
   .editorial-footer .footer-bottom { padding-bottom: 20px; }
+}
+
+@media (max-width: 380px) {
+  .editorial-footer .footer-contact-list > div { grid-column: 1 / -1; }
 }
