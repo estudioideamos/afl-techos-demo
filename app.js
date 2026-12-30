@@ -239,9 +239,9 @@ document.addEventListener('click', event => {
     const key = choice ? variationKey(product, choice) : add || remove;
     updateSelection(key, add ? (quantity?.valueAsNumber ?? 1) : -1);
     if (add && quantity) {
-      quantity.closest('[data-product-quantity]').nextElementSibling.textContent = 'Selección actualizada.';
+      quantity.closest('[data-product-quantity]').nextElementSibling.textContent = 'Agregado a tu selección';
     } else if (add && !selectionDialog.open) {
-      toast.textContent = 'Material sumado a tu selección';
+      toast.textContent = 'Agregado a tu selección';
       toast.classList.add('visible');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2200);
