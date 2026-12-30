@@ -1,0 +1,86 @@
+.afl-not-found {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0a1d2e;
+  color: #fff;
+}
+.afl-not-found-image,
+.afl-not-found::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.afl-not-found-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 64% center;
+}
+.afl-not-found::before {
+  z-index: -1;
+  background: linear-gradient(90deg, #081b2c 0%, #0a1d2efa 28%, #0a1d2eb8 51%, #0a1d2e16 100%);
+  content: "";
+}
+.afl-not-found-inner {
+  padding-block: clamp(56px, 7vw, 105px);
+}
+.afl-not-found-code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: #bde5ff;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.afl-not-found-code::before {
+  width: 24px;
+  height: 2px;
+  background: #ff5146;
+  content: "";
+}
+.afl-not-found h1 {
+  max-width: 12ch;
+  margin: 0;
+  color: #fff;
+  font: italic 400 clamp(3.4rem, 7.1vw, 7rem)/.92 var(--editorial);
+  text-transform: uppercase;
+}
+.afl-not-found-message {
+  max-width: 39ch;
+  margin: 20px 0 24px;
+  color: #e3edf5;
+  line-height: 1.6;
+}
+.afl-not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.afl-not-found-actions .button { min-height: 48px; padding: 8px 16px; }
+.afl-not-found-actions .afl-not-found-shop { background: #fff; color: #102940; }
+.afl-not-found-actions .afl-not-found-shop:hover { background: #e1edf5; }
+.afl-not-found-actions .afl-not-found-search { background: #112b41; border-color: #7694aa; color: #fff; }
+.afl-not-found-actions .afl-not-found-search:hover { background: #234760; }
+.afl-not-found-home {
+  display: inline-block;
+  margin-top: 22px;
+  color: #e3edf5;
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.afl-not-found-home:hover { color: #fff; }
+.afl-not-found a:focus-visible { outline: 2px solid #bde5ff; outline-offset: 4px; }
+@media (max-width: 700px) {
+  .afl-not-found::before { background: linear-gradient(90deg, #081b2cf8 18%, #0a1d2ebf 100%); }
+}
+@media (max-width: 450px) {
+  .afl-not-found-inner { padding-block: 44px; }
+  .afl-not-found h1 { font-size: clamp(2.85rem, 12vw, 3.4rem); }
+  .afl-not-found-actions .button { justify-content: flex-start; flex: 1 0 100%; }
+}

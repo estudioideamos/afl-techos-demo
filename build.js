@@ -128,7 +128,8 @@ function categoryDirectory(root) {
 }
 
 function writePage(route, { title, description, attributes = '', current, shop = false, content }) {
-  const root = route ? '../'.repeat(route.split('/').length - 1) : './';
+  const notFound = route === '404.html';
+  const root = notFound ? '/afl-techos-demo/' : route ? '../'.repeat(route.split('/').length - 1) : './';
   const product = route.startsWith('producto/') ? productsBySlug.get(route.split('/')[1]) : null;
   const data = {
     title: `${escapeHtml(title)} | AFL Techos`,
@@ -148,7 +149,8 @@ function writePage(route, { title, description, attributes = '', current, shop =
     aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=historia">` : '',
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
-    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion">` : '',
+    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion-editorial">` : '',
+    notFoundAssets: notFound ? `\n  <link rel="stylesheet" href="${root}not-found.css">` : '',
     productAssets: (!route || product || shop || ['buscar/', 'favoritos/', 'carrito/'].includes(route))
       ? `\n  <link rel="stylesheet" href="${root}product-page.css?v=lectura-precios">\n  <script src="${root}product-quantity.js" defer></script>` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
@@ -180,7 +182,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
       opening + links.replace(`href="${active}"`, `href="${active}" aria-current="page"`) + '</nav>'
     ));
   }
-  const destination = path.join(route, 'index.html');
+  const destination = notFound ? route : path.join(route, 'index.html');
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.writeFileSync(destination, output.replace(/[ \t]+$/gm, ''));
   generatedPages++;
@@ -540,6 +542,14 @@ for (const [older, actual] of Object.entries({
       <div class="wrap live-portal"><a class="button primary" href="${root}${actual}">Ver en la tienda ${icon('chevron-right')}</a></div>`
   });
 }
+writePage('404.html', {
+  title: 'Página no encontrada',
+  description: 'Buscá productos o volvé a la tienda de AFL Techos.',
+  content: root => fs.readFileSync('src/not-found.html', 'utf8')
+    .replace('{{shopUrl}}', root + 'tienda/')
+    .replace('{{searchUrl}}', root + 'buscar/')
+});
+
 const browserProducts = catalog.map(({ id, name, slug, category, groups, price, maxPrice, variable, onSale, sku, spec, images, variations }) => ({
   id, name, slug, category, groups, price, maxPrice, variable, onSale, sku, spec, images: images.slice(0, 1),
   variations: variations.map(({ id, label, price, stock, query }) => ({ id, label, price, stock, query }))

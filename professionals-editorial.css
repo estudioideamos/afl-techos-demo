@@ -12,59 +12,98 @@
   text-wrap: balance;
 }
 .afl-pro-quote {
-  background: linear-gradient(100deg, #fbfdff 23%, #f6fafdcc 68%, #eaf3f99c), var(--afl-surface-texture), #eaf3f9;
+  padding-block: clamp(32px, 5.8vw, 88px);
+  background: radial-gradient(ellipse at 0 0, #e1edf5, transparent 72%), linear-gradient(145deg, #f8fbfd, #eef4f8);
   scroll-margin-top: 100px;
 }
 .afl-pro-quote-inner {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  grid-template-areas: "photo copy";
+  align-items: stretch;
   gap: 0;
-  padding-block: clamp(30px, 5vw, 76px);
 }
-.afl-pro-quote-copy { padding: clamp(18px, 4vw, 54px) clamp(12px, 4vw, 60px) clamp(18px, 4vw, 54px) 0; }
-.afl-pro-quote-copy h2 span { display: block; color: #2b6289; }
-.afl-pro-quote-copy > p { margin: 15px 0 0; max-width: 44ch; color: var(--pro-muted); line-height: 1.65; }
+.afl-pro-quote-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 64px);
+  min-width: 0;
+  border: 1px solid var(--pro-line);
+  border-inline-start: 0;
+  border-radius: 0 12px 12px 0;
+  background: #fff;
+}
+.afl-pro .afl-pro-quote-copy h2 {
+  font-size: clamp(2.6rem, 4.6vw, 4.65rem);
+  text-wrap: initial;
+}
+.afl-pro-quote-copy h2 span { color: #235678; }
+.afl-pro-quote-copy > p { margin: 16px 0 0; max-width: 47ch; color: var(--pro-muted); line-height: 1.62; }
+.afl-pro-photo-frame {
+  grid-area: photo;
+  position: relative;
+  isolation: isolate;
+  min-height: 440px;
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+  background: #173247;
+}
+.afl-pro-photo-frame::after {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 25%;
+  height: 4px;
+  background: #e5372c;
+  content: "";
+  pointer-events: none;
+}
 .afl-pro-photo {
-  display: block;
+  position: absolute;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.85;
-  border-radius: 11px 11px 0 0;
+  height: 100%;
   object-fit: cover;
-  object-position: center 52%;
+  object-position: 52% center;
 }
 .afl-pro-checklist {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
+  margin: 23px 0 24px;
   padding: 0;
-  border: 1px solid var(--pro-line);
-  border-radius: 10px 0 0 0;
-  background: #fff;
+  border-top: 1px solid var(--pro-line);
   list-style: none;
 }
-.afl-pro-checklist li { display: flex; align-items: center; gap: 11px; padding: clamp(13px, 2vw, 24px); font-weight: 750; }
-.afl-pro-checklist li + li { border-inline-start: 1px solid var(--pro-line); }
-.afl-pro-checklist svg { width: 20px; height: 20px; flex: 0 0 20px; color: #216087; }
+.afl-pro-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-block: 7px;
+  border-bottom: 1px solid var(--pro-line);
+  font-weight: 750;
+  line-height: 1.3;
+}
+.afl-pro-check-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex: 0 0 33px;
+  border-radius: 6px;
+  background: #eaf2f8;
+  color: #216087;
+}
+.afl-pro-check-icon svg { width: 17px; height: 17px; }
 .afl-pro-actions {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 10px;
-  padding: 13px clamp(13px, 2vw, 24px);
-  border: 1px solid var(--pro-line);
-  border-top: 0;
-  border-radius: 0 0 10px 10px;
-  background: #edf5fa;
+  gap: 9px;
 }
-.afl-pro-actions .button { min-height: 46px; }
+.afl-pro-actions .button { min-height: 48px; padding: 7px 15px; }
 .afl-pro-actions .afl-pro-whatsapp { background: #09613e; color: #fff; }
 .afl-pro-actions .afl-pro-whatsapp:hover { background: #074c31; }
 .afl-pro-actions .afl-pro-email { background: #fff; color: #16354f; border-color: #bacfdf; }
-.afl-pro-actions .afl-pro-email:hover { background: #dfeef7; color: #102940; }
+.afl-pro-actions .afl-pro-email:hover { background: #eaf2f8; color: #102940; }
 .afl-pro-process {
   padding-block: clamp(33px, 5vw, 68px);
   background:
@@ -80,10 +119,17 @@
 .afl-pro-process li > svg { width: 25px; height: 25px; margin-bottom: 8px; color: #9bdaf8; }
 .afl-pro-process h3 { margin: 0 0 7px; color: #fff; font-size: clamp(1rem, 1.65vw, 1.28rem); }
 .afl-pro-process li p { margin: 0; color: #c4dce9; line-height: 1.6; }
-@media (max-width: 740px) {
-  .afl-pro-quote-inner, .afl-pro-checklist, .afl-pro-process ol { grid-template-columns: minmax(0, 1fr); }
-  .afl-pro-quote-copy { padding-top: 0; }
-  .afl-pro-checklist { border-radius: 0; }
-  .afl-pro-checklist li + li { border-inline-start: 0; border-top: 1px solid var(--pro-line); }
+@media (max-width: 760px) {
+  .afl-pro-quote-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "photo";
+  }
+  .afl-pro-quote-copy { border-inline-start: 1px solid var(--pro-line); border-radius: 12px 12px 0 0; }
+  .afl-pro-photo-frame { min-height: 0; aspect-ratio: 1.6; border-radius: 0 0 12px 12px; }
+  .afl-pro-process ol { grid-template-columns: minmax(0, 1fr); }
   .afl-pro-process li + li { border-inline-start: 0; border-top: 1px solid #476478; }
+}
+@media (max-width: 420px) {
+  .afl-pro-quote-copy { padding: 23px 18px; }
+  .afl-pro-actions .button { flex: 1 0 100%; }
 }
