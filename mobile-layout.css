@@ -1,4 +1,12 @@
-/* Ajustes para pantallas bajas en horizontal y portada móvil. */
+/* Ajustes de navegación y portada móvil. */
+.header .nav-inner .mobile-menu {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.header .nav-inner .mobile-menu svg { width: 20px; height: 20px; }
 @media (orientation: portrait) and (max-width: 760px) {
   .campaign-hero.impact-hero { min-height: clamp(465px, 127vw, 600px); }
   .campaign-hero.impact-hero .hero-inner { padding-block: clamp(124px, 32vw, 159px) 64px; }
@@ -110,7 +118,7 @@
     gap: 9px;
   }
   .header .nav-inner > #navigation { display: none; }
-  .header .nav-inner .mobile-menu { display: inline-flex; order: -1; width: 43px; min-height: 43px; }
+  .header .nav-inner .mobile-menu { display: inline-flex; order: -1; }
   .header .nav-inner .nav-tools { gap: 6px; }
   body:has(.header .store-menu[open])::after { content: none; }
   body:has(.header .store-menu[open]) .afl-filter-trigger[data-catalog-in-view] { visibility: visible; }
