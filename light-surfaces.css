@@ -161,7 +161,9 @@ main .product-service-panel,
   box-shadow: 0 5px 15px rgb(5 86 48 / 18%);
 }
 .product-service-panel .afl-product-contact:focus-visible { outline: 2px solid #08643a; outline-offset: 3px; }
-.product-service-panel .product-contact-icon { background: #25d366; color: #083824; border-radius: 50%; }
+.product-service-panel .product-contact-icon { background: #0e7750; border-radius: 50%; }
+.product-contact-icon img { display: block; width: 21px; height: 21px; }
+.floating-whatsapp img { display: block; width: 25px; height: 25px; }
 @media (prefers-reduced-motion: reduce) {
   .product-service-panel .afl-product-contact { transition: none; }
 }

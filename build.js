@@ -165,15 +165,14 @@ function writePage(route, { title, description, attributes = '', current, shop =
   generatedPages++;
 }
 
-function heading(label, title, text, key, { variant = '', action = '', photo = '', extra = '', id = '' } = {}) {
+function heading(label, title, text, key, { variant = '', action = '', extra = '' } = {}) {
   const art = `assets/portadas/${key}.webp`;
   const image = fs.existsSync(art) ? art : 'assets/afl-acero-impacto.webp';
   return `<header class="interior-hero${variant ? ` interior-hero--${variant}` : ''}">
     <img class="interior-hero-image" src="{{root}}${image}" alt="" fetchpriority="high" decoding="async">
-    ${photo ? `<img class="interior-hero-product-shot" src="${photo}" alt="" decoding="async">` : ''}
     <div class="wrap interior-hero-copy">
       <p class="eyebrow interior-hero-kicker"><span></span> ${escapeHtml(label)}</p>
-      <h1${id ? ` id="${id}"` : ''}>${escapeHtml(title)}</h1>
+      <h1>${escapeHtml(title)}</h1>
       ${text ? `<p class="interior-hero-intro">${escapeHtml(text)}</p>` : ''}${action}${extra}
     </div>
   </header>`;
@@ -272,10 +271,12 @@ function productPage(root, product) {
   const attributes = product.attributes.length ? `<section class="item-attributes"><h2>Características y opciones</h2><dl class="product-attribute-cards">${product.attributes.map(attribute =>
     `<div><dt><span class="fact-icon">${icon(factIcons[attribute.name] || 'spec-detail')}</span>${escapeHtml(attribute.name)}</dt><dd>${attribute.values.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
   const crossCategories = product.direct.map(key => `<a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))}</a>`).join('');
-  return heading(`Tienda AFL · ${cat}`, product.name, '', 'fondo-producto', {
-    variant: 'product', photo: gallery[0], id: 'item-title',
-    action: `<a class="interior-hero-link" href="#comprar">Ver precio y opciones ${icon('chevron-down')}</a>`
-  }) + `<section class="wrap item-page" id="comprar" aria-labelledby="item-title">
+  return `<header class="wrap afl-product-masthead">
+    <a class="eyebrow afl-product-context" href="${root}${categoryPath(product.category)}"><span></span> ${escapeHtml(cat)}</a>
+    <h1 id="item-title">${name}</h1>
+    <button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button>
+  </header>
+  <section class="wrap item-page" id="comprar" aria-labelledby="item-title">
     <div class="item-gallery">
       <button class="item-photo" type="button" data-enlarge aria-label="Ampliar foto de ${name}"><img id="gallery-photo" src="${gallery[0]}" alt="${name}" width="660" height="550" fetchpriority="high"><span class="gallery-zoom">${icon('zoom')} Ampliar</span></button>
       ${imageResolution(product.images[0])?.reference ? '<p class="product-photo-reference">Imagen de referencia</p>' : ''}
@@ -284,8 +285,6 @@ function productPage(root, product) {
       )).join('')}</div>` : ''}
     </div>
     <div class="item-copy">
-      <a class="eyebrow" href="${root}${categoryPath(product.category)}"><span></span> ${escapeHtml(cat)}</a>
-      <div class="item-title-row"><button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button></div>
       ${product.sku ? `<p class="item-spec">SKU ${escapeHtml(product.sku)}</p>` : ''}
       <div class="item-buy" data-variant-panel>
         ${priceBlock(product, 'item-prices')}
@@ -301,7 +300,7 @@ function productPage(root, product) {
         <p class="payment-note">Importes de referencia. Confirmá el valor final y las cuotas en la tienda oficial.</p>
       </div>
       <section class="product-service-panel" aria-label="Asesoramiento y entrega">
-        <a class="afl-product-contact" href="${whats}"><span class="product-contact-icon">${icon('whatsapp-mark')}</span><span>Consultá por WhatsApp</span>${icon('chevron-right')}</a>
+        <a class="afl-product-contact" href="${whats}"><span class="product-contact-icon"><img src="${root}assets/whatsapp-white.svg" width="21" height="21" alt=""></span><span>Consultá por WhatsApp</span>${icon('chevron-right')}</a>
         <dl class="item-delivery">
           <div><dt>${icon('truck')} Envío a obra</dt><dd>Consultá el costo y coordiná la entrega.</dd></div>
           <div><dt>${icon('pin')} Retiro</dt><dd>Retirá tu pedido en el local de Victoria.</dd></div>

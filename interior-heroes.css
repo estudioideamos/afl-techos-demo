@@ -59,23 +59,6 @@
 .interior-hero--compact { min-height: clamp(205px, 23vw, 330px); }
 .interior-hero--compact .interior-hero-copy { padding-block: clamp(25px, 4vw, 55px); }
 .interior-hero--compact h1 { font-size: clamp(2.7rem, 7.8vw, 6.9rem); }
-.interior-hero--product { min-height: clamp(250px, 28vw, 385px); }
-.interior-hero--product h1 { width: min(100%, 15ch); font-size: clamp(2.45rem, 6.3vw, 6.4rem); text-wrap: pretty; }
-.interior-hero--product .interior-hero-copy { padding-block: clamp(27px, 4.4vw, 59px); }
-.interior-hero--product .interior-hero-image { width: 75%; }
-.interior-hero-product-shot {
-  position: absolute;
-  z-index: -1;
-  inset: 8% 4% 8% auto;
-  width: 36%;
-  height: 84%;
-  padding: clamp(8px, 2vw, 22px);
-  object-fit: contain;
-  background: linear-gradient(135deg, rgb(229 240 250 / 95%), #fff);
-  border-radius: 12px;
-  box-shadow: 0 14px 52px rgb(0 0 0 / 33%);
-}
-.interior-hero--product::after { background: linear-gradient(90deg, #091a2b 10%, rgb(9 26 43 / 90%) 35%, rgb(9 26 43 / 25%) 64%, transparent 74%); }
 .afl-woo > .interior-hero { margin-block: -26px 24px; }
 .afl-woo > .interior-hero + .wrap { margin-top: 22px; }
 .afl-woo.afl-with-interior-hero { width: 100%; }
@@ -89,8 +72,4 @@
   .interior-hero-image { width: 100%; object-position: 80% 50%; }
   .interior-hero::after { background: linear-gradient(90deg, rgb(9 26 43 / 94%) 0%, rgb(9 26 43 / 77%) 62%, rgb(9 26 43 / 42%) 100%); }
   .interior-hero h1 { text-wrap: wrap; }
-  .interior-hero--product { align-items: end; }
-  .interior-hero--product h1 { width: min(100%, 18ch); font-size: clamp(2.45rem, 10.4vw, 4.3rem); }
-  .interior-hero--product .interior-hero-product-shot { width: 67%; height: 83%; inset: 9% 0 auto auto; opacity: .46; padding: 0; box-shadow: none; background: transparent; }
-  .interior-hero--product::after { background: linear-gradient(90deg, #091a2b 12%, rgb(9 26 43 / 65%) 54%, rgb(9 26 43 / 24%) 100%), linear-gradient(0deg, #091a2b 2%, transparent 75%); }
 }

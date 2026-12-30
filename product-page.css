@@ -96,6 +96,32 @@
 .afl-product-stage .summary { position: relative; }
 .afl-product-stage .summary > .afl-favorite { position: absolute; top: 0; right: 0; margin: 0; }
 .afl-product-stage .afl-product-context { max-width: calc(100% - 53px); min-height: 30px; }
+.afl-product-masthead {
+  position: relative;
+  margin-block: 0 16px;
+  padding-block: clamp(6px, 1.65vw, 19px) clamp(13px, 2vw, 24px);
+  border-bottom: 1px solid #dbe7ef;
+}
+.afl-product-masthead:has(> .favorite-button) { padding-inline-end: 52px; }
+.afl-product-masthead .afl-product-context { display: inline-flex; max-width: 100%; margin: 0 0 7px; }
+.afl-product-masthead > h1,
+.woocommerce div.product .afl-product-masthead > .product_title {
+  max-width: 31ch;
+  margin: 0;
+  color: #102b45;
+  font: 400 clamp(2.05rem, 4.35vw, 4.35rem)/.98 var(--editorial);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.afl-product-masthead > .favorite-button { position: absolute; inset: auto 0 16px auto; }
+.afl-product-stage .summary:has(> .afl-favorite) { padding-top: 47px; }
+main > .afl-product-masthead { margin-top: clamp(13px, 2.2vw, 29px); }
+@media (max-width: 760px) {
+  .afl-product-masthead > h1,
+  .woocommerce div.product .afl-product-masthead > .product_title { font-size: clamp(2.15rem, 7.35vw, 3.25rem); }
+}
 
 
 .item-buy,
