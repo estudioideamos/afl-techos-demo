@@ -13,18 +13,20 @@
 
   <link rel="preconnect" href="https://ideamosestudio.github.io" crossorigin>
   <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../mobile-catalog.css">
   <link rel="stylesheet" href="../styles.css?v=ancho-tablet">
   <link rel="stylesheet" href="../editorial.css?v=fondos">
-  <link rel="stylesheet" href="../product-cards.css?v=lectura-precios">
+  <link rel="stylesheet" href="../product-cards.css?v=precios-mobile">
   <link rel="stylesheet" href="../store-refinements.css?v=redes">
 
   <link rel="stylesheet" href="../cart-drawer.css">
-  <link rel="stylesheet" href="../light-surfaces.css?v=contacto-pie">
+  <link rel="stylesheet" href="../light-surfaces.css?v=contacto-centrado">
   <link rel="stylesheet" href="../store-search.css?v=compacto">
   <link rel="stylesheet" href="../interior-heroes.css?v=ficha-editorial">
   <link rel="stylesheet" href="../professionals-editorial.css?v=cotizacion-editorial">
   <link rel="stylesheet" href="../faq.css">
   <script src="../store-search.js" defer></script>
+  <script src="../mobile-catalog.js" defer></script>
   <script src="../variant-select.js?v=orden" defer></script>
   <script src="../footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="../assets/lenis/lenis.css">
@@ -85,7 +87,7 @@
     </div></div>
     <div class="wrap nav-inner">
       <a class="brand" href="../" aria-label="AFL Techos, inicio"><img src="../assets/logo-light.png" width="128" height="37" alt="AFL"></a>
-      <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+      <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-haspopup="dialog" aria-controls="afl-mobile-catalog"><svg><use href="#menu"/></svg></button>
       <nav id="navigation" aria-label="Principal">
         <details class="store-menu">
   <summary>Tienda <svg aria-hidden="true"><use href="#chevron-down"/></svg></summary>
@@ -307,6 +309,18 @@
           <a href="../categoria/aislantes/"><img src="../assets/categorias/aislantes.webp" alt="" loading="lazy"><span>Aislantes</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
         </div>
       </section>
+    </div>
+  </div>
+</dialog>
+  <dialog id="afl-mobile-catalog" class="afl-mobile-catalog" aria-labelledby="afl-mobile-catalog-title">
+  <div class="afl-mobile-catalog-top">
+    <img src="../assets/logo.png" width="125" height="36" alt="AFL">
+    <button type="button" class="afl-mobile-catalog-close" data-mobile-catalog-close aria-label="Cerrar menú" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="afl-mobile-catalog-body" data-lenis-prevent>
+    <div class="afl-mobile-catalog-content">
+      <h2 id="afl-mobile-catalog-title">Categorías<span>.</span></h2>
+      <div class="afl-mobile-catalog-groups"><section class="afl-mobile-catalog-group"><h3>Cubiertas y protección</h3><ul><li><a href="../categoria/chapas/">Chapas para Techos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/chapas-lisas/">Chapas Lisas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/policarbonatos/">Policarbonatos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/aislantes/">Aislantes <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/zingueria-2/">Zinguería <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/acrilicos/">Acrilicos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li></ul></section><section class="afl-mobile-catalog-group"><h3>Estructura y montaje</h3><ul><li><a href="../categoria/canos-hierros/">Caños &amp; Hierros <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/perfiles/">Perfiles <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/construccion-en-seco/">Construcción en Seco <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/maderas/">Maderas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/fijaciones/">Fijaciones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li></ul></section><section class="afl-mobile-catalog-group"><h3>Terminaciones y accesorios</h3><ul><li><a href="../categoria/home-deco/">Revestimientos <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/pvc/">PVC <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/membranas-pinturas-de-chapa/">Membranas &amp; Pinturas de Chapa <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/accesorios-membranas/">Accesorios &amp; Membranas <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li><li><a href="../categoria/accesorios-2/">Accesorios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></li></ul></section></div>
     </div>
   </div>
 </dialog>

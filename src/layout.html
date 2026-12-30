@@ -13,15 +13,17 @@
 {{preload}}{{socialPreview}}
   <link rel="preconnect" href="https://ideamosestudio.github.io" crossorigin>
   <link rel="stylesheet" href="{{root}}fonts.css">
+  <link rel="stylesheet" href="{{root}}mobile-catalog.css">
   <link rel="stylesheet" href="{{root}}styles.css?v=ancho-tablet">
   <link rel="stylesheet" href="{{root}}editorial.css?v=fondos">{{carouselAssets}}
-  <link rel="stylesheet" href="{{root}}product-cards.css?v=lectura-precios">
+  <link rel="stylesheet" href="{{root}}product-cards.css?v=precios-mobile">
   <link rel="stylesheet" href="{{root}}store-refinements.css?v=redes">
   {{productAssets}}{{directoryAssets}}{{archiveAssets}}{{paginationAssets}}
   <link rel="stylesheet" href="{{root}}cart-drawer.css">
-  <link rel="stylesheet" href="{{root}}light-surfaces.css?v=contacto-pie">{{commerceAssets}}{{accountAssets}}
+  <link rel="stylesheet" href="{{root}}light-surfaces.css?v=contacto-centrado">{{commerceAssets}}{{accountAssets}}
   <link rel="stylesheet" href="{{root}}store-search.css?v=compacto">{{interiorAssets}}{{contactAssets}}{{aboutAssets}}{{professionalsAssets}}{{notFoundAssets}}{{faqAssets}}{{servicesAssets}}{{newsletterAssets}}
   <script src="{{root}}store-search.js" defer></script>
+  <script src="{{root}}mobile-catalog.js" defer></script>
   <script src="{{root}}variant-select.js?v=orden" defer></script>
   <script src="{{root}}footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="{{root}}assets/lenis/lenis.css">
@@ -82,7 +84,7 @@
     </div></div>
     <div class="wrap nav-inner">
       <a class="brand" href="{{root}}" aria-label="AFL Techos, inicio"><img src="{{root}}assets/logo-light.png" width="128" height="37" alt="AFL"></a>
-      <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+      <button class="icon-button mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-haspopup="dialog" aria-controls="afl-mobile-catalog"><svg><use href="#menu"/></svg></button>
       <nav id="navigation" aria-label="Principal">
         {{megaMenu}}
         <a href="{{root}}profesionales/">Profesionales</a>
@@ -171,6 +173,7 @@
     <div id="product-detail"></div>
   </dialog>
   {{storeSearch}}
+  {{mobileCatalog}}
   <dialog id="selection-dialog" class="cart-drawer" data-cart-drawer aria-labelledby="selection-title">
     <header class="cart-drawer-header">
       <div class="cart-drawer-heading"><svg aria-hidden="true"><use href="#bag"/></svg><h2 id="selection-title">Tu carrito</h2></div>

@@ -29,9 +29,7 @@ const selectionEmpty = document.querySelector('#selection-empty');
 const selectionFooter = document.querySelector('#selection-footer');
 const selectionSubtotal = document.querySelector('#selection-subtotal');
 const bag = document.querySelector('.bag-trigger');
-const menu = document.querySelector('.mobile-menu');
-const nav = document.querySelector('#navigation');
-const storeMenu = nav.querySelector('.store-menu');
+const storeMenu = document.querySelector('#navigation .store-menu');
 const toast = document.querySelector('#toast');
 const storageKey = 'afl-demo-selection';
 const productIndex = new Map(catalog.map(product => [product.id, product]));
@@ -334,25 +332,10 @@ document.querySelector('[data-enquiry]')?.addEventListener('submit', event => {
   url.searchParams.set('text', `Hola, AFL. Soy ${data.get('name')}.\nEmail: ${data.get('email')}\n${data.get('subject')}\n\n${data.get('message')}`);
   location.assign(url);
 });
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  if (!open) storeMenu.open = false;
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  menu.innerHTML = icon(open ? 'close' : 'menu');
-}
-
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
-});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && storeMenu.open) {
     storeMenu.open = false;
     storeMenu.querySelector('summary').focus();
-  } else if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
   }
 });
 

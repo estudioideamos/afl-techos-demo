@@ -65,6 +65,23 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&amp;query=Malvinas+Ar
 
 const menuGroups = require('./menu-categories.json');
 const menuTemplate = fs.readFileSync('src/mega-menu.html', 'utf8').trim();
+const mobileCatalogTemplate = fs.readFileSync('src/mobile-catalog.html', 'utf8').trim();
+
+function mobileCatalog(root, current) {
+  const byGroup = menuGroups.map(({ title, slugs }) => ({ title, slugs: slugs.filter(slug => topCategories.includes(slug)) }));
+  const listed = new Set(byGroup.flatMap(group => group.slugs));
+  const others = topCategories.filter(slug => !listed.has(slug) && !['promociones', 'sin-categoria', 'sin-categorizar', 'uncategorized'].includes(slug));
+  if (others.length) byGroup.push({ title: 'Otras categorías', slugs: others });
+  const groups = byGroup.filter(group => group.slugs.length).map(group => {
+    const items = group.slugs.map(slug => {
+      const href = categoryPath(slug);
+      const label = slug === 'home-deco' ? 'Revestimientos' : categoryTitle(slug);
+      return `<li><a href="${root}${href}"${current === href ? ' aria-current="page"' : ''}>${escapeHtml(label)} ${icon('chevron-right')}</a></li>`;
+    }).join('');
+    return `<section class="afl-mobile-catalog-group"><h3>${escapeHtml(group.title)}</h3><ul>${items}</ul></section>`;
+  }).join('');
+  return mobileCatalogTemplate.replace('{{mobileLogo}}', root + 'assets/logo.png').replace('{{mobileGroups}}', groups);
+}
 
 function storeMenu(root, active) {
   const other = topCategories.filter(slug =>
@@ -139,10 +156,11 @@ function writePage(route, { title, description, attributes = '', current, shop =
     floatingWhatsApp: product ? `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}` : whatsapp,
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
+    mobileCatalog: mobileCatalog(root, route),
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=carrito-vacio">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=iconos-pago">` : '',
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
@@ -488,8 +506,8 @@ function commercePreview(key, root, title, description) {
   const comparePayments = `<section class="afl-cart-payment-comparison" id="basket-payment-totals" aria-label="Comparación de medios de pago" hidden>
       <h3>Totales según cómo pagues</h3>
       <dl aria-live="polite">
-        <div><dt>Transferencia o depósito</dt><dd data-transfer-total></dd></div>
-        <div><dt>Tarjeta vía Mercado Pago</dt><dd data-card-total></dd></div>
+        <div><dt class="afl-pay-bank">Transferencia o depósito</dt><dd data-transfer-total></dd></div>
+        <div><dt class="afl-pay-card">Tarjeta vía Mercado Pago</dt><dd data-card-total></dd></div>
       </dl>
       <p>Importes de referencia. Confirmá el total, los medios de pago y las cuotas en la tienda.</p>
     </section>`;
