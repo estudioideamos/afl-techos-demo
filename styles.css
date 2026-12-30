@@ -561,6 +561,24 @@ html[data-root="../"] .catalog, html[data-root="../../"] .catalog { padding-bloc
   .store-menu-directory li a { font-size: .72rem; }
   .store-menu-directory .text-link { font-size: .74rem; }
 }
+@media (min-width: 761px) and (max-width: 900px) {
+  .nav-inner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+  .nav-inner .brand { justify-self: start; }
+  .nav-inner .mobile-menu { display: inline-flex; order: -1; width: 40px; }
+  .nav-inner #navigation {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 8px 28px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 8px 14px #10243b10;
+  }
+  .nav-inner #navigation.open { display: grid; gap: 4px; max-height: calc(100dvh - 102px); overflow: auto; }
+  .nav-inner #navigation > a, .nav-inner .store-menu summary { padding: 10px 8px; }
+  .nav-inner .store-menu summary { justify-content: space-between; }
+  .nav-inner .store-menu-panel { position: static; width: 100%; transform: none; }
+}
 /* Product data, price comparison and public content */
 .product-prices { margin-top: auto; }
 .payment-prices { width: 100%; display: grid; gap: 5px; margin-bottom: 11px; }

@@ -146,13 +146,13 @@ function writePage(route, { title, description, attributes = '', current, shop =
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
-    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=historia">` : '',
+    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=botones">` : '',
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion-editorial">` : '',
     notFoundAssets: notFound ? `\n  <link rel="stylesheet" href="${root}not-found.css?v=acciones">` : '',
     productAssets: (!route || product || shop || ['buscar/', 'favoritos/', 'carrito/'].includes(route))
-      ? `\n  <link rel="stylesheet" href="${root}product-page.css?v=lectura-precios">\n  <script src="${root}product-quantity.js" defer></script>` : '',
+      ? `\n  <link rel="stylesheet" href="${root}product-page.css?v=selector">\n  <script src="${root}product-quantity.js" defer></script>` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
     servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css?v=contraste">` : '',
@@ -160,7 +160,21 @@ function writePage(route, { title, description, attributes = '', current, shop =
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}catalog-pagination.css">\n  <link rel="stylesheet" href="${root}catalog-sort.css">` : '',
-    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
+    socialPreview: route ? '' : `
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="AFL Techos">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="https://estudioideamos.github.io/afl-techos-demo/">
+  <meta property="og:image" content="https://estudioideamos.github.io/afl-techos-demo/assets/afl-techos-social.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chapas trapezoidales de acero en rojo, galvanizado y azul">
+  <meta name="twitter:card" content="summary_large_image">`,
+    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-portada-mobile.webp" as="image" media="(max-width: 680px)">
+  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image" media="(width > 680px)">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
   <script src="${root}carousel.js?v=detalle" defer></script>

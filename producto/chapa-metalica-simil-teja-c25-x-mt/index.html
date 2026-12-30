@@ -11,24 +11,22 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/afl-icon-192.png">
   <link rel="apple-touch-icon" href="../../assets/afl-icon-180.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://ideamosestudio.github.io" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=espaciado">
+  <link rel="stylesheet" href="../../fonts.css">
+  <link rel="stylesheet" href="../../styles.css?v=ancho-tablet">
   <link rel="stylesheet" href="../../editorial.css?v=fondos">
   <link rel="stylesheet" href="../../product-cards.css?v=lectura-precios">
   <link rel="stylesheet" href="../../store-refinements.css?v=redes">
 
-  <link rel="stylesheet" href="../../product-page.css?v=lectura-precios">
+  <link rel="stylesheet" href="../../product-page.css?v=selector">
   <script src="../../product-quantity.js" defer></script>
   <link rel="stylesheet" href="../../cart-drawer.css">
-  <link rel="stylesheet" href="../../light-surfaces.css?v=acciones-hero">
+  <link rel="stylesheet" href="../../light-surfaces.css?v=pie-mobile">
   <link rel="stylesheet" href="../../store-search.css?v=compacto">
   <link rel="stylesheet" href="../../interior-heroes.css?v=ficha-editorial">
   <script src="../../store-search.js" defer></script>
   <script src="../../variant-select.js?v=orden" defer></script>
-  <script src="../../footer-glow.js?v=footer" defer></script>
+  <script src="../../footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="../../assets/lenis/lenis.css">
   <link rel="stylesheet" href="../../carousel-drag.css">
   <script src="../../assets/lenis/lenis.min.js" defer></script>
@@ -390,14 +388,32 @@
       <div class="footer-lead">
         <div><p class="eyebrow"><span></span> Ventas y despacho · Victoria</p><p class="footer-statement">Tu próxima obra<br> <em>empieza acá.</em></p></div>
         <div class="footer-lead-actions">
-          <a class="footer-action" href="https://wa.me/5491165521738"><span><svg aria-hidden="true"><use href="#chat"/></svg> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          <a class="footer-action footer-action--whatsapp" href="https://wa.me/5491165521738"><span><img src="../../assets/whatsapp-white.svg" alt="" width="19" height="19"> Cotizá por WhatsApp</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
           <a class="footer-action" href="../../tienda/"><span><svg aria-hidden="true"><use href="#layers"/></svg> Explorá el catálogo</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
         </div>
       </div>
       <div class="footer-inner">
         <div class="footer-location"><a class="brand" href="../../" aria-label="AFL Techos, volver al inicio"><img src="../../assets/logo.png" width="125" height="36" alt="AFL"></a><address class="footer-address"><a href="https://www.google.com/maps/search/?api=1&amp;query=Malvinas+Argentinas+2137+Victoria+Buenos+Aires"><svg aria-hidden="true"><use href="#pin"/></svg><span>Malvinas Argentinas 2137/42<br>Victoria, Buenos Aires</span></a></address><div class="footer-social" role="group" aria-label="Redes sociales"><a href="https://www.instagram.com/chapasafl_/" aria-label="Instagram de AFL Techos"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/afl.chapas" aria-label="Facebook de AFL Techos"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8H18V2.4c-.4-.1-1.5-.2-2.7-.2-2.8 0-4.8 1.7-4.8 4.9v2.4H7.3V13h3.2v9H14Z"/></svg></a></div></div>
-        <nav class="footer-directory" aria-label="Tienda"><h2>Tienda</h2><a href="../../categorias/">Todas las categorías</a><a href="../../categoria/promociones/">Promociones</a><a href="../../mi-cuenta/">Mi cuenta</a><a href="../../favoritos/">Favoritos</a><a href="../../carrito/" data-cart-open aria-haspopup="dialog" aria-controls="selection-dialog" aria-expanded="false">Carrito</a></nav>
-        <nav class="footer-directory" aria-label="Empresa"><h2>Empresa</h2><a href="../../nosotros/">Sobre AFL</a><a href="../../profesionales/">Profesionales</a><a href="../../servicios/">Servicios</a><a href="../../contacto/">Contacto</a><a href="../../blog/">Novedades</a></nav>
+        <details class="footer-group" data-footer-group open>
+          <summary><span><svg aria-hidden="true"><use href="#bag"/></svg>Tienda</span><svg class="footer-dir-chevron" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <nav class="footer-directory" aria-label="Tienda">
+            <a href="../../categorias/">Todas las categorías<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../categoria/promociones/">Promociones<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../mi-cuenta/">Mi cuenta<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../favoritos/">Favoritos<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../carrito/" data-cart-open aria-haspopup="dialog" aria-controls="selection-dialog" aria-expanded="false">Carrito<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          </nav>
+        </details>
+        <details class="footer-group" data-footer-group open>
+          <summary><span><svg aria-hidden="true"><use href="#pin"/></svg>Empresa</span><svg class="footer-dir-chevron" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <nav class="footer-directory" aria-label="Empresa">
+            <a href="../../nosotros/">Sobre AFL<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../profesionales/">Profesionales<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../servicios/">Servicios<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../contacto/">Contacto<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+            <a href="../../blog/">Novedades<svg class="footer-dir-arrow" aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          </nav>
+        </details>
         <section class="footer-contact" aria-labelledby="afl-footer-contact-title">
           <h2 id="afl-footer-contact-title">Ventas y atención</h2>
           <dl class="footer-contact-list">

@@ -383,16 +383,7 @@ body.single-product .afl-woo .woocommerce-tabs .product-story-heading h2 {
 }
 
 /* Product option picker */
-.afl-select-native {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  border: 0 !important;
-  clip-path: inset(50%);
-  overflow: hidden;
-}
+select.afl-select-native { display: none !important; }
 
 .afl-select { position: relative; min-width: 0; }
 .afl-select:has([aria-expanded="true"]) { z-index: 15; }
