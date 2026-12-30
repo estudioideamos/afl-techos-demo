@@ -132,6 +132,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=cupon">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css">` : '',
+    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -421,26 +422,7 @@ writePage('contacto/', {
   title: 'Contacto', current: 'contacto/',
   description: 'Ventas, WhatsApp, teléfono, dirección y horarios del local de AFL Techos en Victoria.',
   content: root => `${heading('Ventas y atención', editorial.contact[0], editorial.contact[1], 'contacto')}
-    <section class="section wrap contact-page" aria-label="Canales de contacto">
-      <div class="contact-channels">
-        <a href="${whatsapp}">${icon('chat')}<span><strong>WhatsApp</strong><small>+54 11 6552-1738</small></span>${icon('chevron-right')}</a>
-        <a href="tel:+541132211884">${icon('chat')}<span><strong>Línea directa</strong><small>(11) 3221-1884</small></span>${icon('chevron-right')}</a>
-        <a href="https://wa.me/5491162379601">${icon('chat')}<span><strong>WhatsApp alternativo</strong><small>+54 11 6237-9601</small></span>${icon('chevron-right')}</a>
-        <a href="tel:+541148902131">${icon('phone')}<span><strong>Teléfono</strong><small>(11) 4890-2131</small></span>${icon('chevron-right')}</a>
-        <a href="tel:+541132211390">${icon('phone')}<span><strong>Teléfono</strong><small>(11) 3221-1390</small></span>${icon('chevron-right')}</a>
-        <a href="mailto:ventas@afltechos.com.ar">${icon('file')}<span><strong>Correo de ventas</strong><small>ventas@afltechos.com.ar</small></span>${icon('chevron-right')}</a>
-        <div class="visit-card"><p class="eyebrow"><span></span> Local y despacho</p><h2>Visitá Victoria.</h2><p>Malvinas Argentinas 2137/42, Victoria, Buenos Aires.</p><p>Lun a vie de 8:30 a 13 y de 14:15 a 18 h.<br>Sábados de 8:30 a 13 h.</p><a class="text-link" href="${mapLink}">Cómo llegar ${icon('chevron-right')}</a></div>
-      </div>
-      <form class="contact-form" action="${whatsapp}" data-enquiry>
-        <h2>Prepará tu consulta.</h2><p>Se abre en WhatsApp para que la revises y la envíes.</p>
-        <label>Nombre <input name="name" autocomplete="name" required maxlength="80"></label>
-        <label>Email <input name="email" type="email" autocomplete="email" required maxlength="140"></label>
-        <label>Asunto <input name="subject" required maxlength="120" placeholder="Presupuesto, envíos o asesoramiento"></label>
-        <label>¿Qué necesitás? <textarea name="message" rows="5" required maxlength="1200"></textarea></label>
-        <button class="button primary" type="submit">Abrir consulta en WhatsApp ${icon('chevron-right')}</button>
-        <noscript><p><a href="${whatsapp}">Abrí WhatsApp</a> para escribir tu consulta.</p></noscript>
-      </form>
-    </section>${sections.faq}`
+    ${fs.readFileSync('src/contact-editorial.html', 'utf8').trim()}${sections.faq}`
 });
 
 const accountPages = {
