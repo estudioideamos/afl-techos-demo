@@ -1,0 +1,38 @@
+<dialog class="store-search" id="afl-store-search" aria-labelledby="afl-search-title" data-store-search>
+  <div class="wrap">
+    <div class="store-search-bar">
+      <img src="@logo@" alt="AFL Techos" width="125" height="36">
+      <button class="store-search-close" type="button" data-search-close aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="store-search-main">
+      <p class="eyebrow"><span></span> Catálogo AFL</p>
+      <h2 id="afl-search-title">Encontrá tu material.</h2>
+      <form class="store-search-form" action="@action@" method="get" role="search" aria-label="Buscar en el catálogo" data-search-form>
+        @hidden@
+        <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" name="@field@" required maxlength="120" placeholder="Ej. chapa acanalada, policarbonato o perfiles" aria-label="Buscar productos"></label>
+        <button type="submit">Buscar <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
+      </form>
+      <section class="store-search-suggestions" aria-label="Búsquedas sugeridas">
+        <h3>Búsquedas sugeridas</h3>
+        <div class="store-search-pills">
+          <a href="@chapa-query@" data-search-term="Chapa acanalada">Chapa acanalada</a>
+          <a href="@policarbonato-query@" data-search-term="Policarbonato">Policarbonato</a>
+          <a href="@aislante-query@" data-search-term="Aislante térmico">Aislante térmico</a>
+          <a href="@perfil-query@" data-search-term="Perfil galvanizado">Perfil galvanizado</a>
+        </div>
+      </section>
+      <section class="store-search-suggestions" data-search-recents hidden>
+        <div class="store-search-recent-head"><h3>Búsquedas recientes</h3><button type="button" data-search-clear>Limpiar</button></div>
+        <div class="store-search-pills" data-search-recent-list></div>
+      </section>
+      <section class="store-search-categories" aria-label="Explorar por categoría">
+        <h3>Explorá por categoría</h3>
+        <div class="store-search-grid">
+          <a href="@chapas-url@"><img src="@assets@editorial-chapas.webp" alt="" loading="lazy"><span>Chapas para techos</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          <a href="@policarbonatos-url@"><img src="@assets@editorial-policarbonato.webp" alt="" loading="lazy"><span>Policarbonatos</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+          <a href="@aislantes-url@"><img src="@assets@categorias/aislantes.webp" alt="" loading="lazy"><span>Aislantes</span><svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>

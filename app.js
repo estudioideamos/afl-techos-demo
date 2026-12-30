@@ -62,6 +62,12 @@ try {
 const norm = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
 function renderCatalog() {
+  const searchHeading = document.querySelector('[data-search-query]');
+  if (searchHeading) {
+    const query = search.value.trim();
+    searchHeading.textContent = query ? `Buscaste «${query}»` : '';
+    searchHeading.hidden = !query;
+  }
   const terms = norm(search.value.trim()).split(/\s+/).filter(Boolean);
   const activePrice = priceFilters.querySelector(':checked');
   const [minimum, maximum] = priceBands[activePrice.value];
@@ -257,6 +263,11 @@ function refreshCatalog() {
 }
 
 if (products) {
+  const searchHeading = document.querySelector('[data-search-query]');
+  if (searchHeading) {
+    const query = new URLSearchParams(location.search).get('q')?.trim();
+    search.value = query;
+  }
   search.addEventListener('input', refreshCatalog);
   sort.addEventListener('change', refreshCatalog);
   priceFilters.addEventListener('change', refreshCatalog);

@@ -74,3 +74,29 @@ main .product-service-panel,
 @media (max-width: 650px) {
   main :is(.editorial-materials,.suggestions) > .section-heading::after { opacity: .55; }
 }
+
+.footer-contact-list { display: grid; margin: 0; }
+.footer-contact-list > div { padding-block: 8px; }
+.footer-contact-list > div + div { border-top: 1px solid rgb(156 197 230 / 20%); }
+.footer-contact-list dt { display: flex; align-items: center; gap: 6px; color: #a9daf2; font-size: .69rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.footer-contact-list dt svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.footer-contact-list dd { margin: 3px 0 0 21px; line-height: 1.5; overflow-wrap: anywhere; }
+.footer-contact-list dd a { display: block; width: fit-content; }
+.footer-contact-list dd a:hover, .footer-contact-list dd a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+.product-service-panel .afl-product-contact {
+  background: linear-gradient(115deg,#08643a,#08753f);
+  color: #fff;
+  font-weight: 800;
+  transition: box-shadow .18s ease;
+}
+.product-service-panel .afl-product-contact:hover {
+  background: linear-gradient(115deg,#064d2e,#096537);
+  color: #fff;
+  box-shadow: 0 5px 15px rgb(5 86 48 / 18%);
+}
+.product-service-panel .afl-product-contact:focus-visible { outline: 2px solid #08643a; outline-offset: 3px; }
+.product-service-panel .product-contact-icon { background: #25d366; color: #083824; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .product-service-panel .afl-product-contact { transition: none; }
+}

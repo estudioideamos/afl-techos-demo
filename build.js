@@ -8,6 +8,20 @@ const archiveIntros = require('./category-archive.json');
 const archivePanoramas = require('./category-panoramas.json');
 const factIcons = require('./src/product-fact-icons.json');
 const factSymbols = fs.readFileSync('src/product-fact-symbols.svg', 'utf8').trimEnd();
+const searchTemplate = fs.readFileSync('src/store-search.html', 'utf8').trim();
+
+function storefrontSearch(root) {
+  const query = term => root + 'buscar/?q=' + encodeURIComponent(term);
+  const values = {
+    logo: root + 'assets/logo.png', assets: root + 'assets/',
+    action: root + 'buscar/', hidden: '', field: 'q',
+    'chapa-query': query('Chapa acanalada'), 'policarbonato-query': query('Policarbonato'),
+    'aislante-query': query('Aislante térmico'), 'perfil-query': query('Perfil galvanizado'),
+    'chapas-url': root + categoryPath('chapas'), 'policarbonatos-url': root + categoryPath('policarbonatos'),
+    'aislantes-url': root + categoryPath('aislantes')
+  };
+  return searchTemplate.replace(/@([a-z-]+)@/g, (_, key) => escapeHtml(values[key]));
+}
 
 function renderCategorySlides(root) {
   return categorySlides.map(({ slug, image }) => {
@@ -116,11 +130,12 @@ function writePage(route, { title, description, attributes = '', current, shop =
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
     megaMenu: storeMenu(root, shop || current === 'categorias/'),
     pageAttributes: attributes,
+    storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
-    paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/'].includes(route)
+    paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}catalog-pagination.css">\n  <link rel="stylesheet" href="${root}catalog-sort.css">` : '',
     preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image">`,
     carouselAssets: route ? '' : `
@@ -167,7 +182,7 @@ function productSection(root, label, title, products, action = '') {
   </section>`;
 }
 
-function shopPage(root, category) {
+function shopPage(root, category, searchPage = false) {
   const headline = category ? categoryTitle(category) : 'Equipá tu obra.';
   const info = category ? categoryInfo[category] : null;
   const matches = catalog.filter(product => categoryMatches(product, category));
@@ -188,6 +203,9 @@ function shopPage(root, category) {
     .replace('{{cards}}', cards(matches, root))
     .replace('{{initialCount}}', matches.length === 1 ? '1 producto' : `${matches.length} productos`);
   if (!category) {
+    if (searchPage) return `<div class="wrap"><header class="search-results-head">
+      <p class="eyebrow"><span></span> Catálogo AFL</p><h1>Resultados de búsqueda</h1><p class="search-results-query" data-search-query hidden></p>
+    </header></div>${section}`;
     const intro = 'Encontrá materiales para cubiertas, estructuras y terminaciones. Compará el precio por transferencia y con tarjeta.';
     return `<div class="wrap">${heading('Tienda AFL', headline, intro, '', 'shop-page-heading')}</div>${section}`;
   }
@@ -348,6 +366,12 @@ writePage('categorias/', {
   title: 'Categorías', current: 'categorias/',
   description: 'Explorá todas las categorías y subcategorías de AFL Techos.',
   content: categoryDirectory
+});
+
+writePage('buscar/', {
+  title: 'Resultados de búsqueda', shop: true,
+  description: 'Encontrá materiales y productos en el catálogo de AFL Techos.',
+  content: root => shopPage(root, null, true)
 });
 
 for (const [key, info] of Object.entries(categoryInfo)) {
