@@ -83,19 +83,30 @@ function mobileCatalog(root, current) {
   return mobileCatalogTemplate.replace('{{mobileLogo}}', root + 'assets/logo.png').replace('{{mobileGroups}}', groups);
 }
 
-function storeMenu(root, active) {
+function storeMenu(root, active, current) {
   const other = topCategories.filter(slug =>
     !['promociones', 'sin-categoria'].includes(slug) &&
     !menuGroups.some(group => group.slugs.includes(slug))
   );
   const groups = other.length ? [...menuGroups, { title: 'Otras categorías', slugs: other }] : menuGroups;
-  const groupLinks = groups.map(group => `<div class="store-menu-group"><p>${escapeHtml(group.title)}</p><ul>${group.slugs.map(slug => `<li><a href="${root}${categoryPath(slug)}">${escapeHtml(slug === 'home-deco' ? 'Revestimientos' : categoryTitle(slug))} ${icon('chevron-right')}</a></li>`).join('')}</ul></div>`).join('');
+  const labels = {
+    'home-deco': 'Revestimientos',
+    acrilicos: 'Acrílicos',
+    'membranas-pinturas-de-chapa': 'Membranas y pinturas',
+    'accesorios-membranas': 'Accesorios para membranas',
+    'accesorios-2': 'Accesorios generales'
+  };
+  const groupLinks = groups.map(group => {
+    const links = group.slugs.map(slug => {
+      const href = categoryPath(slug);
+      return `<li><a href="${root}${href}"${current === href ? ' aria-current="page"' : ''}><span>${escapeHtml(labels[slug] || categoryTitle(slug))}</span>${icon('chevron-right')}</a></li>`;
+    }).join('');
+    return `<div class="store-menu-group"><p>${escapeHtml(group.title)}</p><ul>${links}</ul></div>`;
+  }).join('');
   const values = {
     menuCurrent: active ? ' data-active' : '',
     menuRoot: root,
     shopHref: root + 'tienda/',
-    sheetsHref: root + categoryPath('chapas'),
-    polyHref: root + categoryPath('policarbonatos'),
     categoriesHref: root + 'categorias/',
     promotionsHref: root + categoryPath('promociones'),
     menuGroups: groupLinks
@@ -155,7 +166,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     factSymbols: product ? '\n' + factSymbols : '',
     floatingWhatsApp: product ? `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}` : whatsapp,
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
-    megaMenu: storeMenu(root, shop || current === 'categorias/'),
+    megaMenu: storeMenu(root, shop || current === 'categorias/', route),
     mobileCatalog: mobileCatalog(root, route),
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),

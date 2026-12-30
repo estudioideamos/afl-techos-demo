@@ -226,25 +226,56 @@
 }
 
 @container (max-width: 247px) {
+  .product-card .payment-prices,
+  .afl-loop-prices .payment-prices {
+    gap: 7px;
+    margin-bottom: 12px;
+    background: transparent;
+  }
+
   .product-card .payment-prices > div,
-  .afl-loop-prices .payment-prices > div { padding: 8px clamp(6px, 5cqi, 11px); }
+  .afl-loop-prices .payment-prices > div {
+    padding: 10px clamp(7px, 5cqi, 12px);
+    border: 1px solid #dce8f1;
+    border-radius: 7px;
+    background: #edf5fa;
+  }
 
   .product-card .payment-prices > div + div,
   .afl-loop-prices .payment-prices > div + div {
-    border-top: 1px solid #dce8f1;
-    background: #edf4fa;
+    padding-top: 10px;
+    background: #f7fafc;
   }
 
   .product-card .payment-prices dt,
-  .afl-loop-prices dt { font-size: .69rem; }
+  .afl-loop-prices dt {
+    align-items: flex-start;
+    gap: 5px;
+    color: #294b65;
+    font-size: .69rem;
+    line-height: 1.3;
+  }
 
   .product-card .payment-prices dt > span,
   .afl-loop-prices dt > span { min-width: 0; overflow-wrap: break-word; }
 
   .product-card .payment-prices dd,
   .afl-loop-prices dd {
-    margin-top: 5px;
-    font-size: clamp(.89rem, 7cqi, 1.06rem);
+    margin-top: 8px;
+    font-size: clamp(.9rem, 7cqi, 1.1rem);
+    line-height: 1.14;
+  }
+
+  .product-card .payment-prices > div + div dd,
+  .afl-loop-prices .payment-prices > div + div dd {
+    font-size: clamp(.88rem, 6.7cqi, 1.06rem);
+  }
+
+  .product-card .payment-prices .price-from,
+  .afl-loop-prices .payment-prices .price-from {
+    margin-bottom: 4px;
+    font-size: .66rem;
+    line-height: 1.2;
   }
 }
 

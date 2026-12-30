@@ -1,24 +1,15 @@
 <details class="store-menu"{{menuCurrent}}>
   <summary>Tienda <svg aria-hidden="true"><use href="#chevron-down"/></svg></summary>
   <div class="store-menu-panel">
-    <div class="store-menu-visual">
-      <a class="store-menu-lead" href="{{shopHref}}">
-        <img src="{{menuRoot}}assets/afl-acero-plateado.webp" alt="" loading="lazy" width="1774" height="887">
-        <div>
-          <strong>Equipá tu obra.</strong>
-          <span>Ver toda la tienda <svg aria-hidden="true"><use href="#chevron-right"/></svg></span>
-        </div>
-      </a>
-      <div class="store-menu-tiles">
-        <a href="{{sheetsHref}}"><img src="{{menuRoot}}assets/editorial-chapas.webp" alt="" loading="lazy" width="384" height="512"><span>Chapas<svg aria-hidden="true"><use href="#chevron-right"/></svg></span></a>
-        <a href="{{polyHref}}"><img src="{{menuRoot}}assets/editorial-policarbonato.webp" alt="" loading="lazy" width="384" height="512"><span>Policarbonatos<svg aria-hidden="true"><use href="#chevron-right"/></svg></span></a>
-      </div>
-    </div>
+    <a class="store-menu-lead" href="{{shopHref}}">
+      <img src="{{menuRoot}}assets/editorial-chapas.webp" alt="" loading="lazy" decoding="async" width="384" height="512">
+      <span>Ver todo el catálogo <svg aria-hidden="true"><use href="#chevron-right"/></svg></span>
+    </a>
     <div class="store-menu-index">
       <div class="store-menu-groups">{{menuGroups}}</div>
       <div class="store-menu-actions">
         <a href="{{categoriesHref}}">Todas las categorías <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
-        <a href="{{promotionsHref}}">Promociones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+        <a class="store-menu-promotions" href="{{promotionsHref}}">Promociones <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
       </div>
     </div>
   </div>
