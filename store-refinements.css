@@ -57,6 +57,26 @@
   object-position: 50% 63%;
   transition: transform .34s ease;
 }
+.store-menu-lead::after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--menu-preview, none) center / cover no-repeat;
+  content: "";
+}
+.store-menu-panel:has([data-menu-category="policarbonatos"]:hover),
+.store-menu-panel:not(:has(.store-menu-group a:hover)):has([data-menu-category="policarbonatos"]:focus-visible) {
+  --menu-preview: url(assets/editorial-policarbonato.webp);
+}
+.store-menu-panel:has([data-menu-category="aislantes"]:hover),
+.store-menu-panel:not(:has(.store-menu-group a:hover)):has([data-menu-category="aislantes"]:focus-visible) {
+  --menu-preview: url(assets/categorias/aislantes.webp);
+}
+.store-menu-panel:has([data-menu-category="home-deco"]:hover),
+.store-menu-panel:not(:has(.store-menu-group a:hover)):has([data-menu-category="home-deco"]:focus-visible) {
+  --menu-preview: url(assets/editorial-revestimientos.webp);
+}
 .store-menu-lead::before {
   position: absolute;
   inset: 0;
@@ -103,10 +123,11 @@
   margin: 0 0 7px;
   padding: 5px 6px 3px;
   color: #102b43;
-  font-size: .74rem;
-  font-weight: 850;
-  line-height: 1.3;
-  letter-spacing: .035em;
+  font-family: var(--editorial);
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: .018em;
   text-transform: uppercase;
 }
 .store-menu-group p::before {
@@ -119,7 +140,7 @@
 }
 .store-menu-group ul { margin: 0; padding: 0; list-style: none; }
 @media (761px <= width <= 1080px) {
-  .store-menu-group p { min-height: 2.95em; }
+  .store-menu-group p { min-height: 2.55em; }
 }
 .store-menu-group a {
   display: flex;
