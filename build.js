@@ -130,7 +130,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=compra-2">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=cupon">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',

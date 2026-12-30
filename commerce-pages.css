@@ -164,6 +164,27 @@
 }
 .commerce-page :is(.wc-block-cart__submit-button,.wc-block-components-checkout-place-order-button,.checkout-button,.commerce-primary):hover { background: #92221f; color: #fff; }
 .commerce-page :is(.wc-block-cart__submit-button,.wc-block-components-checkout-place-order-button):disabled { opacity: .63; cursor: not-allowed; }
+.commerce-page .wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__button {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #123450;
+  border-radius: 8px;
+  background: #123450;
+  color: #fff;
+  font-weight: 850;
+}
+.commerce-page .wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__button:hover:not(:disabled) {
+  border-color: #205174;
+  background: #205174;
+  color: #fff;
+}
+.commerce-page .wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__button:disabled {
+  opacity: 1;
+  border-color: #c8d8e4;
+  background: #e6eff5;
+  color: #435e73;
+  cursor: not-allowed;
+}
 .commerce-page :is(.wc-block-components-text-input input,.woocommerce form .input-text) { border-color: #b8cedf; border-radius: 6px; }
 .commerce-page :is(a,button):focus-visible { outline: 2px solid #0873bb; outline-offset: 3px; }
 .commerce-page .wp-block-woocommerce-empty-cart-block { text-align: center; }
