@@ -106,10 +106,10 @@
 .afl-product-masthead .afl-product-context { display: inline-flex; max-width: 100%; margin: 0 0 7px; }
 .afl-product-masthead > h1,
 .woocommerce div.product .afl-product-masthead > .product_title {
-  max-width: 31ch;
+  max-width: none;
   margin: 0;
   color: #102b45;
-  font: 400 clamp(2.05rem, 4.35vw, 4.35rem)/.98 var(--editorial);
+  font: 400 clamp(2.05rem, 4vw, 3.85rem)/.98 var(--editorial);
   letter-spacing: -.01em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
