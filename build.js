@@ -131,6 +131,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=barra-carrito">` : '',
+    accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=canales">` : '',
     aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=newsletter">` : '',
