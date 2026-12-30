@@ -1163,3 +1163,30 @@ body.single-product .afl-woo .woocommerce-tabs .product-story-heading h2 {
 @media (max-width: 720px) {
   .woocommerce #reviews.woocommerce-Reviews { grid-template-columns: minmax(0,1fr); }
 }
+
+.stock-note:not([hidden]),
+.woocommerce div.product .afl-product-buy .stock.out-of-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px solid #f0c5c1;
+  border-radius: 6px;
+  background: #fff1ef;
+  color: #922821;
+  font-size: .8125rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.stock-note:not([hidden])::before,
+.woocommerce div.product .afl-product-buy .stock.out-of-stock::before {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}

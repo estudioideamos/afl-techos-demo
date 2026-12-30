@@ -141,14 +141,16 @@ function writePage(route, { title, description, attributes = '', current, shop =
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=resumen-compra">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=carrito-vacio">` : '',
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
     aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=historia">` : '',
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
-    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=faq-compartidas">` : '',
+    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion">` : '',
+    productAssets: (!route || product || shop || ['buscar/', 'favoritos/', 'carrito/'].includes(route))
+      ? `\n  <link rel="stylesheet" href="${root}product-page.css?v=lectura-precios">\n  <script src="${root}product-quantity.js" defer></script>` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
     servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css?v=contraste">` : '',
@@ -312,8 +314,8 @@ function productPage(root, product) {
       <div class="item-buy" data-variant-panel>
         ${priceBlock(product, 'item-prices')}
         ${variantPicker(product, 'product')}
-        <p class="stock-note" data-variant-stock hidden>Sin stock en la última consulta.</p>
-        ${product.inStock ? '' : '<p class="stock-note">Sin stock en la última consulta.</p>'}
+        <p class="stock-note" data-variant-stock hidden>Agotado</p>
+        ${product.inStock ? '' : '<p class="stock-note">Agotado</p>'}
         <div class="detail-quantity" data-product-quantity>
           <div class="quantity"><label for="product-qty-${product.id}">Cantidad</label><input id="product-qty-${product.id}" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required></div>
           <button type="button" class="button outline" data-add="${product.id}">Sumar a mi selección ${icon('plus')}</button>
@@ -475,7 +477,17 @@ function commercePreview(key, root, title, description) {
       </dl>
       <p>Importes de referencia. Confirmá el total, los medios de pago y las cuotas en la tienda.</p>
     </section>`;
-  const content = cart ? `<div class="cart-demo-layout">
+  const content = cart ? `<div data-cart-empty-page>
+    <section class="afl-cart-empty" aria-labelledby="afl-cart-empty-title">
+      <span class="afl-cart-empty-icon">${icon('bag')}</span>
+      <div><h2 id="afl-cart-empty-title">Tu carrito está vacío.</h2><p>Explorá la tienda y sumá los materiales que necesitás para tu obra.</p></div>
+      <a class="button afl-cart-empty-action" href="${root}tienda/">Explorar la tienda ${icon('chevron-right')}</a>
+    </section>
+    <section class="afl-cart-recommendations" aria-labelledby="afl-cart-recommendations-title">
+      <div class="section-heading"><h2 id="afl-cart-recommendations-title">Nuevo en la tienda</h2><a class="text-link" href="${root}tienda/">Ver todos los productos ${icon('chevron-right')}</a></div>
+      <div class="product-grid">${cards(featured(editorial.featured).slice(0, 4), root)}</div>
+    </section>
+  </div><div class="cart-demo-layout" data-cart-filled-page hidden>
     <div class="commerce-preview-panel"><h2>Tus materiales</h2>${basket}</div>
     <aside class="commerce-preview-panel cart-demo-summary" aria-label="Resumen del carrito">
       <h2>Totales del carrito</h2>
@@ -528,4 +540,10 @@ for (const [older, actual] of Object.entries({
       <div class="wrap live-portal"><a class="button primary" href="${root}${actual}">Ver en la tienda ${icon('chevron-right')}</a></div>`
   });
 }
+const browserProducts = catalog.map(({ id, name, slug, category, groups, price, maxPrice, variable, onSale, sku, spec, images, variations }) => ({
+  id, name, slug, category, groups, price, maxPrice, variable, onSale, sku, spec, images: images.slice(0, 1),
+  variations: variations.map(({ id, label, price, stock, query }) => ({ id, label, price, stock, query }))
+}));
+const browserCategories = Object.fromEntries(Object.entries(categoryInfo).map(([slug, { title, count }]) => [slug, { title, count }]));
+fs.writeFileSync('catalog-runtime.js', `// Generado por build.js.\nconst aflInventory = ${JSON.stringify({ products: browserProducts, categories: browserCategories })};\n`);
 console.log(`Páginas generadas: ${generatedPages} · Productos: ${catalog.length} · Categorías: ${Object.keys(categoryInfo).length}`);

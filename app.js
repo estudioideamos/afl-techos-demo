@@ -3,6 +3,8 @@ const pageCategory = document.documentElement.dataset.category;
 const products = document.querySelector('#products');
 const showMore = document.querySelector('#show-more');
 const basketPreview = document.querySelector('#basket-preview');
+const cartEmpty = document.querySelector('[data-cart-empty-page]');
+const cartFilled = document.querySelector('[data-cart-filled-page]');
 const basketPaymentTotals = document.querySelector('#basket-payment-totals');
 const search = document.querySelector('#search-input');
 const results = document.querySelector('#results');
@@ -125,7 +127,7 @@ function showDetail(product) {
         ${product.spec ? `<p class="spec">${escapeHtml(product.spec)}</p>` : ''}
         ${variantPicker(product)}
         ${priceBlock(product)}
-        <p class="stock-note" data-variant-stock hidden>Sin stock en la última consulta.</p>
+        <p class="stock-note" data-variant-stock hidden>Agotado</p>
         <p class="payment-note">Precios de referencia. Confirmá el importe y las cuotas en AFL.</p>
         <div class="detail-quantity" data-product-quantity>
           <label>Cantidad <input id="detail-quantity" type="number" required min="1" max="999" step="1" value="1" inputmode="numeric"></label>
@@ -170,6 +172,10 @@ function renderSelection(focusedQuantity) {
     </article>`).join('');
 
   if (basketPreview) {
+    if (cartEmpty && cartFilled) {
+      cartEmpty.hidden = selectedProducts.length > 0;
+      cartFilled.hidden = selectedProducts.length === 0;
+    }
     basketPreview.innerHTML = selectedProducts.map(({ key, product, option }) => `<article>
       <img src="${getProductImage(product, root)}" alt="">
       <div><a href="${root}${productPath(product)}${option ? `?variante=${option.id}` : ''}">${escapeHtml(product.name)}</a>

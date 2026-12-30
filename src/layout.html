@@ -13,29 +13,29 @@
 {{preload}}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://ideamosestudio.github.io" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{root}}styles.css?v=espaciado">
   <link rel="stylesheet" href="{{root}}editorial.css?v=fondos">{{carouselAssets}}
   <link rel="stylesheet" href="{{root}}product-cards.css?v=lectura-precios">
   <link rel="stylesheet" href="{{root}}store-refinements.css?v=redes">
-  <link rel="stylesheet" href="{{root}}product-page.css?v=lectura-precios">{{directoryAssets}}{{archiveAssets}}{{paginationAssets}}
+  {{productAssets}}{{directoryAssets}}{{archiveAssets}}{{paginationAssets}}
   <link rel="stylesheet" href="{{root}}cart-drawer.css">
-  <link rel="stylesheet" href="{{root}}light-surfaces.css?v=secciones">{{commerceAssets}}{{accountAssets}}
+  <link rel="stylesheet" href="{{root}}light-surfaces.css?v=acciones-hero">{{commerceAssets}}{{accountAssets}}
   <link rel="stylesheet" href="{{root}}store-search.css?v=compacto">{{interiorAssets}}{{contactAssets}}{{aboutAssets}}{{professionalsAssets}}{{faqAssets}}{{servicesAssets}}{{newsletterAssets}}
   <script src="{{root}}store-search.js" defer></script>
   <script src="{{root}}variant-select.js?v=orden" defer></script>
-  <script src="{{root}}product-quantity.js" defer></script>
   <script src="{{root}}footer-glow.js?v=footer" defer></script>
   <link rel="stylesheet" href="{{root}}assets/lenis/lenis.css">
   <link rel="stylesheet" href="{{root}}carousel-drag.css">
   <script src="{{root}}assets/lenis/lenis.min.js" defer></script>
   <script src="{{root}}site-scroll.js" defer></script>
   <script src="{{root}}carousel-drag.js" defer></script>
-  <script src="{{root}}inventory.js?v=full" defer></script>
+  <script src="{{root}}catalog-runtime.js" defer></script>
   <script src="{{root}}product-media.js" defer></script>
   <script src="{{root}}product-resolutions.js" defer></script>
   <script src="{{root}}catalog.js?v=medios-pago" defer></script>
-  <script src="{{root}}app.js?v=busqueda-catalogo" defer></script>
+  <script src="{{root}}app.js?v=carrito-vacio" defer></script>
   <script src="{{root}}cart-drawer.js" defer></script>
   <script src="{{root}}editorial.js?v=guia" defer></script>
 </head>
@@ -144,7 +144,7 @@
           </dl>
         </section>
       </div>
-      <div class="footer-bottom"><span>&copy; <span data-copyright-year>{{copyrightYear}}</span> AFL Techos</span><a href="https://afltechos.com.ar/?page_id=4452">Privacidad</a><a class="footer-credit" href="https://ideamos.com.ar/" aria-label="Diseño y desarrollo web por Ideamos"><span>Forjado en digital por</span><img src="{{root}}assets/ideamos-light.webp" alt="" width="870" height="213" loading="lazy"><svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
+      <div class="footer-bottom"><span>&copy; <span data-copyright-year>{{copyrightYear}}</span> AFL Techos</span><a class="footer-credit" href="https://ideamos.com.ar/" aria-label="Diseño y desarrollo web por Ideamos"><span>Forjado en digital por</span><img src="{{root}}assets/ideamos-light.webp" alt="" width="870" height="213" loading="lazy"><svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
   </footer>
   <a class="floating-whatsapp" href="{{floatingWhatsApp}}" aria-label="Consultá a AFL Techos por WhatsApp">

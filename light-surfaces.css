@@ -63,7 +63,7 @@ main .product-service-panel,
 .campaign-hero.impact-hero .hero-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(100%, 344px);
+  width: min(100%, 370px);
   gap: clamp(7px, 1.2vw, 14px);
   align-items: stretch;
 }
@@ -78,11 +78,15 @@ main .product-service-panel,
   font-size: clamp(.72rem, 1.05vw, .85rem);
   line-height: 1.25;
   text-align: center;
+  white-space: nowrap;
 }
 .campaign-hero.impact-hero .hero-actions > a svg {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
+}
+@media (max-width: 355px) {
+  .campaign-hero.impact-hero .hero-actions { grid-template-columns: minmax(0, 1fr); max-width: 215px; }
 }
 
 .editorial-footer .footer-inner {
