@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="../product-page.css?v=ficha">
   <link rel="stylesheet" href="../cart-drawer.css">
   <link rel="stylesheet" href="../light-surfaces.css?v=pie">
-  <link rel="stylesheet" href="../commerce-pages.css?v=totales">
+  <link rel="stylesheet" href="../commerce-pages.css?v=compra">
   <link rel="stylesheet" href="../store-search.css?v=compacto">
   <link rel="stylesheet" href="../interior-heroes.css">
   <script src="../store-search.js" defer></script>
@@ -120,7 +120,7 @@
     </div>
   </header>
   <main id="contenido">
-<div class="commerce-page">
+<div class="commerce-page commerce-page--checkout">
     <header class="interior-hero interior-hero--compact">
     <img class="interior-hero-image" src="../assets/portadas/checkout.webp" alt="" fetchpriority="high" decoding="async">
 
@@ -132,13 +132,16 @@
   </header>
     <div class="wrap">
       <nav class="commerce-steps" aria-label="Pasos de compra">
-        <a href="../carrito/">Carrito</a>
-        <svg aria-hidden="true"><use href="#chevron-right"/></svg><span aria-current="step">Finalizar compra</span></nav>
-    <section class="commerce-body"><div class="commerce-preview-panel"><div class="commerce-preview-actions">
+        <a href="../carrito/"><svg aria-hidden="true"><use href="#bag"/></svg> Carrito</a>
+        <svg aria-hidden="true"><use href="#chevron-right"/></svg><span aria-current="step"><svg aria-hidden="true"><use href="#card"/></svg> Finalizar compra</span></nav>
+    <section class="commerce-body"><div class="cart-demo-layout">
+    <div class="commerce-preview-panel"><h2>Completá tu compra en AFL</h2><p>Ingresá a la tienda para completar tus datos, coordinar la entrega y elegir el medio de pago.</p><div class="commerce-preview-actions">
     <a class="button primary commerce-primary" href="https://afltechos.com.ar/checkout/">Ir al checkout de AFL <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
 
 
-  </div></div></section>
+  </div></div>
+    <aside class="commerce-preview-panel cart-demo-summary" aria-label="Materiales de referencia"><h2>Tu selección</h2><div id="basket-preview" class="basket-preview"></div></aside>
+  </div></section>
   </div></div>
   </main>
   <footer class="footer editorial-footer">

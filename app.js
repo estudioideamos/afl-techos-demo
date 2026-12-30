@@ -176,9 +176,11 @@ function renderSelection(focusedQuantity) {
       <span>Cantidad ${selection[key]}</span></div>
       <strong>${Number.isFinite(product.price) ? priceLabel({ price: product.price * selection[key] }) : 'Consultar'}</strong>
     </article>`).join('') || '<p>Todavía no sumaste materiales a tu selección.</p>';
-    basketPaymentTotals.hidden = !priced.length || priced.length !== selectedProducts.length;
-    basketPaymentTotals.querySelector('[data-transfer-total]').textContent = priceLabel({ price: subtotal / 100 });
-    basketPaymentTotals.querySelector('[data-card-total]').textContent = priceLabel({ price: subtotal / 100 }, 'card');
+    if (basketPaymentTotals) {
+      basketPaymentTotals.hidden = !priced.length || priced.length !== selectedProducts.length;
+      basketPaymentTotals.querySelector('[data-transfer-total]').textContent = priceLabel({ price: subtotal / 100 });
+      basketPaymentTotals.querySelector('[data-card-total]').textContent = priceLabel({ price: subtotal / 100 }, 'card');
+    }
   }
   if (focusedQuantity) {
     const nextFocus = selectionItems.querySelector(focusedQuantity) ||
