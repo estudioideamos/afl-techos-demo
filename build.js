@@ -254,10 +254,9 @@ function productPage(root, product) {
       <div class="item-title-row"><h1 id="item-title">${name}</h1><button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button></div>
       ${product.sku ? `<p class="item-spec">SKU ${escapeHtml(product.sku)}</p>` : ''}
       <div class="item-buy" data-variant-panel>
-        ${variantPicker(product, 'product')}
         ${priceBlock(product, 'item-prices')}
+        ${variantPicker(product, 'product')}
         <p class="stock-note" data-variant-stock hidden>Sin stock en la última consulta.</p>
-        <p class="payment-note">Importes de referencia. El precio con tarjeta incluye el 10% observado en el checkout de Mercado Pago. Confirmá el valor y las cuotas al comprar.</p>
         ${product.inStock ? '' : '<p class="stock-note">Sin stock en la última consulta.</p>'}
         <div class="detail-quantity" data-product-quantity>
           <div class="quantity"><label for="product-qty-${product.id}">Cantidad</label><input id="product-qty-${product.id}" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required></div>
@@ -265,12 +264,15 @@ function productPage(root, product) {
         </div>
         <p class="detail-feedback" role="status"></p>
         <a class="button primary item-checkout" data-option-link href="${official}">${product.variable ? 'Elegir variante y comprar en AFL' : 'Ver en la tienda oficial'} ${icon('chevron-right')}</a>
-        <a class="text-link" href="${whats}">Consultar por WhatsApp ${icon('chevron-right')}</a>
+        <p class="payment-note">Importes de referencia. Confirmá el valor final y las cuotas en la tienda oficial.</p>
       </div>
-      <dl class="item-delivery">
-        <div><dt>${icon('truck')} Entrega</dt><dd>Coordiná el envío a obra o el retiro en Victoria.</dd></div>
-        <div><dt>${icon('card')} Financiación</dt><dd>Consultá las cuotas vigentes en la tienda oficial.</dd></div>
-      </dl>
+      <section class="product-service-panel" aria-label="Asesoramiento y entrega">
+        <a class="afl-product-contact" href="${whats}"><span class="product-contact-icon">${icon('whatsapp-mark')}</span><span>Consultá por WhatsApp</span>${icon('chevron-right')}</a>
+        <dl class="item-delivery">
+          <div><dt>${icon('truck')} Envío a obra</dt><dd>Consultá el costo y coordiná la entrega.</dd></div>
+          <div><dt>${icon('pin')} Retiro</dt><dd>Retirá tu pedido en el local de Victoria.</dd></div>
+        </dl>
+      </section>
     </div>
   </section>
   <section class="section wrap item-content item-editorial">${descriptionChapter(product)}
