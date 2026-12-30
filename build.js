@@ -141,7 +141,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=barra-carrito">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=resumen-compra">` : '',
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
@@ -460,18 +460,19 @@ function commercePreview(key, root, title, description) {
     ${cart ? `<a class="text-link" href="${root}checkout/">Finalizar compra</a>` : ''}
   </div>`;
   const basket = '<div id="basket-preview" class="basket-preview"></div>';
+  const comparePayments = `<section class="afl-cart-payment-comparison" id="basket-payment-totals" aria-label="Comparación de medios de pago" hidden>
+      <h3>Totales según cómo pagues</h3>
+      <dl aria-live="polite">
+        <div><dt>Transferencia o depósito</dt><dd data-transfer-total></dd></div>
+        <div><dt>Tarjeta vía Mercado Pago</dt><dd data-card-total></dd></div>
+      </dl>
+      <p>Importes de referencia. Confirmá el total, los medios de pago y las cuotas en la tienda.</p>
+    </section>`;
   const content = cart ? `<div class="cart-demo-layout">
     <div class="commerce-preview-panel"><h2>Tus materiales</h2>${basket}</div>
     <aside class="commerce-preview-panel cart-demo-summary" aria-label="Resumen del carrito">
       <h2>Totales del carrito</h2>
-      <section class="afl-cart-payment-comparison" id="basket-payment-totals" aria-label="Comparación de medios de pago" hidden>
-        <h3>Totales según cómo pagues</h3>
-        <dl aria-live="polite">
-          <div><dt>Transferencia o depósito</dt><dd data-transfer-total></dd></div>
-          <div><dt>Tarjeta vía Mercado Pago</dt><dd data-card-total></dd></div>
-        </dl>
-        <p>Importes de referencia. Confirmá los precios, el envío y las cuotas en la tienda oficial.</p>
-      </section>
+      ${comparePayments}
       ${actions}
     </aside>
   </div>` : account ? `<div class="commerce-preview-panel">
@@ -479,7 +480,7 @@ function commercePreview(key, root, title, description) {
     ${actions}
   </div>` : `<div class="cart-demo-layout">
     <div class="commerce-preview-panel"><h2>Completá tu compra en AFL</h2><p>Ingresá a la tienda para completar tus datos, coordinar la entrega y elegir el medio de pago.</p>${actions}</div>
-    <aside class="commerce-preview-panel cart-demo-summary" aria-label="Materiales de referencia"><h2>Tu selección</h2>${basket}</aside>
+    <aside class="commerce-preview-panel cart-demo-summary" aria-label="Materiales de referencia"><h2>Resumen del pedido</h2>${basket}${comparePayments}</aside>
   </div>`;
   return `<div class="commerce-page commerce-page--${account ? 'account' : cart ? 'cart' : 'checkout'}">
     ${heading('Tienda AFL', title, description, account ? 'cuenta' : key, { variant: 'compact' })}

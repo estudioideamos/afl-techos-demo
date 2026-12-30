@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="../product-page.css?v=ficha-editorial">
   <link rel="stylesheet" href="../cart-drawer.css">
   <link rel="stylesheet" href="../light-surfaces.css?v=whatsapp-2">
-  <link rel="stylesheet" href="../commerce-pages.css?v=barra-carrito">
+  <link rel="stylesheet" href="../commerce-pages.css?v=resumen-compra">
   <link rel="stylesheet" href="../store-search.css?v=compacto">
   <link rel="stylesheet" href="../interior-heroes.css?v=ficha-editorial">
   <script src="../store-search.js" defer></script>
@@ -139,7 +139,14 @@
 
 
   </div></div>
-    <aside class="commerce-preview-panel cart-demo-summary" aria-label="Materiales de referencia"><h2>Tu selección</h2><div id="basket-preview" class="basket-preview"></div></aside>
+    <aside class="commerce-preview-panel cart-demo-summary" aria-label="Materiales de referencia"><h2>Resumen del pedido</h2><div id="basket-preview" class="basket-preview"></div><section class="afl-cart-payment-comparison" id="basket-payment-totals" aria-label="Comparación de medios de pago" hidden>
+      <h3>Totales según cómo pagues</h3>
+      <dl aria-live="polite">
+        <div><dt>Transferencia o depósito</dt><dd data-transfer-total></dd></div>
+        <div><dt>Tarjeta vía Mercado Pago</dt><dd data-card-total></dd></div>
+      </dl>
+      <p>Importes de referencia. Confirmá el total, los medios de pago y las cuotas en la tienda.</p>
+    </section></aside>
   </div></section>
   </div></div>
   </main>

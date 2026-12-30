@@ -286,7 +286,10 @@
 .commerce-page .commerce-body { padding-top: clamp(16px, 2.3vw, 29px); }
 
 /* Checkout */
-.commerce-page--checkout .wc-block-checkout.wc-block-components-sidebar-layout { align-items: start; }
+.commerce-page--checkout .wc-block-checkout.wc-block-components-sidebar-layout {
+  align-items: start;
+  column-gap: clamp(18px, 2.4vw, 32px);
+}
 .commerce-page--checkout .wc-block-checkout__main {
   padding: 0;
   border: 0;
@@ -297,26 +300,32 @@
 .commerce-page--checkout .wc-block-checkout__sidebar {
   min-width: 0;
   padding: 0;
-  border-color: #cbdce9;
+  border-color: #c6d9e8;
   overflow: hidden;
-  background: #f5f9fc;
+  background: #fff;
+  box-shadow: 0 14px 35px rgb(17 49 75 / 8%);
 }
 .commerce-page--checkout .wc-block-components-sidebar-layout:not(.is-small):not(.is-mobile) > .wc-block-checkout__sidebar {
-  flex: 0 0 clamp(320px, 36%, 475px);
+  flex: 0 0 clamp(320px, 38%, 480px);
   width: auto;
 }
 .commerce-page--checkout .wc-block-checkout__main .wc-block-components-checkout-step {
   min-width: 0;
-  margin: 0 0 13px;
-  padding: clamp(13px, 2.4vw, 26px);
+  margin: 0 0 16px;
+  padding: clamp(15px, 2.4vw, 29px);
   border: 1px solid #d5e4ee;
   border-radius: 13px;
-  background: radial-gradient(ellipse at 100% 0%, #eef5fa, transparent 58%), #fff;
-  box-shadow: 0 6px 16px rgb(14 55 82 / 4%);
+  background: linear-gradient(148deg, #f4f8fb, #fff 46%);
+  box-shadow: 0 9px 24px rgb(14 55 82 / 5%);
 }
-.commerce-page--checkout .wc-block-components-checkout-step__heading { margin: 0 0 12px; }
+.commerce-page--checkout .wc-block-components-checkout-step__heading {
+  margin: 0 0 15px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--commerce-line);
+}
 .commerce-page--checkout .wc-block-components-checkout-step__title {
-  font-size: clamp(1.5rem, 2.8vw, 2.55rem);
+  font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+  font-style: italic;
   line-height: 1.06;
   overflow-wrap: anywhere;
 }
@@ -330,12 +339,19 @@
   background: #fff;
 }
 .commerce-page--checkout .wc-block-components-text-input input:focus { border-color: #2e6a96; box-shadow: 0 0 0 2px rgb(46 106 150 / 16%); }
+.commerce-page--checkout :is(.wc-block-components-radio-control-accordion-option,.wc-block-components-radio-control__option) { border-radius: 8px; }
+.commerce-page--checkout .wc-block-components-radio-control-accordion-option--checked-option-highlighted { background: #edf5fa; }
+.commerce-page--checkout .wc-block-checkout__payment-method :is(.wc-block-components-radio-control__label,.wc-block-components-radio-control__secondary-label) {
+  color: var(--commerce-ink);
+  font-weight: 750;
+}
 .commerce-page--checkout .wc-block-checkout__actions {
   padding: clamp(13px, 2vw, 22px);
   border: 1px solid #d5e4ee;
   border-radius: 12px;
-  background: #f4f8fb;
+  background: linear-gradient(115deg, #f4f8fb, #eaf3f9);
 }
+.commerce-page--checkout .wc-block-components-checkout-place-order-button { min-height: 50px; }
 .commerce-page--checkout .wp-block-woocommerce-checkout-order-summary-block {
   margin: 0;
   border: 0;
@@ -343,21 +359,21 @@
 }
 .commerce-page--checkout .wc-block-components-checkout-order-summary__title {
   margin: 0;
-  padding: 16px clamp(14px, 2.1vw, 24px);
+  padding: clamp(14px, 1.8vw, 24px) clamp(15px, 2.1vw, 24px);
   color: #fff;
-  background: linear-gradient(110deg,#0d263c,#1a4262);
+  background:
+    linear-gradient(108deg, #0d263c 33%, #1a426299),
+    repeating-linear-gradient(130deg, #193953 0 21px, #32536e 21px 22px);
 }
 .commerce-page--checkout .wc-block-components-checkout-order-summary__title :is(svg, button, span) { color: inherit; }
-.commerce-page--checkout .wc-block-components-checkout-order-summary__title-text {
-  font-family: var(--editorial);
-  font-weight: 400;
-  font-size: clamp(1.45rem, 2.5vw, 2.25rem);
-  line-height: .98;
+.commerce-page--checkout .wp-block-woocommerce-checkout-order-summary-block .wc-block-components-checkout-order-summary__title .wc-block-components-checkout-order-summary__title-text {
+  font: italic 400 clamp(1.65rem, 3.25vw, 2.95rem)/1.02 var(--editorial);
   text-transform: uppercase;
+  text-wrap: balance;
 }
 .commerce-page--checkout .wc-block-components-order-summary-item {
   display: grid;
-  grid-template-columns: minmax(45px, 58px) minmax(0, 1fr);
+  grid-template-columns: minmax(44px, 60px) minmax(0, 1fr);
   align-items: start;
   gap: 2px clamp(9px, 1.5vw, 15px);
   padding-block: 12px;
@@ -384,7 +400,7 @@
 }
 .commerce-page--checkout .wc-block-components-order-summary-item__description .wc-block-components-product-name {
   margin: 0 0 3px;
-  font-size: .88rem;
+  font-size: clamp(.88rem, 1.1vw, 1rem);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -393,13 +409,39 @@
   grid-column: 2;
   width: auto;
   padding: 0;
-  justify-self: start;
-  text-align: left;
+  justify-self: end;
+  text-align: end;
   color: #102c45;
   font-weight: 850;
 }
 .commerce-page--checkout .wc-block-components-order-summary-item__description .wc-block-cart-item__prices { font-size: .73rem; color: #4a647a; }
-.commerce-page--checkout .wc-block-components-totals-footer-item { color: #102c45; font-weight: 850; background: #e8f2f9; }
+.commerce-page--checkout .wc-block-checkout__sidebar .wc-block-components-totals-item {
+  color: #264762;
+  font-size: .89rem;
+}
+.commerce-page--checkout .wc-block-checkout__sidebar .wc-block-components-totals-footer-item {
+  padding-block: 13px;
+  color: #102c45;
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  font-weight: 850;
+  background: #eaf3fa;
+}
+.commerce-page--checkout .afl-cart-payment-comparison {
+  padding: clamp(15px, 2vw, 22px);
+  background: #f4f8fb;
+}
+.commerce-page--checkout .afl-cart-payment-comparison h3 { color: #294963; font-size: .79rem; }
+.commerce-page--checkout .afl-cart-payment-comparison dl { gap: 8px; }
+.commerce-page--checkout .afl-cart-payment-comparison dl > div { padding: 11px 13px; }
+.commerce-page--checkout .afl-cart-payment-comparison dd small {
+  display: block;
+  margin-top: 6px;
+  color: #48657b;
+  font-size: .72rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.commerce-page--checkout .afl-cart-payment-comparison p { font-size: .78rem; }
 
 /* Cart */
 .commerce-page--cart .wc-block-cart__main {
