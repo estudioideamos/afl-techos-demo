@@ -226,6 +226,9 @@ function shopPage(root, category, searchPage = false) {
     return `<a href="${root}${href}"${(category || null) === key ? ' aria-current="page"' : ''}><span>${escapeHtml(label)}</span><span class="category-count" aria-hidden="true">${count}</span></a>`;
   }).join('');
   const section = sections.catalog.replace('{{shopHeading}}', '<div><h2 id="catalog-title">Productos</h2></div>')
+    .replace('{{catalogSearch}}', category || searchPage
+      ? `<label class="search-field">${icon('search')}<input type="search" id="search-input" placeholder="Buscar por material o medida…" aria-label="Buscar productos"></label>`
+      : '')
     .replace('{{categoryLinks}}', categoryLinks)
     .replace('{{cards}}', cards(matches, root))
     .replace('{{initialCount}}', matches.length === 1 ? '1 producto' : `${matches.length} productos`);
