@@ -51,61 +51,7 @@
   text-transform: uppercase;
 }
 .afl-about-figures dt { color: #c5dfed; font-size: clamp(.76rem, 1.2vw, 1rem); }
-.afl-about-newsletter {
-  padding-block: clamp(28px, 4vw, 54px);
-  background: linear-gradient(150deg, #f4f8fc, #e8f1f7);
-  border-top: 1px solid #d6e3ee;
-  color: #0e263e;
-}
-.afl-about-newsletter-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 22px clamp(24px, 5vw, 72px);
-  padding-block: clamp(27px, 4vw, 52px);
-  padding-inline: clamp(20px, 4vw, 56px);
-  border: 1px solid #cfdeeb;
-  border-radius: 12px;
-  background:
-    linear-gradient(90deg, #fff 30%, rgba(255, 255, 255, .44)),
-    repeating-linear-gradient(130deg, transparent 0 18px, #dbe8f1 18px 19px),
-    #edf5fa;
-}
-.afl-about-newsletter h2 {
-  margin: 0;
-  font: italic 400 clamp(2.4rem, 4.5vw, 4.75rem)/.96 var(--editorial);
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.afl-about-newsletter h2::before {
-  display: block;
-  width: 28px;
-  height: 2px;
-  margin-bottom: 13px;
-  background: #cd2e29;
-  content: "";
-}
-.afl-about-newsletter p { margin: 10px 0 0; color: #35546d; line-height: 1.55; }
-.afl-about-newsletter-link {
-  display: inline-flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  min-height: 48px;
-  padding: 10px 15px;
-  border-radius: 7px;
-  background: #102c46;
-  color: #fff;
-  font-size: .9rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-.afl-about-newsletter-link:hover { background: #214762; color: #fff; }
-.afl-about-newsletter-link:focus-visible { outline: 2px solid #1767a5; outline-offset: 4px; }
-.afl-about-newsletter-link svg { width: 16px; height: 16px; flex: 0 0 16px; }
 @media (max-width: 720px) {
   .afl-about-story { grid-template-columns: minmax(0, 1fr); }
   .afl-about-story--vision .afl-about-photo { order: 0; }
-  .afl-about-newsletter-inner { grid-template-columns: minmax(0, 1fr); }
-  .afl-about-newsletter-link { justify-self: start; }
 }

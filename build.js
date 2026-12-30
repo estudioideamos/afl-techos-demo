@@ -145,7 +145,9 @@ function writePage(route, { title, description, attributes = '', current, shop =
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
-    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=newsletter">` : '',
+    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=historia">` : '',
+    newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
+      ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=faq-compartidas">` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
@@ -355,12 +357,13 @@ function newsletter(root) {
   return `<section class="section newsletter" aria-label="Newsletter"><div class="wrap"><div><p class="eyebrow"><span></span> Novedades de AFL</p><h2>${escapeHtml(editorial.about[16])}</h2><p>${escapeHtml(editorial.about[17])}</p></div><a class="button primary" href="https://afltechos.com.ar/nosotros/">Abrir suscripción en AFL ${icon('chevron-right')}</a></div></section>`;
 }
 
-function aboutContent(root) {
+const editorialNewsletter = fs.readFileSync('src/newsletter-editorial.html', 'utf8').trim();
+
+function aboutContent() {
   const story = fs.readFileSync('src/about-editorial.html', 'utf8').trim();
-  const subscribe = fs.readFileSync('src/about-newsletter.html', 'utf8').trim();
   return `${heading(editorial.about[0], editorial.about[1], 'Comercializadora de materiales para la construcción en Victoria, Buenos Aires.', 'nosotros')}
   ${story}
-  ${subscribe}`;
+  ${editorialNewsletter}`;
 }
 
 function servicesContent(root) {
@@ -369,7 +372,7 @@ function servicesContent(root) {
   ${fs.readFileSync('src/service-advice.html', 'utf8').trim()}
   <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
   ${[[10,11,'truck'],[12,13,'layers'],[14,15,'file'],[16,17,'pin']].map(([title,description,glyph]) => `<article><div class="service-icon">${icon(glyph)}</div><h3>${escapeHtml(copy[title])}</h3><p>${escapeHtml(copy[description])}</p></article>`).join('')}
-  </div></div></section>${frequentlyAskedQuestions()}${newsletter(root)}`;
+  </div></div></section>${frequentlyAskedQuestions()}${editorialNewsletter}`;
 }
 
 writePage('', {
