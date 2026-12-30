@@ -134,6 +134,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=canales">` : '',
     aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=newsletter">` : '',
+    professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -408,7 +409,9 @@ writePage('nosotros/', {
 writePage('profesionales/', {
   title: 'Venta a profesionales', current: 'profesionales/',
   description: 'Presupuestos de materiales para constructoras, instaladores y estudios de arquitectura.',
-  content: () => `${heading('Venta a profesionales', 'De tu plano a la obra.', 'Compartí tu cómputo o tu lista de materiales para cotizar cantidades y coordinar el despacho.', 'profesionales')}${sections.trade}${sections.services}${sections.faq}`
+  content: () => `${heading('Venta a profesionales', 'De tu plano a la obra.', 'Compartí tu cómputo o tu lista de materiales para cotizar cantidades y coordinar el despacho.', 'profesionales', {
+    action: `<a class="interior-hero-link" href="#cotizar">Preparar cotización ${icon('chevron-down')}</a>`
+  })}${fs.readFileSync('src/professionals-editorial.html', 'utf8').trim()}`
 });
 
 writePage('servicios/', {
