@@ -1,0 +1,57 @@
+.afl-about {
+  background: linear-gradient(150deg, #fff 25%, #edf4f9 100%);
+  color: #142e46;
+}
+.afl-about-story {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 6vw, 90px);
+  align-items: center;
+  padding-block: clamp(44px, 7vw, 108px);
+}
+.afl-about-copy { max-width: 55ch; }
+.afl-about-copy .eyebrow { margin: 0 0 13px; }
+.afl-about-copy h2 {
+  max-width: 15ch;
+  margin: 0 0 22px;
+  font: italic 400 clamp(2.65rem, 4.8vw, 5rem)/.96 var(--editorial);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.afl-about-copy p:not(.eyebrow) { margin: 0 0 15px; line-height: 1.65; }
+.afl-about-lead { font-size: clamp(1rem, 1.45vw, 1.25rem); font-weight: 650; }
+.afl-about-copy .text-link { margin-top: 5px; }
+.afl-about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 20px 42px -24px #162f4b80;
+}
+.afl-about-story--vision .afl-about-photo { order: -1; }
+.afl-about-figures {
+  background: linear-gradient(120deg, #0b2133, #183952 58%, #0d263b);
+  color: #fff;
+}
+.afl-about-figures dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 0;
+  padding-block: clamp(28px, 4.5vw, 66px);
+}
+.afl-about-figures dl > div { display: flex; flex-direction: column-reverse; padding-inline: clamp(10px, 3vw, 40px); }
+.afl-about-figures dl > div:first-child { padding-inline-start: 0; }
+.afl-about-figures dl > div + div { border-inline-start: 1px solid #59748a; }
+.afl-about-figures dd {
+  margin: 0 0 6px;
+  color: #fff;
+  font: italic 400 clamp(1.8rem, 5.5vw, 5.3rem)/1 var(--editorial);
+  text-transform: uppercase;
+}
+.afl-about-figures dt { color: #c5dfed; font-size: clamp(.76rem, 1.2vw, 1rem); }
+@media (max-width: 720px) {
+  .afl-about-story { grid-template-columns: minmax(0, 1fr); }
+  .afl-about-story--vision .afl-about-photo { order: 0; }
+}

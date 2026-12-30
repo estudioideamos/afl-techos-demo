@@ -35,7 +35,7 @@
 .contact-main-link--whatsapp { background: #0b6140; border-color: #0b6140; color: #fff; }
 .contact-main-link--whatsapp:hover { background: #094d34; border-color: #094d34; color: #fff; }
 .contact-channel-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 8px; color: #235e89; background: #eaf3fa; }
-.contact-main-link--whatsapp .contact-channel-icon { color: #083a27; background: #6aebb0; }
+.contact-main-link--whatsapp .contact-channel-icon { color: #fff; background: #0e7750; }
 .contact-channel-icon svg { width: 21px; height: 21px; }
 .contact-main-link > svg { width: 16px; height: 16px; }
 .contact-main-link strong, .contact-main-link small { display: block; }
@@ -76,7 +76,7 @@ main .contact-editorial-form {
   cursor: pointer;
 }
 .contact-send:hover { color: #fff; background: #094d34; }
-.contact-send svg, .contact-map svg { width: 17px; height: 17px; flex: none; }
+.contact-send :is(img, svg), .contact-map svg { width: 17px; height: 17px; flex: none; }
 .contact-visit {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto;
@@ -157,10 +157,10 @@ main .contact-editorial-form {
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  color: #156448;
-  background: #deefe6;
+  color: #fff;
+  background: #126b49;
 }
-.contact-faq-help-icon svg { width: 19px; height: 19px; }
+.contact-faq-help-icon img { width: 18px; height: 18px; }
 .contact-faq-help-chevron { width: 15px; height: 15px; color: #386180; }
 .contact-faq-items { display: grid; gap: 8px; min-width: 0; }
 .contact-faq-items details {

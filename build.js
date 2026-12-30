@@ -131,8 +131,9 @@ function writePage(route, { title, description, attributes = '', current, shop =
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=cupon">` : '',
-    interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css">` : '',
-    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq">` : '',
+    interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
+    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=canales">` : '',
+    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -165,14 +166,15 @@ function writePage(route, { title, description, attributes = '', current, shop =
   generatedPages++;
 }
 
-function heading(label, title, text, key, { variant = '', action = '', extra = '' } = {}) {
-  const art = `assets/portadas/${key}.webp`;
+function heading(label, title, text, key, { variant = '', action = '', extra = '', cover = '', labelUrl = '', titleId = '' } = {}) {
+  const art = cover || `assets/portadas/${key}.webp`;
   const image = fs.existsSync(art) ? art : 'assets/afl-acero-impacto.webp';
+  const kicker = `<span></span> ${escapeHtml(label)}`;
   return `<header class="interior-hero${variant ? ` interior-hero--${variant}` : ''}">
     <img class="interior-hero-image" src="{{root}}${image}" alt="" fetchpriority="high" decoding="async">
     <div class="wrap interior-hero-copy">
-      <p class="eyebrow interior-hero-kicker"><span></span> ${escapeHtml(label)}</p>
-      <h1>${escapeHtml(title)}</h1>
+      ${labelUrl ? `<a class="eyebrow interior-hero-kicker" href="${labelUrl}">${kicker}</a>` : `<p class="eyebrow interior-hero-kicker">${kicker}</p>`}
+      <h1${titleId ? ` id="${titleId}"` : ''}>${escapeHtml(title)}</h1>
       ${text ? `<p class="interior-hero-intro">${escapeHtml(text)}</p>` : ''}${action}${extra}
     </div>
   </header>`;
@@ -271,11 +273,10 @@ function productPage(root, product) {
   const attributes = product.attributes.length ? `<section class="item-attributes"><h2>Características y opciones</h2><dl class="product-attribute-cards">${product.attributes.map(attribute =>
     `<div><dt><span class="fact-icon">${icon(factIcons[attribute.name] || 'spec-detail')}</span>${escapeHtml(attribute.name)}</dt><dd>${attribute.values.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
   const crossCategories = product.direct.map(key => `<a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))}</a>`).join('');
-  return `<header class="wrap afl-product-masthead">
-    <a class="eyebrow afl-product-context" href="${root}${categoryPath(product.category)}"><span></span> ${escapeHtml(cat)}</a>
-    <h1 id="item-title">${name}</h1>
-    <button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button>
-  </header>
+  const cover = categoryInfo[product.category] ? archivePanoramas[product.category] || categoryCover(product.category) : '';
+  return heading(cat, product.name, '', 'tienda', {
+    variant: 'product-compact', cover, labelUrl: root + categoryPath(product.category), titleId: 'item-title'
+  }) + `
   <section class="wrap item-page" id="comprar" aria-labelledby="item-title">
     <div class="item-gallery">
       <button class="item-photo" type="button" data-enlarge aria-label="Ampliar foto de ${name}"><img id="gallery-photo" src="${gallery[0]}" alt="${name}" width="660" height="550" fetchpriority="high"><span class="gallery-zoom">${icon('zoom')} Ampliar</span></button>
@@ -285,6 +286,7 @@ function productPage(root, product) {
       )).join('')}</div>` : ''}
     </div>
     <div class="item-copy">
+      <div class="item-title-row"><button class="favorite-button" type="button" data-favorite="${product.id}" aria-label="Guardar ${name} en favoritos" aria-pressed="false" title="Favoritos">${icon('heart')}</button></div>
       ${product.sku ? `<p class="item-spec">SKU ${escapeHtml(product.sku)}</p>` : ''}
       <div class="item-buy" data-variant-panel>
         ${priceBlock(product, 'item-prices')}
@@ -338,12 +340,9 @@ function newsletter(root) {
 }
 
 function aboutContent(root) {
-  const copy = editorial.about;
-  const photos = editorial.photos.nosotros;
-  return `${heading(copy[0], copy[1], 'Comercializadora de materiales para la construcción en Victoria, Buenos Aires.', 'nosotros')}
-  <section class="section wrap story-grid"><div><p class="eyebrow"><span></span> AFL Techos</p><h2>Nuestra misión.</h2></div><div><p>${escapeHtml(copy[2])}</p><p>${escapeHtml(copy[3])}</p></div></section>
-  <div class="wrap company-figures">${[[5,6],[7,8],[9,10]].map(([number,label]) => `<div><strong>${escapeHtml(copy[number])}</strong><span>${escapeHtml(copy[label])}</span></div>`).join('')}</div>
-  <section class="section wrap source-split"><img src="${assetUrl(photos[1], root)}" alt="" loading="lazy" width="600" height="440"><div><p class="eyebrow"><span></span> ${escapeHtml(copy[11])}</p><h2>${escapeHtml(copy[12])}</h2><p>${escapeHtml(copy[13])}</p><p>${escapeHtml(copy[15])}</p></div></section>
+  const story = fs.readFileSync('src/about-editorial.html', 'utf8').trim();
+  return `${heading(editorial.about[0], editorial.about[1], 'Comercializadora de materiales para la construcción en Victoria, Buenos Aires.', 'nosotros')}
+  ${story}
   ${newsletter(root)}`;
 }
 

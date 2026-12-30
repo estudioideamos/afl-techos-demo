@@ -150,6 +150,8 @@ main .product-service-panel,
 }
 
 .product-service-panel .afl-product-contact {
+  gap: 12px;
+  padding: 10px clamp(16px, 1.65vw, 23px);
   background: linear-gradient(115deg,#08643a,#08753f);
   color: #fff;
   font-weight: 800;
@@ -161,8 +163,8 @@ main .product-service-panel,
   box-shadow: 0 5px 15px rgb(5 86 48 / 18%);
 }
 .product-service-panel .afl-product-contact:focus-visible { outline: 2px solid #08643a; outline-offset: 3px; }
-.product-service-panel .product-contact-icon { background: #0e7750; border-radius: 50%; }
-.product-contact-icon img { display: block; width: 21px; height: 21px; }
+.product-service-panel .product-contact-icon { width: 37px; height: 37px; background: #0e7750; border-radius: 50%; }
+.product-contact-icon img { display: block; width: 18px; height: 18px; }
 .floating-whatsapp img { display: block; width: 25px; height: 25px; }
 @media (prefers-reduced-motion: reduce) {
   .product-service-panel .afl-product-contact { transition: none; }
