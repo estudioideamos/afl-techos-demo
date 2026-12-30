@@ -70,9 +70,14 @@
 .commerce-page--account .woocommerce-MyAccount-content .woocommerce-error::before { background: #a5302a; content: "!"; }
 .commerce-page--account .woocommerce-MyAccount-content :is(.woocommerce-info,.woocommerce-message,.woocommerce-error)::after { display: none; }
 .commerce-page--account .woocommerce-MyAccount-content :is(.woocommerce-info,.woocommerce-message) > .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   order: 1;
   justify-self: start;
   max-width: 100%;
+  line-height: 1.3;
+  text-align: center;
   text-decoration: none;
   white-space: normal;
 }
