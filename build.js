@@ -238,8 +238,8 @@ function productPage(root, product) {
   const official = officialStore + product.slug + '/';
   const whats = `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}`;
   const name = escapeHtml(product.name);
-  const attributes = product.attributes.length ? `<section class="item-attributes"><h2>Características y opciones</h2><dl>${product.attributes.map(attribute =>
-    `<div><dt>${escapeHtml(attribute.name)}</dt><dd>${attribute.values.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
+  const attributes = product.attributes.length ? `<section class="item-attributes"><h2>Características y opciones</h2><dl class="product-attribute-cards">${product.attributes.map(attribute =>
+    `<div><dt><span class="fact-icon">${icon(factIcons[attribute.name] || 'spec-detail')}</span>${escapeHtml(attribute.name)}</dt><dd>${attribute.values.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
   const crossCategories = product.direct.map(key => `<a href="${root}${categoryPath(key)}">${escapeHtml(categoryTitle(key))}</a>`).join('');
   return `<section class="wrap item-page" aria-labelledby="item-title">
     <div class="item-gallery">
