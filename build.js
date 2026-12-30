@@ -186,7 +186,8 @@ function writePage(route, { title, description, attributes = '', current, shop =
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
-    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=servicios-en-tarjetas">` : '',
+    aboutAssets: ['nosotros/', 'servicios/', 'profesionales/'].includes(route)
+      ? `\n  <link rel="stylesheet" href="${root}editorial-masthead.css">` + (route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=portada-compartida">` : '') : '',
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion-editorial">` : '',
@@ -213,8 +214,8 @@ function writePage(route, { title, description, attributes = '', current, shop =
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Chapas trapezoidales de acero en rojo, galvanizado y azul">
   <meta name="twitter:card" content="summary_large_image">`,
-    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-portada-mobile.webp" as="image" media="(max-width: 680px)">
-  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image" media="(width > 680px)">`,
+    preload: route ? '' : `  <link rel="preload" href="${root}assets/afl-acero-portada-mobile.webp" as="image" media="(max-width: 680px) and (orientation: portrait)">
+  <link rel="preload" href="${root}assets/afl-acero-plateado.webp" as="image" media="(width > 680px), (orientation: landscape)">`,
     carouselAssets: route ? '' : `
   <link rel="stylesheet" href="${root}carousel.css">
   <script src="${root}carousel.js?v=detalle" defer></script>
@@ -420,16 +421,38 @@ function newsletter(root) {
 
 const editorialNewsletter = fs.readFileSync('src/newsletter-editorial.html', 'utf8').trim();
 
-function aboutContent() {
+const editorialMastheads = require('./editorial-mastheads.json');
+
+function editorialMasthead(root, key) {
+  const {label, lines, intro, image, medium, mobile, actions} = editorialMastheads[key];
+  const links = actions.map(([destination, text, arrow], index) => {
+    const href = destination.startsWith('#') ? destination : root + destination;
+    return `<a class="afl-editorial-link afl-editorial-link--${index ? 'secondary' : 'primary'}" href="${escapeHtml(href)}">${escapeHtml(text)} ${icon('chevron-' + arrow)}</a>`;
+  }).join('');
+  return `<section class="afl-editorial-hero afl-editorial-hero--${key}" aria-labelledby="afl-editorial-hero-title">
+    <picture class="afl-editorial-hero-media">
+      <source media="(max-width: 660px) and (orientation: portrait)" srcset="${root + mobile}">
+      <img src="${root + image}" srcset="${root + medium} 960w, ${root + image} 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap afl-editorial-hero-copy">
+      <p class="eyebrow"><span></span> ${escapeHtml(label)}</p>
+      <h1 id="afl-editorial-hero-title"><span>${escapeHtml(lines[0])}</span><em>${escapeHtml(lines[1])}</em></h1>
+      <p class="afl-editorial-hero-intro">${escapeHtml(intro)}</p>
+      <div class="afl-editorial-hero-actions">${links}</div>
+    </div>
+  </section>`;
+}
+
+function aboutContent(root) {
   const story = fs.readFileSync('src/about-editorial.html', 'utf8').trim();
-  return `
+  return `${editorialMasthead(root, 'nosotros')}
   ${story}
   ${editorialNewsletter}`;
 }
 
 function servicesContent(root) {
   const copy = editorial.services;
-  return `${heading('Servicios AFL', copy[1], 'Asesoramiento, stock, presupuestos y entregas a obra.', 'servicios')}
+  return `${editorialMasthead(root, 'servicios')}
   ${fs.readFileSync('src/service-advice.html', 'utf8').trim()}
   <section class="section services afl-service-program"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="${root}contacto/">Contactar a AFL ${icon('chevron-right')}</a></div><div class="service-grid full-services">
   ${[[10,11,'truck'],[12,13,'layers'],[14,15,'file'],[16,17,'pin']].map(([title,description,glyph]) => `<article><div class="service-icon">${icon(glyph)}</div><h3>${escapeHtml(copy[title])}</h3><p>${escapeHtml(copy[description])}</p></article>`).join('')}
@@ -488,9 +511,7 @@ writePage('nosotros/', {
 writePage('profesionales/', {
   title: 'Venta a profesionales', current: 'profesionales/',
   description: 'Presupuestos de materiales para constructoras, instaladores y estudios de arquitectura.',
-  content: () => `${heading('Venta a profesionales', 'De tu plano a la obra.', 'Compartí tu cómputo o tu lista de materiales para cotizar cantidades y coordinar el despacho.', 'profesionales', {
-    action: `<a class="interior-hero-link" href="#cotizar">Preparar cotización ${icon('chevron-down')}</a>`
-  })}${fs.readFileSync('src/professionals-editorial.html', 'utf8').trim()}${frequentlyAskedQuestions(true)}`
+  content: root => `${editorialMasthead(root, 'profesionales')}${fs.readFileSync('src/professionals-editorial.html', 'utf8').trim()}${frequentlyAskedQuestions(true)}`
 });
 
 writePage('servicios/', {

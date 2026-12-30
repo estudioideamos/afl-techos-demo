@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="../light-surfaces.css?v=acero-claro">
   <link rel="stylesheet" href="../store-search.css?v=compacto">
   <link rel="stylesheet" href="../interior-heroes.css?v=ficha-editorial">
+  <link rel="stylesheet" href="../editorial-masthead.css">
   <link rel="stylesheet" href="../professionals-editorial.css?v=cotizacion-editorial">
   <link rel="stylesheet" href="../faq.css">
   <script src="../store-search.js" defer></script>
@@ -32,6 +33,7 @@
   <script src="../footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="../assets/lenis/lenis.css">
   <link rel="stylesheet" href="../carousel-drag.css">
+  <link rel="stylesheet" href="../mobile-layout.css">
   <script src="../assets/lenis/lenis.min.js" defer></script>
   <script src="../site-scroll.js" defer></script>
   <script src="../carousel-drag.js" defer></script>
@@ -118,14 +120,18 @@
     </div>
   </header>
   <main id="contenido">
-<header class="interior-hero">
-    <img class="interior-hero-image" src="../assets/portadas/profesionales.webp" alt="" fetchpriority="high" decoding="async">
-    <div class="wrap interior-hero-copy">
-      <p class="eyebrow interior-hero-kicker"><span></span> Venta a profesionales</p>
-      <h1>De tu plano a la obra.</h1>
-      <p class="interior-hero-intro">Compartí tu cómputo o tu lista de materiales para cotizar cantidades y coordinar el despacho.</p><a class="interior-hero-link" href="#cotizar">Preparar cotización <svg aria-hidden="true"><use href="#chevron-down"/></svg></a>
+<section class="afl-editorial-hero afl-editorial-hero--profesionales" aria-labelledby="afl-editorial-hero-title">
+    <picture class="afl-editorial-hero-media">
+      <source media="(max-width: 660px) and (orientation: portrait)" srcset="../assets/portadas/profesionales-mobile.webp">
+      <img src="../assets/portadas/profesionales.webp" srcset="../assets/portadas/profesionales-960.webp 960w, ../assets/portadas/profesionales.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap afl-editorial-hero-copy">
+      <p class="eyebrow"><span></span> Venta a profesionales</p>
+      <h1 id="afl-editorial-hero-title"><span>De tu plano</span><em>a la obra.</em></h1>
+      <p class="afl-editorial-hero-intro">Compartí el cómputo o la lista de materiales de tu proyecto. Te ayudamos a cotizar cantidades y coordinar el despacho.</p>
+      <div class="afl-editorial-hero-actions"><a class="afl-editorial-link afl-editorial-link--primary" href="#cotizar">Preparar cotización <svg aria-hidden="true"><use href="#chevron-down"/></svg></a><a class="afl-editorial-link afl-editorial-link--secondary" href="../servicios/">Conocé los servicios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
-  </header><div class="afl-pro">
+  </section><div class="afl-pro">
   <section class="afl-pro-quote" id="cotizar" aria-labelledby="afl-pro-quote-title">
     <div class="wrap afl-pro-quote-inner">
       <div class="afl-pro-quote-copy">

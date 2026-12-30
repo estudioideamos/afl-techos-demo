@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="../light-surfaces.css?v=acero-claro">
   <link rel="stylesheet" href="../store-search.css?v=compacto">
   <link rel="stylesheet" href="../interior-heroes.css?v=ficha-editorial">
+  <link rel="stylesheet" href="../editorial-masthead.css">
   <link rel="stylesheet" href="../faq.css">
   <link rel="stylesheet" href="../service-advice.css?v=contraste">
   <link rel="stylesheet" href="../newsletter-editorial.css">
@@ -33,6 +34,7 @@
   <script src="../footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="../assets/lenis/lenis.css">
   <link rel="stylesheet" href="../carousel-drag.css">
+  <link rel="stylesheet" href="../mobile-layout.css">
   <script src="../assets/lenis/lenis.min.js" defer></script>
   <script src="../site-scroll.js" defer></script>
   <script src="../carousel-drag.js" defer></script>
@@ -119,14 +121,18 @@
     </div>
   </header>
   <main id="contenido">
-<header class="interior-hero">
-    <img class="interior-hero-image" src="../assets/portadas/servicios.webp" alt="" fetchpriority="high" decoding="async">
-    <div class="wrap interior-hero-copy">
-      <p class="eyebrow interior-hero-kicker"><span></span> Servicios AFL</p>
-      <h1>Brindamos el mejor servicio y calidad</h1>
-      <p class="interior-hero-intro">Asesoramiento, stock, presupuestos y entregas a obra.</p>
+<section class="afl-editorial-hero afl-editorial-hero--servicios" aria-labelledby="afl-editorial-hero-title">
+    <picture class="afl-editorial-hero-media">
+      <source media="(max-width: 660px) and (orientation: portrait)" srcset="../assets/portadas/servicios-mobile.webp">
+      <img src="../assets/portadas/servicios.webp" srcset="../assets/portadas/servicios-960.webp 960w, ../assets/portadas/servicios.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap afl-editorial-hero-copy">
+      <p class="eyebrow"><span></span> Servicios AFL</p>
+      <h1 id="afl-editorial-hero-title"><span>Asesoramiento</span><em>y entrega.</em></h1>
+      <p class="afl-editorial-hero-intro">Te ayudamos a elegir los materiales, preparar el presupuesto y coordinar el envío a obra o el retiro en Victoria.</p>
+      <div class="afl-editorial-hero-actions"><a class="afl-editorial-link afl-editorial-link--primary" href="#afl-advice-title">Ver asesoramiento <svg aria-hidden="true"><use href="#chevron-down"/></svg></a><a class="afl-editorial-link afl-editorial-link--secondary" href="../contacto/">Contactá a AFL <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
-  </header>
+  </section>
   <section class="afl-service-advice" aria-labelledby="afl-advice-title">
   <img class="afl-service-advice-photo" src="../assets/obra-chapas.webp" alt="" width="453" height="920" loading="lazy">
   <div class="wrap afl-service-advice-inner">

@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="../light-surfaces.css?v=acero-claro">
   <link rel="stylesheet" href="../store-search.css?v=compacto">
   <link rel="stylesheet" href="../interior-heroes.css?v=ficha-editorial">
-  <link rel="stylesheet" href="../about-editorial.css?v=servicios-en-tarjetas">
+  <link rel="stylesheet" href="../editorial-masthead.css">
+  <link rel="stylesheet" href="../about-editorial.css?v=portada-compartida">
   <link rel="stylesheet" href="../newsletter-editorial.css">
   <script src="../store-search.js" defer></script>
   <script src="../mobile-catalog.js" defer></script>
@@ -32,6 +33,7 @@
   <script src="../footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="../assets/lenis/lenis.css">
   <link rel="stylesheet" href="../carousel-drag.css">
+  <link rel="stylesheet" href="../mobile-layout.css">
   <script src="../assets/lenis/lenis.min.js" defer></script>
   <script src="../site-scroll.js" defer></script>
   <script src="../carousel-drag.js" defer></script>
@@ -118,24 +120,19 @@
     </div>
   </header>
   <main id="contenido">
-
-  <section class="afl-about-hero" aria-labelledby="afl-about-title">
-  <picture class="afl-about-hero-media">
-    <source media="(max-width: 660px)" srcset="../assets/afl-nosotros-deposito-mobile.webp">
-    <img src="../assets/afl-nosotros-deposito.webp" srcset="../assets/afl-nosotros-deposito-960.webp 960w, ../assets/afl-nosotros-deposito.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
-  </picture>
-  <div class="wrap afl-about-hero-copy">
-    <p class="eyebrow"><span></span> Sobre AFL Techos</p>
-    <h1 id="afl-about-title"><span>De Victoria</span><em>a tu obra.</em></h1>
-    <p class="afl-about-hero-intro">Chapas, perfiles y materiales para cubiertas, estructuras y terminaciones. Te asesoramos para elegir y coordinamos la entrega o el retiro.</p>
-    <div class="afl-about-hero-actions">
-      <a class="afl-about-link afl-about-link--primary" href="../servicios/">Conocé nuestros servicios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
-      <a class="afl-about-link afl-about-link--secondary" href="../tienda/">Ver catálogo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+<section class="afl-editorial-hero afl-editorial-hero--nosotros" aria-labelledby="afl-editorial-hero-title">
+    <picture class="afl-editorial-hero-media">
+      <source media="(max-width: 660px) and (orientation: portrait)" srcset="../assets/afl-nosotros-deposito-mobile.webp">
+      <img src="../assets/afl-nosotros-deposito.webp" srcset="../assets/afl-nosotros-deposito-960.webp 960w, ../assets/afl-nosotros-deposito.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap afl-editorial-hero-copy">
+      <p class="eyebrow"><span></span> Sobre AFL Techos</p>
+      <h1 id="afl-editorial-hero-title"><span>De Victoria</span><em>a tu obra.</em></h1>
+      <p class="afl-editorial-hero-intro">Chapas, perfiles y materiales para cubiertas, estructuras y terminaciones. Te asesoramos para elegir y coordinamos la entrega o el retiro.</p>
+      <div class="afl-editorial-hero-actions"><a class="afl-editorial-link afl-editorial-link--primary" href="../servicios/">Conocé nuestros servicios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a><a class="afl-editorial-link afl-editorial-link--secondary" href="../tienda/">Ver catálogo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     </div>
-  </div>
-</section>
-
-<section class="afl-about-story" aria-labelledby="afl-mision">
+  </section>
+  <section class="afl-about-story" aria-labelledby="afl-mision">
   <div class="wrap afl-about-story-inner">
     <div class="afl-about-copy">
       <p class="eyebrow"><span></span> Nuestra forma de trabajar</p>

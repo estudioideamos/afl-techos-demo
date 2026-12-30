@@ -1,0 +1,117 @@
+/* Ajustes para pantallas bajas en horizontal y portada móvil. */
+@media (orientation: portrait) and (max-width: 760px) {
+  .campaign-hero.impact-hero { min-height: clamp(465px, 127vw, 600px); }
+  .campaign-hero.impact-hero .hero-inner { padding-block: clamp(124px, 32vw, 159px) 64px; }
+}
+
+@media (orientation: landscape) and (max-width: 1100px) and (max-height: 540px) {
+  .header .afl-topline .top-inner,
+  .header .afl-topline .top-inner .afl-top-phone { min-height: 28px; }
+  .header .nav-inner { min-height: 54px; }
+  .header .nav-inner .brand img { width: 106px; }
+
+  .campaign-hero.impact-hero { display: grid; align-items: center; min-height: 0; }
+  .campaign-hero.impact-hero .hero-inner {
+    display: grid;
+    align-items: center;
+    min-height: clamp(225px, calc(100svh - 83px), 420px);
+    padding-block: clamp(13px, 4svh, 26px);
+  }
+  .campaign-hero.impact-hero .hero-copy {
+    max-width: min(64%, 510px);
+    padding: 0;
+    background: transparent;
+  }
+  .campaign-hero.impact-hero .hero-photo { object-position: 65% 47%; }
+  .campaign-hero.impact-hero::before {
+    background: linear-gradient(90deg, #071426f5 2%, #09172ae0 32%, #08152752 65%, transparent 94%);
+  }
+  .campaign-hero.impact-hero .eyebrow { margin-bottom: 8px; }
+  .campaign-hero.impact-hero .eyebrow span { width: 22px; }
+  .campaign-hero.impact-hero h1 {
+    font-size: clamp(2.24rem, min(6.7vw, 14svh), 4.7rem);
+    line-height: .88;
+  }
+  .campaign-hero.impact-hero h1 em { margin: 5px 0 0 0; padding: .12em .23em .14em; }
+  .campaign-hero.impact-hero .hero-copy > p:not(.eyebrow) {
+    margin-block: 10px 12px;
+    max-width: 35ch;
+    font-size: clamp(.83rem, 1.7vw, .96rem);
+    line-height: 1.4;
+  }
+  .campaign-hero.impact-hero .hero-actions { gap: 7px; width: min(100%, 335px); }
+  .campaign-hero.impact-hero .hero-actions > :is(.primary, .hero-quote) {
+    min-height: 44px;
+    padding: 5px 7px;
+    font-size: clamp(.71rem, 1.4vw, .84rem);
+  }
+  .campaign-hero.impact-hero .hero-actions > a svg { width: 12px; height: 12px; flex-basis: 12px; }
+  .campaign-hero.impact-hero .hero-feature {
+    inset: auto 55px 13px auto;
+    min-height: 44px;
+    max-width: 33%;
+    gap: 6px;
+    padding: 5px 6px 5px 9px;
+    font-size: .78rem;
+    line-height: 1.2;
+  }
+  .campaign-hero.impact-hero .hero-feature small { font-size: .65rem; margin-top: 2px; }
+  .campaign-hero.impact-hero .hero-feature svg { width: 25px; height: 25px; padding: 5px; }
+  .hero-frame { top: 10px; gap: 3px; }
+  .hero-frame span { width: 5px; height: 19px; }
+
+  main :is(.interior-hero, .archive-hero) {
+    min-height: clamp(210px, 74svh, 320px);
+  }
+  main :is(.interior-hero--compact, .interior-hero--product-compact) {
+    min-height: clamp(140px, 55svh, 230px);
+  }
+  main :is(.interior-hero-copy, .archive-hero-copy, .afl-not-found-inner) { padding-block: clamp(17px, 5svh, 34px); }
+  main :is(.interior-hero, .archive-hero, .afl-not-found) h1 {
+    max-width: 27ch;
+    font-size: clamp(2.6rem, min(7vw, 17svh), 5rem);
+    line-height: .95;
+  }
+  main .interior-hero--product-compact h1 {
+    max-width: min(88%, 48ch);
+    font-size: clamp(1.95rem, min(4.9vw, 11svh), 3.55rem);
+    text-wrap: pretty;
+  }
+  main :is(.interior-hero-kicker, .archive-hero .eyebrow, .afl-not-found-code) { margin-bottom: 7px; }
+  main :is(.interior-hero-intro, .archive-intro, .afl-not-found-message) { margin-top: 8px; font-size: .9rem; line-height: 1.4; }
+  main :is(.interior-hero-link, .archive-hero-link) { margin-top: 12px; }
+  main .afl-editorial-hero { align-items: center; min-height: clamp(230px, 82svh, 390px); }
+  main .afl-editorial-hero-copy { padding-block: clamp(19px, 5svh, 36px); }
+  main .afl-editorial-hero-media img { object-position: center 43%; }
+  main .afl-editorial-hero::before {
+    background: linear-gradient(90deg, #081827f5, #0b1e30dc 28%, #0a1c2d38 66%, transparent);
+  }
+  main .afl-editorial-hero .eyebrow { margin-bottom: 8px; }
+  main .afl-editorial-hero h1 { font-size: clamp(3rem, min(8.3vw, 17svh), 6.3rem); }
+  main .afl-editorial-hero-intro { margin-top: 12px; font-size: .88rem; }
+  main .afl-editorial-hero-actions { margin-top: 13px; }
+
+  .afl-mobile-catalog-top { padding-block: max(5px, env(safe-area-inset-top)) 5px; }
+  .afl-mobile-catalog-body { padding-block: 13px max(14px, env(safe-area-inset-bottom)); }
+  .afl-mobile-catalog-content > h2 { margin-bottom: 13px; font-size: clamp(2.35rem, 10svh, 3.15rem); }
+  .afl-mobile-catalog-groups { gap: 13px; }
+  .afl-filter-header, .afl-filter-actions { padding-block: 8px; }
+  .afl-filter-actions { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .afl-filter-body { padding-block: 11px; }
+}
+
+@media (orientation: landscape) and (max-width: 720px) and (max-height: 540px) {
+  .campaign-hero.impact-hero .hero-feature { inset: auto 0 70px auto; }
+}
+
+@media (orientation: landscape) and (max-width: 1100px) and (max-height: 540px) and (pointer: coarse) {
+  .header .nav-inner {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 9px;
+  }
+  .header .nav-inner > #navigation { display: none; }
+  .header .nav-inner .mobile-menu { display: inline-flex; order: -1; width: 43px; min-height: 43px; }
+  .header .nav-inner .nav-tools { gap: 6px; }
+  body:has(.header .store-menu[open])::after { content: none; }
+  body:has(.header .store-menu[open]) .afl-filter-trigger[data-catalog-in-view] { visibility: visible; }
+}

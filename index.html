@@ -10,8 +10,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/afl-icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/afl-icon-192.png">
   <link rel="apple-touch-icon" href="./assets/afl-icon-180.png">
-  <link rel="preload" href="./assets/afl-acero-portada-mobile.webp" as="image" media="(max-width: 680px)">
-  <link rel="preload" href="./assets/afl-acero-plateado.webp" as="image" media="(width > 680px)">
+  <link rel="preload" href="./assets/afl-acero-portada-mobile.webp" as="image" media="(max-width: 680px) and (orientation: portrait)">
+  <link rel="preload" href="./assets/afl-acero-plateado.webp" as="image" media="(width > 680px), (orientation: landscape)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="AFL Techos">
@@ -49,6 +49,7 @@
   <script src="./footer-glow.js?v=acordeones" defer></script>
   <link rel="stylesheet" href="./assets/lenis/lenis.css">
   <link rel="stylesheet" href="./carousel-drag.css">
+  <link rel="stylesheet" href="./mobile-layout.css">
   <script src="./assets/lenis/lenis.min.js" defer></script>
   <script src="./site-scroll.js" defer></script>
   <script src="./carousel-drag.js" defer></script>
@@ -138,7 +139,7 @@
 <section class="hero campaign-hero impact-hero" aria-labelledby="hero-title">
   <div class="hero-media">
     <picture>
-      <source media="(max-width: 680px)" srcset="./assets/afl-acero-portada-mobile.webp" width="640" height="887">
+      <source media="(max-width: 680px) and (orientation: portrait)" srcset="./assets/afl-acero-portada-mobile.webp" width="640" height="887">
       <img class="hero-photo" src="./assets/afl-acero-plateado.webp" fetchpriority="high" width="1774" height="887" alt="Chapas de acero y un operario en un taller de materiales">
     </picture>
   </div>

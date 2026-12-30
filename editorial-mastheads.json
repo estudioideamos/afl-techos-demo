@@ -1,0 +1,71 @@
+{
+  "nosotros": {
+    "label": "Sobre AFL Techos",
+    "lines": [
+      "De Victoria",
+      "a tu obra."
+    ],
+    "intro": "Chapas, perfiles y materiales para cubiertas, estructuras y terminaciones. Te asesoramos para elegir y coordinamos la entrega o el retiro.",
+    "image": "assets/afl-nosotros-deposito.webp",
+    "medium": "assets/afl-nosotros-deposito-960.webp",
+    "mobile": "assets/afl-nosotros-deposito-mobile.webp",
+    "actions": [
+      [
+        "servicios/",
+        "Conocé nuestros servicios",
+        "right"
+      ],
+      [
+        "tienda/",
+        "Ver catálogo",
+        "right"
+      ]
+    ]
+  },
+  "servicios": {
+    "label": "Servicios AFL",
+    "lines": [
+      "Asesoramiento",
+      "y entrega."
+    ],
+    "intro": "Te ayudamos a elegir los materiales, preparar el presupuesto y coordinar el envío a obra o el retiro en Victoria.",
+    "image": "assets/portadas/servicios.webp",
+    "medium": "assets/portadas/servicios-960.webp",
+    "mobile": "assets/portadas/servicios-mobile.webp",
+    "actions": [
+      [
+        "#afl-advice-title",
+        "Ver asesoramiento",
+        "down"
+      ],
+      [
+        "contacto/",
+        "Contactá a AFL",
+        "right"
+      ]
+    ]
+  },
+  "profesionales": {
+    "label": "Venta a profesionales",
+    "lines": [
+      "De tu plano",
+      "a la obra."
+    ],
+    "intro": "Compartí el cómputo o la lista de materiales de tu proyecto. Te ayudamos a cotizar cantidades y coordinar el despacho.",
+    "image": "assets/portadas/profesionales.webp",
+    "medium": "assets/portadas/profesionales-960.webp",
+    "mobile": "assets/portadas/profesionales-mobile.webp",
+    "actions": [
+      [
+        "#cotizar",
+        "Preparar cotización",
+        "down"
+      ],
+      [
+        "servicios/",
+        "Conocé los servicios",
+        "right"
+      ]
+    ]
+  }
+}
