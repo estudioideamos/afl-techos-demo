@@ -138,8 +138,13 @@
   font-size: clamp(.67rem,1.05vw,.83rem);
   line-height: 1.25;
 }
+.item-buy .payment-prices dt > svg, .afl-product-buy .payment-prices dt > svg {
+  flex-basis: 16px;
+  width: 16px;
+  height: 16px;
+}
 .item-buy .payment-prices dd, .afl-product-buy .payment-prices dd {
-  margin: 6px 0 0;
+  margin: 11px 0 0;
   color: #122942;
   font-size: clamp(1.03rem,2.12vw,2rem);
   line-height: 1.13;

@@ -187,7 +187,7 @@
 .product-card .payment-prices dd,
 .afl-loop-prices dd {
   font-size: clamp(.88rem, 6cqi, 1.18rem);
-  margin: 4px 0 0;
+  margin: 9px 0 0;
   font-weight: 850;
   line-height: 1.17;
   font-variant-numeric: tabular-nums;
