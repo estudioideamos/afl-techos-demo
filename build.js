@@ -99,7 +99,7 @@ function storeMenu(root, active, current) {
   const groupLinks = groups.map(group => {
     const links = group.slugs.map(slug => {
       const href = categoryPath(slug);
-      return `<li><a href="${root}${href}" data-menu-category="${escapeHtml(slug)}"${current === href ? ' aria-current="page"' : ''}><span>${escapeHtml(labels[slug] || categoryTitle(slug))}</span>${icon('chevron-right')}</a></li>`;
+      return `<li><a href="${root}${href}" data-menu-image="${escapeHtml(root + categoryCover(slug))}"${current === href ? ' aria-current="page"' : ''}><span>${escapeHtml(labels[slug] || categoryTitle(slug))}</span>${icon('chevron-right')}</a></li>`;
     }).join('');
     return `<div class="store-menu-group"><p>${escapeHtml(group.title)}</p><ul>${links}</ul></div>`;
   }).join('');
@@ -109,6 +109,7 @@ function storeMenu(root, active, current) {
     shopHref: root + 'tienda/',
     categoriesHref: root + 'categorias/',
     promotionsHref: root + categoryPath('promociones'),
+    promotionsImage: escapeHtml(root + categoryCover('promociones')),
     menuGroups: groupLinks
   };
   return menuTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
