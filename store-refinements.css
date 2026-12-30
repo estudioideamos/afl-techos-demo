@@ -62,9 +62,27 @@
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: var(--menu-preview, none) center / cover no-repeat;
+  background: var(--menu-preview, none) var(--menu-position, center) / cover no-repeat;
   content: "";
 }
+.store-menu-panel[data-menu-preview="chapas"] { --menu-position: 50% 63%; }
+.store-menu-panel[data-menu-preview="chapas-lisas"] { --menu-position: 50% 25%; }
+.store-menu-panel[data-menu-preview="policarbonatos"] { --menu-position: 50% 60%; }
+.store-menu-panel[data-menu-preview="aislantes"] { --menu-position: 50% 59%; }
+.store-menu-panel[data-menu-preview="zingueria-2"] { --menu-position: 50% 33%; }
+.store-menu-panel[data-menu-preview="acrilicos"] { --menu-position: 54% 23%; }
+.store-menu-panel[data-menu-preview="canos-hierros"] { --menu-position: 53% 55%; }
+.store-menu-panel[data-menu-preview="perfiles"] { --menu-position: 55% 52%; }
+.store-menu-panel[data-menu-preview="construccion-en-seco"] { --menu-position: 50% 45%; }
+.store-menu-panel[data-menu-preview="maderas"] { --menu-position: 50% 47%; }
+.store-menu-panel[data-menu-preview="fijaciones"] { --menu-position: 50% 48%; }
+.store-menu-panel[data-menu-preview="home-deco"] { --menu-position: 50% 45%; }
+.store-menu-panel[data-menu-preview="pvc"] { --menu-position: 45% 26%; }
+.store-menu-panel[data-menu-preview="membranas-pinturas-de-chapa"] { --menu-position: 50% 30%; }
+.store-menu-panel[data-menu-preview="accesorios-membranas"] { --menu-position: 49% 46%; }
+.store-menu-panel[data-menu-preview="accesorios-2"] { --menu-position: 51% 28%; }
+.store-menu-panel[data-menu-preview="promociones"] { --menu-position: 50% 28%; }
+
 .store-menu-lead::before {
   position: absolute;
   inset: 0;
@@ -153,8 +171,13 @@
   color: #245679;
   transition: opacity .16s, transform .16s;
 }
-.store-menu-group a:is(:hover,:focus-visible,[aria-current=page]) { background: #edf4fa; color: #154b73; }
-.store-menu-group a:is(:hover,:focus-visible,[aria-current=page]) svg { opacity: 1; transform: translateX(2px); }
+.store-menu-group a:is(:hover,:focus-visible,[aria-current]) { background: #edf4fa; color: #154b73; }
+.store-menu-group a:is(:hover,:focus-visible,[aria-current]) svg { opacity: 1; transform: translateX(2px); }
+.store-menu-panel :is(.store-menu-group, .store-menu-actions) a[aria-current] {
+  background: #edf4fa;
+  box-shadow: inset 2px 0 #b92722;
+  font-weight: 850;
+}
 .store-menu-actions {
   display: flex;
   align-items: center;

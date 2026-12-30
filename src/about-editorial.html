@@ -1,29 +1,65 @@
-<div class="afl-about">
-  <section class="wrap afl-about-story" aria-labelledby="afl-mision">
-    <div class="afl-about-copy">
-      <p class="eyebrow"><span></span> Nuestra misión</p>
-      <h2 id="afl-mision">Materiales para construir con confianza.</h2>
-      <p class="afl-about-lead">Proveemos materiales para la construcción y acompañamos a cada cliente en la elección de los productos para su obra.</p>
-      <p>Trabajamos con una amplia variedad de artículos y ponemos el foco en la calidad de cada uno. Queremos que encuentres lo que necesitás para llevar adelante tu proyecto y cuentes con asesoramiento durante la compra.</p>
-      <a class="button afl-about-action" href="{{root}}servicios/">Conocé nuestros servicios <span aria-hidden="true"><svg><use href="#chevron-right"/></svg></span></a>
+<section class="afl-about-hero" aria-labelledby="afl-about-title">
+  <picture class="afl-about-hero-media">
+    <source media="(max-width: 660px)" srcset="{{root}}assets/afl-nosotros-deposito-mobile.webp">
+    <img src="{{root}}assets/afl-nosotros-deposito.webp" srcset="{{root}}assets/afl-nosotros-deposito-960.webp 960w, {{root}}assets/afl-nosotros-deposito.webp 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap afl-about-hero-copy">
+    <p class="eyebrow"><span></span> Sobre AFL Techos</p>
+    <h1 id="afl-about-title"><span>De Victoria</span><em>a tu obra.</em></h1>
+    <p class="afl-about-hero-intro">Chapas, perfiles y materiales para cubiertas, estructuras y terminaciones. Te asesoramos para elegir y coordinamos la entrega o el retiro.</p>
+    <div class="afl-about-hero-actions">
+      <a class="afl-about-link afl-about-link--primary" href="{{root}}servicios/">Conocé nuestros servicios <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
+      <a class="afl-about-link afl-about-link--secondary" href="{{root}}tienda/">Ver catálogo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
     </div>
-    <img class="afl-about-photo" src="{{root}}assets/afl-medicion-chapa.webp" alt="Un operario mide una chapa acanalada con una cinta métrica" loading="lazy" width="1110" height="833">
-  </section>
-  <section class="afl-about-figures" aria-label="AFL Techos en cifras">
-    <dl class="wrap">
-      <div><dt>Años de experiencia</dt><dd>12</dd></div>
-      <div><dt>Clientes</dt><dd>20 mil</dd></div>
-      <div><dt>Satisfacción garantizada</dt><dd>100%</dd></div>
-    </dl>
-  </section>
-  <section class="wrap afl-about-story afl-about-story--vision" aria-labelledby="afl-vision">
+  </div>
+</section>
+
+<section class="afl-about-story" aria-labelledby="afl-mision">
+  <div class="wrap afl-about-story-inner">
     <div class="afl-about-copy">
-      <p class="eyebrow"><span></span> Nuestra visión</p>
-      <h2 id="afl-vision">Calidad en cada etapa.</h2>
-      <p class="afl-about-lead">Buscamos ser un referente en materiales para la construcción por la calidad de nuestros productos, la rapidez de atención y el precio.</p>
-      <p>Nuestros equipos de planificación, desarrollo y control de calidad trabajan para que el catálogo responda a las necesidades de quienes construyen.</p>
-      <a class="button afl-about-action" href="{{root}}contacto/">Hablá con el equipo de AFL <span aria-hidden="true"><svg><use href="#chevron-right"/></svg></span></a>
+      <p class="eyebrow"><span></span> Nuestra forma de trabajar</p>
+      <h2 id="afl-mision">El material adecuado para cada obra.</h2>
+      <p class="afl-about-lead">En AFL Techos comercializamos materiales para la construcción desde nuestro local y depósito en Victoria, Buenos Aires.</p>
+      <p>Atendemos a particulares, instaladores, constructoras y estudios de arquitectura. Si estás definiendo el proyecto, te ayudamos a comparar perfiles, espesores y terminaciones. Si ya tenés el cómputo, podés enviárnoslo para cotizar y coordinar el despacho.</p>
+      <a class="afl-about-text-link" href="{{root}}contacto/">Hablá con el equipo de AFL <svg aria-hidden="true"><use href="#chevron-right"/></svg></a>
     </div>
-    <img class="afl-about-photo" src="{{root}}assets/store/596c418bf850a13b.webp" alt="" loading="lazy" width="600" height="440">
-  </section>
-</div>
+    <figure class="afl-about-materials">
+      <img src="{{root}}assets/afl-nosotros-materiales.webp" srcset="{{root}}assets/afl-nosotros-materiales-640.webp 640w, {{root}}assets/afl-nosotros-materiales.webp 1080w" sizes="(max-width: 720px) 95vw, 54vw" alt="Muestras de chapa galvanizada y policarbonato alveolar con una cinta métrica y un plano" loading="lazy" decoding="async" width="1080" height="720">
+      <figcaption>Chapa galvanizada y policarbonato alveolar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="afl-about-figures" aria-label="Trayectoria y ubicación de AFL Techos">
+  <dl class="wrap">
+    <div><dt>Años de experiencia</dt><dd>12</dd></div>
+    <div><dt>Clientes</dt><dd>20 mil</dd></div>
+    <div><dt>Local y depósito en Buenos Aires</dt><dd>Victoria</dd></div>
+  </dl>
+</section>
+
+<section class="afl-about-services" aria-labelledby="afl-about-services-title">
+  <div class="wrap">
+    <div class="afl-about-services-heading">
+      <h2 id="afl-about-services-title">Cómo te acompañamos.</h2>
+      <p>Elegí la ayuda que necesitás para avanzar con tu proyecto.</p>
+    </div>
+    <ul class="afl-about-services-list">
+      <li><a href="{{root}}servicios/#afl-advice-title">
+        <svg class="afl-about-service-icon" aria-hidden="true"><use href="#layers"/></svg>
+        <div><h3>Asesoramiento técnico</h3><p>Compará opciones y encontrá los materiales y las medidas que necesita tu obra.</p></div>
+        <svg class="afl-about-service-arrow" aria-hidden="true"><use href="#chevron-right"/></svg>
+      </a></li>
+      <li><a href="{{root}}profesionales/">
+        <svg class="afl-about-service-icon" aria-hidden="true"><use href="#file"/></svg>
+        <div><h3>Cotizaciones para obra</h3><p>Compartinos el cómputo o la lista de materiales con sus medidas y cantidades.</p></div>
+        <svg class="afl-about-service-arrow" aria-hidden="true"><use href="#chevron-right"/></svg>
+      </a></li>
+      <li><a href="{{root}}contacto/">
+        <svg class="afl-about-service-icon" aria-hidden="true"><use href="#truck"/></svg>
+        <div><h3>Entrega y retiro</h3><p>Coordiná el envío a obra o el retiro de tu pedido en nuestro local de Victoria.</p></div>
+        <svg class="afl-about-service-arrow" aria-hidden="true"><use href="#chevron-right"/></svg>
+      </a></li>
+    </ul>
+  </div>
+</section>

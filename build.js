@@ -61,6 +61,8 @@ const productsBySlug = new Map(catalog.map(product => [product.slug, product]));
 const featured = slugs => slugs.map(slug => productsBySlug.get(slug)).filter(Boolean);
 let generatedPages = 0;
 const whatsapp = 'https://wa.me/5491165521738';
+const productWhatsApp = product =>
+  `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.\n${officialStore}${product.slug}/`)}`;
 const mapLink = 'https://www.google.com/maps/search/?api=1&amp;query=Malvinas+Argentinas+2137+Victoria+Buenos+Aires';
 
 const menuGroups = require('./menu-categories.json');
@@ -83,7 +85,12 @@ function mobileCatalog(root, current) {
   return mobileCatalogTemplate.replace('{{mobileLogo}}', root + 'assets/logo.png').replace('{{mobileGroups}}', groups);
 }
 
-function storeMenu(root, active, current) {
+function storeMenu(root, active, current, product) {
+  let family = product?.category || (current.startsWith('categoria/') ? current.split('/')[1] : '');
+  while (categoryInfo[family]?.parent) family = categoryInfo[family].parent;
+  const currentAttribute = slug => family === slug
+    ? ` aria-current="${current === categoryPath(slug) ? 'page' : 'location'}"`
+    : '';
   const other = topCategories.filter(slug =>
     !['promociones', 'sin-categoria'].includes(slug) &&
     !menuGroups.some(group => group.slugs.includes(slug))
@@ -99,17 +106,18 @@ function storeMenu(root, active, current) {
   const groupLinks = groups.map(group => {
     const links = group.slugs.map(slug => {
       const href = categoryPath(slug);
-      return `<li><a href="${root}${href}" data-menu-image="${escapeHtml(root + categoryCover(slug))}"${current === href ? ' aria-current="page"' : ''}><span>${escapeHtml(labels[slug] || categoryTitle(slug))}</span>${icon('chevron-right')}</a></li>`;
+      return `<li><a href="${root}${href}" data-menu-category="${escapeHtml(slug)}" data-menu-image="${escapeHtml(root + categoryCover(slug))}"${currentAttribute(slug)}><span>${escapeHtml(labels[slug] || categoryTitle(slug))}</span>${icon('chevron-right')}</a></li>`;
     }).join('');
     return `<div class="store-menu-group"><p>${escapeHtml(group.title)}</p><ul>${links}</ul></div>`;
   }).join('');
   const values = {
-    menuCurrent: active ? ' data-active' : '',
+    menuCurrent: active || family ? ' data-active' : '',
     menuRoot: root,
     shopHref: root + 'tienda/',
     categoriesHref: root + 'categorias/',
     promotionsHref: root + categoryPath('promociones'),
     promotionsImage: escapeHtml(root + categoryCover('promociones')),
+    promotionsCurrent: currentAttribute('promociones'),
     menuGroups: groupLinks
   };
   return menuTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
@@ -165,9 +173,9 @@ function writePage(route, { title, description, attributes = '', current, shop =
     description: escapeHtml(description),
     root,
     factSymbols: product ? '\n' + factSymbols : '',
-    floatingWhatsApp: product ? `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}` : whatsapp,
+    floatingWhatsApp: product ? productWhatsApp(product) : whatsapp,
     copyrightYear: new Intl.DateTimeFormat('es-AR', { year: 'numeric', timeZone: 'America/Argentina/Buenos_Aires' }).format(),
-    megaMenu: storeMenu(root, shop || current === 'categorias/', route),
+    megaMenu: storeMenu(root, shop || current === 'categorias/', route, product),
     mobileCatalog: mobileCatalog(root, route),
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
@@ -176,7 +184,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     accountAssets: route === 'mi-cuenta/' ? `\n  <link rel="stylesheet" href="${root}account-design.css?v=direccion">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq-compartidas">` : '',
-    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=botones">` : '',
+    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=de-victoria">` : '',
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion-editorial">` : '',
@@ -337,7 +345,7 @@ function productPage(root, product) {
   const gallery = product.images.filter((image, index) => index === 0 || image.split('/').pop() !== alternate)
     .map(image => assetUrl(image, root));
   const official = officialStore + product.slug + '/';
-  const whats = `${whatsapp}?text=${encodeURIComponent(`Hola, AFL. Quisiera consultar por ${product.name}.`)}`;
+  const whats = productWhatsApp(product);
   const name = escapeHtml(product.name);
   const attributes = product.attributes.length ? `<section class="item-attributes"><h2>Características y opciones</h2><dl class="product-attribute-cards">${product.attributes.map(attribute =>
     `<div><dt><span class="fact-icon">${icon(factIcons[attribute.name] || 'spec-detail')}</span>${escapeHtml(attribute.name)}</dt><dd>${attribute.values.map(escapeHtml).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
@@ -412,7 +420,7 @@ const editorialNewsletter = fs.readFileSync('src/newsletter-editorial.html', 'ut
 
 function aboutContent() {
   const story = fs.readFileSync('src/about-editorial.html', 'utf8').trim();
-  return `${heading(editorial.about[0], editorial.about[1], 'Comercializadora de materiales para la construcción en Victoria, Buenos Aires.', 'nosotros')}
+  return `
   ${story}
   ${editorialNewsletter}`;
 }

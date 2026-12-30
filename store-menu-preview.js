@@ -4,9 +4,15 @@
   if (!panel) return;
 
   const showPreview = target => {
-    const source = target?.closest('[data-menu-image]')?.dataset.menuImage;
-    if (source) panel.style.setProperty('--menu-preview', 'url(' + JSON.stringify(source) + ')');
-    else panel.style.removeProperty('--menu-preview');
+    const link = target?.closest('[data-menu-image]');
+    const source = link?.dataset.menuImage;
+    if (source) {
+      panel.style.setProperty('--menu-preview', 'url(' + JSON.stringify(source) + ')');
+      panel.dataset.menuPreview = link.dataset.menuCategory;
+    } else {
+      panel.style.removeProperty('--menu-preview');
+      delete panel.dataset.menuPreview;
+    }
   };
 
   panel.addEventListener('pointerover', event => {

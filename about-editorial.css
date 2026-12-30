@@ -1,83 +1,202 @@
-.afl-about {
-  background: linear-gradient(150deg, #fff 25%, #edf4f9 100%);
-  color: #142e46;
-}
-.afl-about-story {
+/* Apertura y secciones editoriales de Nosotros */
+.afl-about-hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: clamp(28px, 6vw, 90px);
   align-items: center;
-  padding-block: clamp(44px, 7vw, 108px);
-}
-.afl-about-copy { max-width: 55ch; }
-.afl-about-copy .eyebrow { margin: 0 0 13px; }
-.afl-about-copy h2 {
-  max-width: 15ch;
-  margin: 0 0 22px;
-  font: italic 400 clamp(2.65rem, 4.8vw, 5rem)/.96 var(--editorial);
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.afl-about-copy p:not(.eyebrow) { margin: 0 0 15px; line-height: 1.65; }
-.afl-about-lead { font-size: clamp(1rem, 1.45vw, 1.25rem); font-weight: 650; }
-.afl-about-copy .afl-about-action {
-  min-height: 52px;
-  max-width: 100%;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 8px;
-  padding: 7px 10px 7px 16px;
-  border-color: #173953;
-  border-radius: 8px;
-  background: linear-gradient(110deg, #102940, #1c3e57);
+  min-height: clamp(465px, 44vw, 680px);
+  overflow: hidden;
+  background: #0b1b2b;
   color: #fff;
-  text-align: left;
-  line-height: 1.3;
 }
-.afl-about-copy .afl-about-action:hover { background: #244f6b; border-color: #244f6b; color: #fff; }
-.afl-about-action span {
-  display: grid;
-  place-items: center;
-  flex: 0 0 31px;
-  width: 31px;
-  height: 31px;
-  border: 1px solid #ffffff40;
-  border-radius: 50%;
-  background: #ffffff13;
+.afl-about-hero-media,
+.afl-about-hero::before {
+  position: absolute;
+  inset: 0;
 }
-.afl-about-action span svg { width: 14px; height: 14px; }
-.afl-about-copy .afl-about-action:focus-visible { outline: 2px solid #1472ae; outline-offset: 3px; }
-.afl-about-photo {
+.afl-about-hero-media { z-index: -2; }
+.afl-about-hero-media img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1.5;
-  border-radius: 12px;
+  height: 100%;
   object-fit: cover;
-  box-shadow: 0 20px 42px -24px #162f4b80;
+  object-position: center 42%;
 }
-.afl-about-story--vision .afl-about-photo { order: -1; }
+.afl-about-hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #081827f7 0%, #0b1e30d9 30%, #0a1c2d42 61%, #0a1c2d0a 100%),
+    linear-gradient(0deg, #09182788, transparent 48%);
+}
+.afl-about-hero-copy { padding-block: clamp(34px, 6vw, 88px); }
+.afl-about-hero .eyebrow { margin: 0 0 15px; color: #d3eaf8; }
+.afl-about-hero h1,
+.afl-about-copy h2,
+.afl-about-services h2 {
+  margin: 0;
+  font-family: var(--editorial);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.afl-about-hero h1 {
+  width: fit-content;
+  color: #fff;
+  font-size: clamp(4.4rem, 10.15vw, 10.1rem);
+  line-height: .85;
+  letter-spacing: -.012em;
+}
+.afl-about-hero h1 :is(span, em) { display: block; }
+.afl-about-hero h1 em { color: #b9e7fa; font-style: inherit; }
+.afl-about-hero-intro {
+  max-width: 40ch;
+  margin: clamp(19px, 2vw, 28px) 0 0;
+  color: #e7f3fb;
+  font-size: clamp(.95rem, 1.36vw, 1.18rem);
+  line-height: 1.55;
+}
+.afl-about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(16px, 2vw, 28px);
+}
+.afl-about-link,
+.afl-about-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 13px;
+  min-height: 46px;
+  font-size: .84rem;
+  font-weight: 850;
+  line-height: 1.3;
+}
+.afl-about-link {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.afl-about-link svg,
+.afl-about-text-link svg { flex: 0 0 16px; width: 16px; height: 16px; }
+.afl-about-link--primary { background: #f8fcff; color: #123149; }
+.afl-about-link--primary:hover { background: #dceefa; color: #123149; }
+.afl-about-link--secondary { border-color: #a6c4d8aa; background: #0d263b90; color: #fff; }
+.afl-about-link--secondary:hover { background: #204c6a; color: #fff; }
+.afl-about-hero a:focus-visible { outline: 2px solid #b9e7fa; outline-offset: 3px; }
+
+.afl-about-story {
+  padding-block: clamp(35px, 6.4vw, 94px);
+  background: var(--afl-surface-brushed, #f3f7fa);
+  color: #112d45;
+}
+.afl-about-story-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(23px, 6vw, 86px);
+}
+.afl-about-copy .eyebrow { margin: 0 0 10px; }
+.afl-about-copy h2,
+.afl-about-services h2 { font-size: clamp(2.65rem, 5.1vw, 5.45rem); line-height: .97; text-wrap: balance; }
+.afl-about-copy h2 { max-width: 13ch; }
+.afl-about-copy p:not(.eyebrow) { margin: 15px 0 0; color: #315169; line-height: 1.65; }
+.afl-about-copy .afl-about-lead { color: #112d45; font-size: clamp(1rem,1.25vw,1.15rem); font-weight: 750; }
+.afl-about-text-link { margin-top: 9px; border-bottom: 1px solid #7e9eb5; color: #154c73; }
+.afl-about-text-link:hover { border-color: #b92722; color: #9d241c; }
+.afl-about-materials {
+  position: relative;
+  margin: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #112c42;
+  box-shadow: 0 15px 37px -21px rgb(17 44 66 / 59%);
+}
+.afl-about-materials img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.afl-about-materials figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  color: #d2e7f4;
+  font-size: .75rem;
+  font-weight: 750;
+}
+.afl-about-materials figcaption::before { content: ""; flex: 0 0 14px; height: 2px; background: #e94d43; }
+
 .afl-about-figures {
-  background: linear-gradient(120deg, #0b2133, #183952 58%, #0d263b);
+  border-block: 1px solid #355b75;
+  background: radial-gradient(ellipse at 90% 0%,#1f4d6c,#102b42 63%,#0b2133);
   color: #fff;
 }
 .afl-about-figures dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr 1.2fr;
   margin-block: 0;
-  padding-block: clamp(28px, 4.5vw, 66px);
+  padding-block: clamp(25px, 4vw, 60px);
 }
-.afl-about-figures dl > div { display: flex; flex-direction: column-reverse; padding-inline: clamp(10px, 3vw, 40px); }
+.afl-about-figures dl > div { display: flex; flex-direction: column-reverse; padding-inline: clamp(8px, 3.3vw, 49px); }
 .afl-about-figures dl > div:first-child { padding-inline-start: 0; }
-.afl-about-figures dl > div + div { border-inline-start: 1px solid #59748a; }
+.afl-about-figures dl > div + div { border-inline-start: 1px solid #6d9fbc6b; }
 .afl-about-figures dd {
   margin: 0 0 6px;
   color: #fff;
-  font: italic 400 clamp(1.8rem, 5.5vw, 5.3rem)/1 var(--editorial);
+  font: italic 400 clamp(1.65rem, 5.8vw, 5.8rem)/.96 var(--editorial);
   text-transform: uppercase;
 }
-.afl-about-figures dt { color: #c5dfed; font-size: clamp(.76rem, 1.2vw, 1rem); }
+.afl-about-figures dt { color: #d1e8f6; font-size: clamp(.72rem, 1.15vw, .97rem); line-height: 1.4; }
+
+.afl-about-services {
+  padding-block: clamp(34px, 6vw, 83px);
+  background: var(--afl-surface-field, #f5f8fb);
+  color: #112d45;
+}
+.afl-about-services-heading { margin-bottom: clamp(16px, 3vw, 29px); }
+.afl-about-services-heading p { margin: 10px 0 0; color: #315169; line-height: 1.55; }
+.afl-about-services-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #cee0ec;
+  border-radius: 10px;
+  background: #fff;
+}
+.afl-about-services-list > li + li { border-inline-start: 1px solid #d9e6ef; }
+.afl-about-services-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(7px, 1.1vw, 15px);
+  min-height: 100%;
+  padding: clamp(13px, 2vw, 25px);
+  color: #112d45;
+}
+.afl-about-services-list a:hover { background: #eaf3fa; color: #123c5c; }
+.afl-about-services-list a:focus-visible { outline: 2px solid #236d9f; outline-offset: -3px; }
+.afl-about-service-icon { width: 22px; height: 22px; color: #24618a; }
+.afl-about-service-arrow { width: 15px; height: 15px; margin-top: 3px; color: #24618a; }
+.afl-about-services-list h3 { margin: 0; font-size: clamp(.96rem, 1.28vw, 1.16rem); line-height: 1.28; overflow-wrap: anywhere; }
+.afl-about-services-list p { margin: 6px 0 0; color: #315169; font-size: .84rem; line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .afl-about-services-list { grid-template-columns: minmax(0, 1fr); }
+  .afl-about-services-list > li + li { border-inline-start: 0; border-top: 1px solid #d9e6ef; }
+}
 @media (max-width: 720px) {
-  .afl-about-story { grid-template-columns: minmax(0, 1fr); }
-  .afl-about-story--vision .afl-about-photo { order: 0; }
+  .afl-about-story-inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 660px) {
+  .afl-about-hero { align-items: end; min-height: clamp(510px, 124vw, 580px); }
+  .afl-about-hero h1 { font-size: clamp(3.65rem, 13vw, 6rem); }
+  .afl-about-hero-copy { padding-block: 115px 27px; }
+  .afl-about-hero-media img { object-position: center 32%; }
+  .afl-about-hero::before {
+    background: linear-gradient(0deg, #081c2dfc 8%, #0b2032f0 41%, #0b203250 73%, #0b203218 100%);
+  }
+}
+@media (max-width: 410px) {
+  .afl-about-hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 255px; }
 }

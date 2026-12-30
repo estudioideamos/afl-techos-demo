@@ -2,21 +2,23 @@
 :root {
   --afl-surface: #fff;
   --afl-frost: #f5f8fb;
-  --afl-steel: #eaf1f7;
-  --afl-surface-line: #d9e5ee;
-  --afl-surface-texture: repeating-linear-gradient(130deg, transparent 0 13px, rgb(31 72 108 / 9%) 13px 14px);
-  --afl-surface-wash: radial-gradient(ellipse at 87% 0%, #eaf3fa 0%, transparent 57%), linear-gradient(145deg,#fff 22%,#f5f8fb 100%);
+  --afl-steel: #e8f0f6;
+  --afl-surface-line: #d7e3ec;
+  --afl-surface-texture: repeating-linear-gradient(131deg, transparent 0 18px, rgb(32 74 108 / 6%) 18px 19px);
+  --afl-surface-wash: radial-gradient(ellipse 84% 105% at 100% 0%, #e6eff6, transparent 74%), linear-gradient(145deg,#fff 24%,#f3f7fa);
+  --afl-surface-field: linear-gradient(170deg, #fbfdfe 0%, #f3f7fa 58%, #fafcfd 100%);
+  --afl-surface-brushed: linear-gradient(112deg, #fff 5%, rgb(249 252 254 / 93%) 45%, rgb(241 247 251 / 42%) 100%), var(--afl-surface-texture), var(--afl-surface-wash);
 }
-main .catalog,
-main .directory-masthead {
-  background: radial-gradient(ellipse 78% 460px at 87% 0%,#e8f1f8,transparent 75%), linear-gradient(180deg,#fafcfe,#f2f6fa 66%,#f8fafc);
+main:is(.afl-woo, .commerce-page, .category-directory-page), main :is(.commerce-page, .category-directory-page) { background: var(--afl-surface-field); }
+main :is(.catalog, .directory-masthead, .afl-saved-section) {
+  background: var(--afl-surface-field);
   border-color: var(--afl-surface-line);
 }
 main .directory-masthead { padding-bottom: clamp(18px, 3vw, 35px); }
 main .page-heading {
   border: 1px solid var(--afl-surface-line);
   border-radius: 12px;
-  background: linear-gradient(95deg,#ffffffee 28%,#f8fbfeaa 70%,#f8fbfe44), var(--afl-surface-texture), var(--afl-surface-wash);
+  background: var(--afl-surface-wash);
   box-shadow: 0 14px 32px rgb(18 43 66 / 5%);
 }
 main .home-shop-services,
@@ -24,9 +26,10 @@ main :is(.services,.faq,.newsletter,.contact) {
   border-block: 1px solid var(--afl-surface-line);
   background: var(--afl-surface-wash);
 }
-main .services { background: linear-gradient(180deg,#f3f7fb,#fff 85%); }
-main .faq { background: linear-gradient(152deg,#fff 25%,#f5f9fc); }
-main .newsletter { background: radial-gradient(ellipse at 87% 65%,#e2edf6,transparent 60%),#f4f8fb; }
+main :is(.services, .faq, .afl-faq, .afl-service-advice) { background: var(--afl-surface-field); }
+main :is(.contact-editorial, .afl-pro-quote) { background: var(--afl-surface-brushed); }
+main :is(.newsletter, .afl-newsletter) { background: var(--afl-surface-wash); }
+main .afl-newsletter-inner { background: linear-gradient(125deg, #fff 24%, #edf4f9); }
 main .home-shop-services .benefits-inner,
 main .contact-card,
 main .contact-form {
@@ -36,17 +39,14 @@ main .contact-form {
 }
 main .contact-form { border-radius: 12px; }
 main :is(.editorial-materials,.suggestions) {
-  background:
-    linear-gradient(100deg, #fcfdfe 8%, rgb(250 252 254 / 93%) 43%, rgb(240 247 252 / 55%) 100%),
-    var(--afl-surface-texture),
-    var(--afl-surface-wash);
-  border-block: 1px solid #e6eef4;
+  background: var(--afl-surface-brushed);
+  border-block: 1px solid var(--afl-surface-line);
 }
 main .home-product-section + .home-product-section { border-top: 0; }
 main .catalog .shop-toolbar,
 main .archive-toolbar {
   border-color: var(--afl-surface-line);
-  background: linear-gradient(105deg,#fff 12%,#f1f6fa);
+  background: linear-gradient(105deg,#fff 12%,var(--afl-frost));
 }
 main .product-card .product-image,
 main .afl-loop-media {
