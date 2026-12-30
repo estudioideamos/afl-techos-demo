@@ -149,7 +149,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=faq-compartidas">` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}faq.css">` : '',
-    servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css">` : '',
+    servicesAssets: route === 'servicios/' ? `\n  <link rel="stylesheet" href="${root}service-advice.css?v=editorial">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)

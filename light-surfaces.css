@@ -335,3 +335,5 @@ main .product-service-panel,
   .afl-topline .top-offer { justify-self: center; padding-inline: 10px; font-size: .7rem; }
   .afl-topline .afl-top-phone > span { display: none; }
 }
+html.lenis { scroll-behavior: auto; }
+html.lenis dialog[open] { overscroll-behavior: contain; }

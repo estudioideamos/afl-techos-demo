@@ -1,0 +1,8 @@
+@media (any-pointer: fine) {
+  .afl-mouse-carousel,
+  .afl-mouse-carousel :is(a, img) { cursor: grab; }
+  .afl-mouse-carousel.is-mouse-dragging,
+  .afl-mouse-carousel.is-mouse-dragging :is(a, img) { cursor: grabbing; user-select: none; }
+}
+.category-track.is-mouse-dragging { scroll-snap-type: none; scroll-behavior: auto; }
+.woocommerce-product-gallery .is-mouse-dragging .woocommerce-product-gallery__wrapper { transition-duration: 0s !important; }
