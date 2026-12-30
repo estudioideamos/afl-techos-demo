@@ -130,10 +130,10 @@ function writePage(route, { title, description, attributes = '', current, shop =
     pageAttributes: attributes,
     storeSearch: storefrontSearch(root),
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
-      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=cupon">` : '',
+      ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=barra-carrito">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css?v=ficha-editorial">` : '',
     contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=canales">` : '',
-    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css">` : '',
+    aboutAssets: route === 'nosotros/' ? `\n  <link rel="stylesheet" href="${root}about-editorial.css?v=newsletter">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -341,9 +341,10 @@ function newsletter(root) {
 
 function aboutContent(root) {
   const story = fs.readFileSync('src/about-editorial.html', 'utf8').trim();
+  const subscribe = fs.readFileSync('src/about-newsletter.html', 'utf8').trim();
   return `${heading(editorial.about[0], editorial.about[1], 'Comercializadora de materiales para la construcción en Victoria, Buenos Aires.', 'nosotros')}
   ${story}
-  ${newsletter(root)}`;
+  ${subscribe}`;
 }
 
 function servicesContent(root) {

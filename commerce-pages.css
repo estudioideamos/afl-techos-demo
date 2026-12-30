@@ -139,6 +139,8 @@
 .commerce-page .wc-block-components-sidebar-layout:not(.is-small):not(.is-mobile) > .wc-block-components-main {
   flex: 1 1 0%;
   min-width: 0;
+}
+.commerce-page .wc-block-components-sidebar-layout:not(.is-small):not(.is-mobile) > .wc-block-components-main:not(.wc-block-cart__main:has(> .wc-block-cart-items)) {
   padding-inline-end: clamp(12px,2.25vw,25px);
 }
 .commerce-page .wc-block-components-sidebar-layout > .wc-block-components-sidebar { margin: 0; }
@@ -404,11 +406,39 @@
   background: linear-gradient(165deg,#fff 58%,#f7fafc);
   border-color: #d2e2ed;
 }
-.commerce-page--cart .wc-block-cart-items__header {
-  color: #3c617e;
-  background: #eef5fa;
+.commerce-page--cart .wc-block-cart__main:has(> .wc-block-cart-items) {
+  --cart-table-inset: clamp(12px,2.25vw,25px);
+  padding: 0;
 }
-.commerce-page--cart .wc-block-cart-items__header th { padding-block: 9px; }
+.commerce-page--cart .wc-block-cart__main > .wc-block-cart-items {
+  margin: 0;
+  border-bottom: 0;
+}
+.commerce-page--cart .wc-block-cart-items__header {
+  color: #234a66;
+}
+.commerce-page--cart .wc-block-cart-items__header th {
+  padding-block: 13px;
+  background: #eaf3f9;
+  border-bottom: 1px solid #d2e2ed;
+}
+.commerce-page--cart .wc-block-cart-items__header th:first-child { border-start-start-radius: 11px; }
+.commerce-page--cart .wc-block-cart-items__header th:last-child { border-start-end-radius: 11px; }
+.commerce-page--cart .wc-block-cart-items :is(.wc-block-cart-items__header th:first-child,.wc-block-cart-item__image) {
+  padding-inline-start: var(--cart-table-inset);
+}
+.commerce-page--cart .wc-block-cart-items :is(.wc-block-cart-items__header th:last-child,.wc-block-cart-item__total) {
+  padding-inline-end: var(--cart-table-inset);
+}
+.commerce-page--cart :is(.is-mobile,.is-small) .wc-block-cart-items__row {
+  padding-inline: var(--cart-table-inset);
+}
+.commerce-page--cart :is(.is-mobile,.is-small) .wc-block-cart-items__row .wc-block-cart-item__image {
+  padding-inline-start: 0;
+}
+.commerce-page--cart :is(.is-mobile,.is-small) .wc-block-cart-items__row .wc-block-cart-item__total {
+  padding-inline-end: 0;
+}
 .commerce-page--cart .wc-block-cart-items__row .wc-block-cart-item__image img {
   border: 1px solid #dce8f0;
   background: #fff;
