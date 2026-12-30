@@ -419,7 +419,8 @@
 }
 .commerce-page--cart .wc-block-cart-items__header th {
   padding-block: 13px;
-  background: #eaf3f9;
+  /* WooCommerce clears the background of cart table cells. */
+  background: #eaf3f9 !important;
   border-bottom: 1px solid #d2e2ed;
 }
 .commerce-page--cart .wc-block-cart-items__header th:first-child { border-start-start-radius: 11px; }
