@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="../store-refinements.css?v=redes">
   <link rel="stylesheet" href="../product-page.css?v=ficha">
   <link rel="stylesheet" href="../cart-drawer.css">
-  <link rel="stylesheet" href="../light-surfaces.css">
-  <link rel="stylesheet" href="../store-search.css">
+  <link rel="stylesheet" href="../light-surfaces.css?v=secciones">
+  <link rel="stylesheet" href="../store-search.css?v=compacto">
+  <link rel="stylesheet" href="../interior-heroes.css">
   <script src="../store-search.js" defer></script>
   <script src="../variant-select.js?v=orden" defer></script>
   <script src="../product-quantity.js" defer></script>
@@ -118,10 +119,15 @@
     </div>
   </header>
   <main id="contenido">
-<div class="wrap">
-  <header class="page-heading corporate-heading"><div class="page-heading-copy">
-    <p class="eyebrow"><span></span> Servicios AFL</p><h1>Brindamos el mejor servicio y calidad</h1><p>Asesoramiento, stock, presupuestos y entregas a obra.</p>
-  </div><img src="../assets/store/0ebb6dedd655339f.webp" alt="" width="740" height="440" fetchpriority="high"></header></div>
+<header class="interior-hero">
+    <img class="interior-hero-image" src="../assets/portadas/servicios.webp" alt="" fetchpriority="high" decoding="async">
+
+    <div class="wrap interior-hero-copy">
+      <p class="eyebrow interior-hero-kicker"><span></span> Servicios AFL</p>
+      <h1>Brindamos el mejor servicio y calidad</h1>
+      <p class="interior-hero-intro">Asesoramiento, stock, presupuestos y entregas a obra.</p>
+    </div>
+  </header>
   <section class="section wrap story-grid"><div><p class="eyebrow"><span></span> Servicios</p><h2>Asesoramiento técnico.</h2></div><div><p>AFL cuenta con un equipo de ventas altamente calificado y capacitado, para brindarle un servicio de asesoramiento técnico que le permita lograr en cada proyecto una óptima elección y un correcto desempeño de nuestros productos. Ya sea en nuestro local, o a través de medios de comunicación telefónica, email, o asesoramiento en obra, instalaciones y replanteos in situ.</p><ul class="service-values"><li><svg aria-hidden="true"><use href="#check"/></svg> Responsabilidad y Eficacia</li><li><svg aria-hidden="true"><use href="#check"/></svg> Solidez y Respaldo</li><li><svg aria-hidden="true"><use href="#check"/></svg> Tecnología y Capacidad</li><li><svg aria-hidden="true"><use href="#check"/></svg> Dinamismo y Dedicación</li><li><svg aria-hidden="true"><use href="#check"/></svg> Trabajo en Equipo</li><li><svg aria-hidden="true"><use href="#check"/></svg> Pasión por el trabajo</li></ul></div></section>
   <section class="section services"><div class="wrap"><div class="section-heading"><div><p class="eyebrow"><span></span> Servicios</p><h2>De la consulta a la entrega.</h2></div><a class="text-link" href="../contacto/">Contactar a AFL <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div><div class="service-grid full-services">
   <article><div class="service-icon"><svg aria-hidden="true"><use href="#truck"/></svg></div><h3>Entregas Rápidas y Programadas</h3><p>Ofrecemos al cliente la entrega de los materiales en obra, ya que contamos con FLOTA PROPIA.</p></article><article><div class="service-icon"><svg aria-hidden="true"><use href="#layers"/></svg></div><h3>Amplio Stock y Acopio</h3><p>Contamos con un AMPLIO STOCK, de los más variados proveedores perfectamente seleccionados.</p></article><article><div class="service-icon"><svg aria-hidden="true"><use href="#file"/></svg></div><h3>Presupuestos a Medida</h3><p>Realizamos Presupuestamos SIN CARGO para todos los trabajos, tanto especiales en obra como aquellos que se reciben diariamente en nuestro local.No dude en contactarnos y lo ayudaremos en todos sus proyectos.</p></article><article><div class="service-icon"><svg aria-hidden="true"><use href="#pin"/></svg></div><h3>Local Comercial y Despacho propio</h3><p>En nuestro establecimiento todo cliente interesado encontrara productos, y una amplia variedad de los mismos sus 400 mt2 de local y depósito, con atención permanente, de lunes a viernes de 8 a 18hs y sábados de 8 a 13hs.</p></article>
@@ -191,7 +197,7 @@
   <dialog class="store-search" id="afl-store-search" aria-labelledby="afl-search-title" data-store-search>
   <div class="wrap">
     <div class="store-search-bar">
-      <img src="../assets/logo.png" alt="AFL Techos" width="125" height="36">
+      <img src="../assets/logo-light.png" alt="AFL Techos" width="125" height="36">
       <button class="store-search-close" type="button" data-search-close aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="store-search-main">
@@ -202,6 +208,7 @@
         <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" name="q" required maxlength="120" placeholder="Ej. chapa acanalada, policarbonato o perfiles" aria-label="Buscar productos"></label>
         <button type="submit">Buscar <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
       </form>
+      <div class="store-search-terms">
       <section class="store-search-suggestions" aria-label="Búsquedas sugeridas">
         <h3>Búsquedas sugeridas</h3>
         <div class="store-search-pills">
@@ -215,6 +222,7 @@
         <div class="store-search-recent-head"><h3>Búsquedas recientes</h3><button type="button" data-search-clear>Limpiar</button></div>
         <div class="store-search-pills" data-search-recent-list></div>
       </section>
+      </div>
       <section class="store-search-categories" aria-label="Explorar por categoría">
         <h3>Explorá por categoría</h3>
         <div class="store-search-grid">

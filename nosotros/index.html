@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="../store-refinements.css?v=redes">
   <link rel="stylesheet" href="../product-page.css?v=ficha">
   <link rel="stylesheet" href="../cart-drawer.css">
-  <link rel="stylesheet" href="../light-surfaces.css">
-  <link rel="stylesheet" href="../store-search.css">
+  <link rel="stylesheet" href="../light-surfaces.css?v=secciones">
+  <link rel="stylesheet" href="../store-search.css?v=compacto">
+  <link rel="stylesheet" href="../interior-heroes.css">
   <script src="../store-search.js" defer></script>
   <script src="../variant-select.js?v=orden" defer></script>
   <script src="../product-quantity.js" defer></script>
@@ -118,10 +119,15 @@
     </div>
   </header>
   <main id="contenido">
-<div class="wrap">
-  <header class="page-heading corporate-heading"><div class="page-heading-copy">
-    <p class="eyebrow"><span></span> SOBRE NOSOTROS</p><h1>Presente y Futuro.</h1><p>Comercializadora de materiales para la construcción en Victoria, Buenos Aires.</p>
-  </div><img src="../assets/store/3ea0ec5f525f61c8.webp" alt="" width="740" height="440" fetchpriority="high"></header></div>
+<header class="interior-hero">
+    <img class="interior-hero-image" src="../assets/portadas/nosotros.webp" alt="" fetchpriority="high" decoding="async">
+
+    <div class="wrap interior-hero-copy">
+      <p class="eyebrow interior-hero-kicker"><span></span> SOBRE NOSOTROS</p>
+      <h1>Presente y Futuro.</h1>
+      <p class="interior-hero-intro">Comercializadora de materiales para la construcción en Victoria, Buenos Aires.</p>
+    </div>
+  </header>
   <section class="section wrap story-grid"><div><p class="eyebrow"><span></span> AFL Techos</p><h2>Nuestra misión.</h2></div><div><p>La misión de nuestra empresa es proveer la mejor calidad de nuestros productos para poder garantizar la satisfacción de a nuestros clientes a completar sus planificaciones, ofreciéndoles una amplia gama de artículos , todos certificados con la calidad y el prestigio de nuestra empresa.</p><p>La satisfacción de nuestros clientes es nuestra principal meta, ya que consideramos primordial y de suma importancia la continuidad del prestigio y confianza que han depositado en nuestra empresa.</p></div></section>
   <div class="wrap company-figures"><div><strong>12</strong><span>Años de Experiencia</span></div><div><strong>20K</strong><span>Clientes Felices</span></div><div><strong>100%</strong><span>Satisfacción Garantizada</span></div></div>
   <section class="section wrap source-split"><img src="../assets/store/596c418bf850a13b.webp" alt="" loading="lazy" width="600" height="440"><div><p class="eyebrow"><span></span> NUESTRA VISIÓN</p><h2>Garantía de Calidad.</h2><p>Nuestra visión es simple lograr liderar el mercado brindando a nuestros clientes calidad, rapidez al mejor precio para su economía y que vean a nuestra empresa como es. Una empresa comprometida con el trabajo, con sus clientes y con la garantía de excelente calidad de su gran variedad de productos, enfocándonos en el crecimiento y progreso para todos.</p><p>Nuestra empresa pone especial énfasis en la variedad y la calidad de nuestros productos. Es por eso que contamos con un departamento especializado en planificación y desarrollo y uno de control de calidad, para cumplir con los requerimientos del cliente de hoy.</p></div></section>
@@ -181,7 +187,7 @@
   <dialog class="store-search" id="afl-store-search" aria-labelledby="afl-search-title" data-store-search>
   <div class="wrap">
     <div class="store-search-bar">
-      <img src="../assets/logo.png" alt="AFL Techos" width="125" height="36">
+      <img src="../assets/logo-light.png" alt="AFL Techos" width="125" height="36">
       <button class="store-search-close" type="button" data-search-close aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="store-search-main">
@@ -192,6 +198,7 @@
         <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" name="q" required maxlength="120" placeholder="Ej. chapa acanalada, policarbonato o perfiles" aria-label="Buscar productos"></label>
         <button type="submit">Buscar <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
       </form>
+      <div class="store-search-terms">
       <section class="store-search-suggestions" aria-label="Búsquedas sugeridas">
         <h3>Búsquedas sugeridas</h3>
         <div class="store-search-pills">
@@ -205,6 +212,7 @@
         <div class="store-search-recent-head"><h3>Búsquedas recientes</h3><button type="button" data-search-clear>Limpiar</button></div>
         <div class="store-search-pills" data-search-recent-list></div>
       </section>
+      </div>
       <section class="store-search-categories" aria-label="Explorar por categoría">
         <h3>Explorá por categoría</h3>
         <div class="store-search-grid">

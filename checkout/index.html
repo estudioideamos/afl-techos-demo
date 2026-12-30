@@ -20,9 +20,10 @@
   <link rel="stylesheet" href="../store-refinements.css?v=redes">
   <link rel="stylesheet" href="../product-page.css?v=ficha">
   <link rel="stylesheet" href="../cart-drawer.css">
-  <link rel="stylesheet" href="../light-surfaces.css">
+  <link rel="stylesheet" href="../light-surfaces.css?v=secciones">
   <link rel="stylesheet" href="../commerce-pages.css">
-  <link rel="stylesheet" href="../store-search.css">
+  <link rel="stylesheet" href="../store-search.css?v=compacto">
+  <link rel="stylesheet" href="../interior-heroes.css">
   <script src="../store-search.js" defer></script>
   <script src="../variant-select.js?v=orden" defer></script>
   <script src="../product-quantity.js" defer></script>
@@ -119,14 +120,20 @@
     </div>
   </header>
   <main id="contenido">
-<div class="commerce-page"><div class="wrap">
-    <header class="commerce-head">
-      <svg aria-hidden="true"><use href="#card"/></svg>
-      <p class="eyebrow"><span></span> Tienda AFL</p><h1>Finalizar compra</h1><p>Confirmá el stock, el envío, el medio de pago y el total definitivo en WooCommerce.</p>
+<div class="commerce-page">
+    <header class="interior-hero interior-hero--compact">
+    <img class="interior-hero-image" src="../assets/portadas/checkout.webp" alt="" fetchpriority="high" decoding="async">
+
+    <div class="wrap interior-hero-copy">
+      <p class="eyebrow interior-hero-kicker"><span></span> Tienda AFL</p>
+      <h1>Finalizar compra</h1>
+      <p class="interior-hero-intro">Confirmá el stock, el envío, el medio de pago y el total definitivo en WooCommerce.</p>
+    </div>
+  </header>
+    <div class="wrap">
       <nav class="commerce-steps" aria-label="Pasos de compra">
         <a href="../carrito/">Carrito</a>
         <svg aria-hidden="true"><use href="#chevron-right"/></svg><span aria-current="step">Finalizar compra</span></nav>
-    </header>
     <section class="commerce-body"><div class="commerce-preview-panel">
 
       <div class="commerce-preview-actions">
@@ -191,7 +198,7 @@
   <dialog class="store-search" id="afl-store-search" aria-labelledby="afl-search-title" data-store-search>
   <div class="wrap">
     <div class="store-search-bar">
-      <img src="../assets/logo.png" alt="AFL Techos" width="125" height="36">
+      <img src="../assets/logo-light.png" alt="AFL Techos" width="125" height="36">
       <button class="store-search-close" type="button" data-search-close aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="store-search-main">
@@ -202,6 +209,7 @@
         <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" name="q" required maxlength="120" placeholder="Ej. chapa acanalada, policarbonato o perfiles" aria-label="Buscar productos"></label>
         <button type="submit">Buscar <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
       </form>
+      <div class="store-search-terms">
       <section class="store-search-suggestions" aria-label="Búsquedas sugeridas">
         <h3>Búsquedas sugeridas</h3>
         <div class="store-search-pills">
@@ -215,6 +223,7 @@
         <div class="store-search-recent-head"><h3>Búsquedas recientes</h3><button type="button" data-search-clear>Limpiar</button></div>
         <div class="store-search-pills" data-search-recent-list></div>
       </section>
+      </div>
       <section class="store-search-categories" aria-label="Explorar por categoría">
         <h3>Explorá por categoría</h3>
         <div class="store-search-grid">

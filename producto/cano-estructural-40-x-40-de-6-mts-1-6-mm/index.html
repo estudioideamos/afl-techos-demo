@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="../../store-refinements.css?v=redes">
   <link rel="stylesheet" href="../../product-page.css?v=ficha">
   <link rel="stylesheet" href="../../cart-drawer.css">
-  <link rel="stylesheet" href="../../light-surfaces.css">
-  <link rel="stylesheet" href="../../store-search.css">
+  <link rel="stylesheet" href="../../light-surfaces.css?v=secciones">
+  <link rel="stylesheet" href="../../store-search.css?v=compacto">
+  <link rel="stylesheet" href="../../interior-heroes.css">
   <script src="../../store-search.js" defer></script>
   <script src="../../variant-select.js?v=orden" defer></script>
   <script src="../../product-quantity.js" defer></script>
@@ -207,7 +208,15 @@
     </div>
   </header>
   <main id="contenido">
-<section class="wrap item-page" aria-labelledby="item-title">
+<header class="interior-hero interior-hero--product">
+    <img class="interior-hero-image" src="../../assets/portadas/fondo-producto.webp" alt="" fetchpriority="high" decoding="async">
+    <img class="interior-hero-product-shot" src="../../assets/store-hd/canos-estructurales-apilados.webp" alt="" decoding="async">
+    <div class="wrap interior-hero-copy">
+      <p class="eyebrow interior-hero-kicker"><span></span> Tienda AFL · Caños &amp; Hierros</p>
+      <h1 id="item-title">Caño estructural 40 x 40 de 6 mts 1.6 mm</h1>
+      <a class="interior-hero-link" href="#comprar">Ver precio y opciones <svg aria-hidden="true"><use href="#chevron-down"/></svg></a>
+    </div>
+  </header><section class="wrap item-page" id="comprar" aria-labelledby="item-title">
     <div class="item-gallery">
       <button class="item-photo" type="button" data-enlarge aria-label="Ampliar foto de Caño estructural 40 x 40 de 6 mts 1.6 mm"><img id="gallery-photo" src="../../assets/store-hd/canos-estructurales-apilados.webp" alt="Caño estructural 40 x 40 de 6 mts 1.6 mm" width="660" height="550" fetchpriority="high"><span class="gallery-zoom"><svg aria-hidden="true"><use href="#zoom"/></svg> Ampliar</span></button>
       <p class="product-photo-reference">Imagen de referencia</p>
@@ -215,7 +224,7 @@
     </div>
     <div class="item-copy">
       <a class="eyebrow" href="../../categoria/canos-hierros/"><span></span> Caños &amp; Hierros</a>
-      <div class="item-title-row"><h1 id="item-title">Caño estructural 40 x 40 de 6 mts 1.6 mm</h1><button class="favorite-button" type="button" data-favorite="wc-3792" aria-label="Guardar Caño estructural 40 x 40 de 6 mts 1.6 mm en favoritos" aria-pressed="false" title="Favoritos"><svg aria-hidden="true"><use href="#heart"/></svg></button></div>
+      <div class="item-title-row"><button class="favorite-button" type="button" data-favorite="wc-3792" aria-label="Guardar Caño estructural 40 x 40 de 6 mts 1.6 mm en favoritos" aria-pressed="false" title="Favoritos"><svg aria-hidden="true"><use href="#heart"/></svg></button></div>
 
       <div class="item-buy" data-variant-panel>
         <dl class="payment-prices item-prices">
@@ -250,7 +259,7 @@
   </section>
     <div class="item-editorial-side"><nav class="item-tags" aria-label="Categorías del producto"><a href="../../categoria/canos-hierros/">Caños &amp; Hierros</a></nav></div>
   </section>
-  <section class="section wrap suggestions" aria-label="Otros materiales">
+  <section class="section suggestions wrap" aria-label="Otros materiales">
     <div class="section-heading"><div><p class="eyebrow"><span></span> Seguí explorando</p><h2>Otros materiales</h2></div><a class="text-link" href="../../tienda/">Ver todo el catálogo <svg aria-hidden="true"><use href="#chevron-right"/></svg></a></div>
     <div class="product-grid">
     <article class="product-card">
@@ -401,7 +410,7 @@
   <dialog class="store-search" id="afl-store-search" aria-labelledby="afl-search-title" data-store-search>
   <div class="wrap">
     <div class="store-search-bar">
-      <img src="../../assets/logo.png" alt="AFL Techos" width="125" height="36">
+      <img src="../../assets/logo-light.png" alt="AFL Techos" width="125" height="36">
       <button class="store-search-close" type="button" data-search-close aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="store-search-main">
@@ -412,6 +421,7 @@
         <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" name="q" required maxlength="120" placeholder="Ej. chapa acanalada, policarbonato o perfiles" aria-label="Buscar productos"></label>
         <button type="submit">Buscar <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
       </form>
+      <div class="store-search-terms">
       <section class="store-search-suggestions" aria-label="Búsquedas sugeridas">
         <h3>Búsquedas sugeridas</h3>
         <div class="store-search-pills">
@@ -425,6 +435,7 @@
         <div class="store-search-recent-head"><h3>Búsquedas recientes</h3><button type="button" data-search-clear>Limpiar</button></div>
         <div class="store-search-pills" data-search-recent-list></div>
       </section>
+      </div>
       <section class="store-search-categories" aria-label="Explorar por categoría">
         <h3>Explorá por categoría</h3>
         <div class="store-search-grid">

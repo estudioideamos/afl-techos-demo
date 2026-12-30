@@ -90,3 +90,47 @@
   .store-search[open] { animation: none; }
   .store-search-grid img { transition: none; }
 }
+
+/* Keep the search tools in view on short laptop and phone screens. */
+.store-search { padding-bottom: clamp(12px, 3dvh, 27px); }
+.store-search-bar { padding-block: clamp(6px, 1.5dvh, 15px); }
+.store-search-main { margin-top: clamp(14px, 4dvh, 44px); }
+.store-search h2 {
+  font-size: clamp(2.7rem, min(7vw, 13dvh), 6.1rem);
+  line-height: .94;
+  margin-bottom: clamp(9px, 2dvh, 19px);
+  text-wrap: balance;
+}
+.store-search .eyebrow { margin-bottom: 8px; }
+.store-search-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 22px;
+  margin-top: clamp(11px, 2.5dvh, 24px);
+}
+.store-search-terms .store-search-suggestions { margin: 0; min-width: 0; }
+.store-search-recent-head button { margin-bottom: 6px; }
+.store-search-pills a { max-width: 100%; }
+.store-search-categories { margin-top: clamp(10px, 2.5dvh, 24px); }
+.store-search-grid a { min-height: clamp(70px, 17dvh, 142px); }
+@media (min-width: 850px) {
+  .store-search-terms:has([data-search-recents]:not([hidden])) { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 570px) {
+  .store-search-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .store-search-grid a {
+    min-height: clamp(61px, 11dvh, 95px);
+    align-items: end;
+    padding: 7px;
+    font-size: .75rem;
+    line-height: 1.17;
+    overflow-wrap: anywhere;
+  }
+  .store-search-grid a::after { background: linear-gradient(0deg,#091d30 0%,rgb(9 29 48 / 8%) 100%); }
+  .store-search-grid svg { display: none; }
+  .store-search-pills a { padding: 6px 8px; }
+}
+@media (max-height: 580px) and (min-width: 570px) {
+  .store-search h2 { font-size: clamp(2.7rem, min(7vw, 11.8dvh), 4.2rem); }
+  .store-search-grid a { min-height: clamp(55px, 13dvh, 80px); }
+}

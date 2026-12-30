@@ -23,8 +23,9 @@
   <link rel="stylesheet" href="../../catalog-pagination.css">
   <link rel="stylesheet" href="../../catalog-sort.css">
   <link rel="stylesheet" href="../../cart-drawer.css">
-  <link rel="stylesheet" href="../../light-surfaces.css">
-  <link rel="stylesheet" href="../../store-search.css">
+  <link rel="stylesheet" href="../../light-surfaces.css?v=secciones">
+  <link rel="stylesheet" href="../../store-search.css?v=compacto">
+  <link rel="stylesheet" href="../../interior-heroes.css">
   <script src="../../store-search.js" defer></script>
   <script src="../../variant-select.js?v=orden" defer></script>
   <script src="../../product-quantity.js" defer></script>
@@ -127,9 +128,9 @@
         <h1>Canaleta Americana</h1><p class="archive-intro">Compará opciones y precios para tu obra.</p>
         <a class="archive-hero-link" href="#catalogo">Ver productos <svg aria-hidden="true"><use href="#chevron-down"/></svg></a>
       </div>
-      <figure class="archive-hero-media">
-
-        <img class="archive-hero-image" src="../../assets/categorias-panoramicas/zingueria.webp" alt="" fetchpriority="high" decoding="async">
+      <figure class="archive-hero-media has-portrait">
+        <img class="archive-hero-backdrop" src="../../assets/store/6da20552037c8119.webp" alt="">
+        <img class="archive-hero-image" src="../../assets/store/6da20552037c8119.webp" alt="" fetchpriority="high" decoding="async">
       </figure>
     </header>
     <div class="wrap">
@@ -253,7 +254,7 @@
   <dialog class="store-search" id="afl-store-search" aria-labelledby="afl-search-title" data-store-search>
   <div class="wrap">
     <div class="store-search-bar">
-      <img src="../../assets/logo.png" alt="AFL Techos" width="125" height="36">
+      <img src="../../assets/logo-light.png" alt="AFL Techos" width="125" height="36">
       <button class="store-search-close" type="button" data-search-close aria-label="Cerrar búsqueda"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div class="store-search-main">
@@ -264,6 +265,7 @@
         <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" name="q" required maxlength="120" placeholder="Ej. chapa acanalada, policarbonato o perfiles" aria-label="Buscar productos"></label>
         <button type="submit">Buscar <svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
       </form>
+      <div class="store-search-terms">
       <section class="store-search-suggestions" aria-label="Búsquedas sugeridas">
         <h3>Búsquedas sugeridas</h3>
         <div class="store-search-pills">
@@ -277,6 +279,7 @@
         <div class="store-search-recent-head"><h3>Búsquedas recientes</h3><button type="button" data-search-clear>Limpiar</button></div>
         <div class="store-search-pills" data-search-recent-list></div>
       </section>
+      </div>
       <section class="store-search-categories" aria-label="Explorar por categoría">
         <h3>Explorá por categoría</h3>
         <div class="store-search-grid">
