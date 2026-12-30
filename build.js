@@ -150,7 +150,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     newsletterAssets: ['nosotros/', 'servicios/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}newsletter-editorial.css">` : '',
     professionalsAssets: route === 'profesionales/' ? `\n  <link rel="stylesheet" href="${root}professionals-editorial.css?v=cotizacion-editorial">` : '',
-    notFoundAssets: notFound ? `\n  <link rel="stylesheet" href="${root}not-found.css">` : '',
+    notFoundAssets: notFound ? `\n  <link rel="stylesheet" href="${root}not-found.css?v=acciones">` : '',
     productAssets: (!route || product || shop || ['buscar/', 'favoritos/', 'carrito/'].includes(route))
       ? `\n  <link rel="stylesheet" href="${root}product-page.css?v=lectura-precios">\n  <script src="${root}product-quantity.js" defer></script>` : '',
     faqAssets: ['contacto/', 'profesionales/', 'servicios/'].includes(route)

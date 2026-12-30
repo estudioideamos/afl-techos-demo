@@ -59,7 +59,7 @@
 .afl-not-found-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 16px 24px;
 }
 .afl-not-found-actions .button { min-height: 48px; padding: 8px 16px; }
 .afl-not-found-actions .afl-not-found-shop { background: #fff; color: #102940; }
