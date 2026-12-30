@@ -132,7 +132,7 @@ function writePage(route, { title, description, attributes = '', current, shop =
     commerceAssets: ['mi-cuenta/', 'carrito/', 'checkout/'].includes(route)
       ? `\n  <link rel="stylesheet" href="${root}commerce-pages.css?v=cupon">` : '',
     interiorAssets: route ? `\n  <link rel="stylesheet" href="${root}interior-heroes.css">` : '',
-    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css">` : '',
+    contactAssets: route === 'contacto/' ? `\n  <link rel="stylesheet" href="${root}contact-editorial.css?v=faq">` : '',
     directoryAssets: route === 'categorias/' ? `\n  <link rel="stylesheet" href="${root}category-directory.css?v=grilla">` : '',
     archiveAssets: route.startsWith('categoria/') ? `\n  <link rel="stylesheet" href="${root}category-archive.css?v=panorama">` : '',
     paginationAssets: route.startsWith('categoria/') || ['tienda/', 'shop/', 'buscar/'].includes(route)
@@ -422,7 +422,8 @@ writePage('contacto/', {
   title: 'Contacto', current: 'contacto/',
   description: 'Ventas, WhatsApp, teléfono, dirección y horarios del local de AFL Techos en Victoria.',
   content: root => `${heading('Ventas y atención', editorial.contact[0], editorial.contact[1], 'contacto')}
-    ${fs.readFileSync('src/contact-editorial.html', 'utf8').trim()}${sections.faq}`
+    ${fs.readFileSync('src/contact-editorial.html', 'utf8').trim()}
+    ${fs.readFileSync('src/contact-faq.html', 'utf8').trim()}`
 });
 
 const accountPages = {
